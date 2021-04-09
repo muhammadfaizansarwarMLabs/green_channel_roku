@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="VideoRowList" extends="Group" initialFocus="rlContentSummaryPageRowList">
+    <script type="text/brightscript" uri="VideoRowList.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+
+    <interface>
+      <field id="content" type="array" alwaysNotify="true" onChange="OnRowListDataReceived" />
+      <field id="seasonContent" type="array" alwaysNotify="true" onChange="OnRowListSeasonDataReceived" />
+      <field id="episodesContent" type="array" alwaysNotify="true" onChange="OnRowListEpisodesDataReceived"/>
+      <field id="selectedRowItem" type="assocarray" alwaysNotify="true" />
+      <field id="selectedRowIndex" type="integer" alwaysNotify="true" />
+      <field id="focusPosition" type="array" alwaysNotify="true" />
+      <field id="focusedRowPosition" type="int" alwaysNotify="true" />
+      <field id="focusedRowItem" type="assocarray" alwaysNotify="true" />
+    </interface>
+
+    <children>
+    <RowList
+        id="rlVideoRowList"
+        translation="[0,0]"
+        itemComponentName="VideoRowListItem"
+        rowHeights="[318]"
+        rowItemSpacing="[[40, 0]]"
+        itemSpacing="[0, 100]"
+        numRows="3"
+        rowLabelOffset="[[0,20]]"
+        focusXOffset="[0]"
+        vertFocusAnimationStyle="fixedFocus"
+        rowFocusAnimationStyle="floatingFocus"
+        showRowLabel="[true]"
+        showRowCounter="[false]"
+        drawFocusFeedback="true"
+        drawFocusFeedbackOnTop="true"
+        focusFootprintBlendColor="#1ABC9C"
+        focusBitmapBlendColor="#ea1921"
+        fixedLayout="false"
+        />
+    </children>
+</component>

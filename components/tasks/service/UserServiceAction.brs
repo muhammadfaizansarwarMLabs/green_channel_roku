@@ -1,0 +1,33 @@
+sub Init()
+end sub
+
+function LoginUser() as void
+    loginParams = {
+      "username" : m.top.username,
+      "password" : m.top.password
+    }
+    response = UserService().LoginUser(loginParams)
+    m.top.result = response
+end function
+
+function LogoutUser() as void
+    response = UserService().LogoutUser()
+    m.top.result = response
+end function
+
+function RegisterUser() as void
+    registerParams = {
+      "username": m.top.username
+      "email" : m.top.email,
+      "password" : m.top.password
+    }
+    response = UserService().RegisterUser(registerParams)
+    m.top.result = response
+end function
+
+function GuestUser() as void
+
+    response = UserService().GuestUser()
+    m.top.result = response
+
+end function

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CustomLabelList" extends="Group" >
+    <script type="text/brightscript" uri="CustomLabelList.brs"/>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+     <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+
+    <interface>
+        <field id="selectedCategory" type="string" alwaysNotify="true" />
+        <field id="lastSelectedIndex" type="integer"/>
+        <field id="isBackgroundVisible" type="boolean" alwaysNotify="true" onChange="OnBackgroundVisibleChanged"/>
+        <field id="text_align" type="string" alwaysNotify="true" onChange="OnTextAlignChanged"/>
+        <field id="label_align" type="string" alwaysNotify="true" onChange="OnLabelAlignChanged"/>
+        <field id="labelSize" type="array" alwaysNotify="true" onChange="OnLabelSizeChanged" />
+        <field id="contentList" type="assocarray" />
+    </interface>
+
+    <children>
+        <Rectangle id="backgroundRect" width="1920" height="1080" color="#000000" opacity="0.8"/>
+        <LabelList id="customLabelListId" itemSize="[441,50]" translation="[50,300]"
+          textHorizAlign="center" color="#FFFFFF" focusedColor="#000000"
+          focusBitmapUri="pkg:/images/white_fill_corner_radius_10.9.png" focusBitmapBlendColor="#8DC740" vertFocusAnimationStyle="floatingFocus"
+          focusFootprintBitmapUri="pkg:/images/nil.9.png" itemSpacing="[0,30]"/>
+    </children>
+</component>

@@ -1,0 +1,25 @@
+<component name="VideoPlayerControl" extends="Group">
+    <script type="text/brightscript" uri="pkg:/components/controls/VideoPlayer/VideoPlayer.brs" />
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+
+    <interface>
+        <field id="videoUrl" type="string" alwaysNotify="true"/>
+
+        <field id="isVideoPlayerStopped" type="boolean" alwaysNotify="true"/>
+        <field id="videoName" type="string" alwaysNotify="true" />
+        <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+
+        <function name="ClosePlayer"/>
+    </interface>
+    <children>
+
+        <Video id="videoPlayer" visible="true" translation="[0, 0]" width="1920" height="1080" />
+
+    </children>
+</component>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CustomInformationDialog" extends="Group" >
+    <script type="text/brightscript" uri="pkg:/components/controls/dialogs/CustomInformationDialog.brs"/>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+     <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+
+    <interface>
+         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+         <field id="textHeader" type="string" alwaysNotify="true" alias="informationMainLabel.text"/>
+         <field id="textDescription" type="string" alwaysNotify="true" alias="descriptionLabel.text"/>
+         <field id="isBackPressed" type="boolean" alwaysNotify="true"/>
+    </interface>
+
+    <children>
+        <Poster id="pLogo" width="1920" height="1080" loadwidth="1920" loadHeight="1080" loadDisplayMode="scaleToFit" translation="[0,0]"  uri="pkg:/images/tgc_roku_bg.png" visible="true" opacity="1.0"/>
+        <Label id="informationMainLabel" text="" translation="[0,271]" horizAlign="center" width="1920"/>
+        <ScrollableText id="descriptionLabel" text="" translation="[327,358]" width="1267" height="650" horizAlign = "center" />
+    </children>
+</component>

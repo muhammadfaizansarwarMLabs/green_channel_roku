@@ -1,0 +1,459 @@
+sub init()
+    print "HomePage : Init"
+    SetLocals()
+    SetControls()
+    SetObservers()
+    SetupFonts()
+    setupColor()
+    CreateBusySpinnerControls()
+    Initialize()
+end sub
+
+sub Initialize()
+    getCategoriesAPI()
+end sub
+
+sub SetLocals()
+    m.Scene = m.top.GetScene()
+    m.theme = GlobalGet("theme")
+    m.fonts = GlobalGet("Fonts")
+    m.InitConfigs = GlobalGet("InitConfigs")
+    m.categories = []
+    m.rowListAnim = true
+    m.markupGridAnim = true
+end sub
+
+sub SetControls()
+    m.videoRowlistControl = m.top.findNode("VideoRowListControl")
+    m.filmDetailGrp = m.top.findNode("filmDetailGrp")
+    m.filmTitleLabel = m.top.findNode("filmTitleLabel")
+    m.filmYearLabel = m.top.findNode("filmYearLabel")
+    m.filmTimeLabel = m.top.findNode("filmTimeLabel")
+    m.filmSynopsysLabel = m.top.findNode("filmSynopsysLabel")
+    m.RowListDownAnimation = m.top.findNode("RowListDownAnimation")
+    m.RowListUpAnimation = m.top.findNode("RowListUpAnimation")
+    m.RowListDownCarouselAnimation = m.top.findNode("RowListDownCarouselAnimation")
+    m.RowListUpCarouselAnimation = m.top.findNode("RowListUpCarouselAnimation")
+    m.filmBulletLabel = m.top.findNode("filmBulletLabel")
+    m.VideoCarouselControl = m.top.findNode("VideoCarouselControl")
+    m.categoryNameMenu = m.top.findNode("categoryNameMenu")
+    m.dropDownGrp = m.top.findNode("dropDownGrp")
+    m.iconSelected = m.top.findNode("iconSelected")
+    m.VideoMarkupGridControl = m.top.findNode("VideoMarkupGridControl")
+    m.customMarkupGrid = m.VideoMarkupGridControl.findNode("customMarkupGrid")
+    m.categoryNameMenu = m.top.findNode("categoryNameMenu")
+    m.GridListUpCarouselAnimation = m.top.findNode("GridListUpCarouselAnimation")
+    m.GridListDownCarouselAnimation = m.top.findNode("GridListDownCarouselAnimation")
+    m.dropDownTextGroup = m.top.findNode("dropDownTextGroup")
+end sub
+
+
+sub SetObservers()
+    m.videoRowlistControl.observeField("focusedChild","OnRowlistFocusChanged")
+    m.VideoRowListControl.observeField("selectedRowItem", "HomePageRowList_OnVideoClickedInRow")
+    m.VideoRowListControl.observeField("focusedRowPosition", "HomePageRowList_OnRowIndexChange")
+    m.VideoRowListControl.observeField("focusedRowItem", "HomePageRowList_OnFocusedItemChange")
+
+    m.VideoMarkupGridControl.observeField("focusedGridItem", "HomePageGridList_OnFocusedItemChange")
+    m.VideoMarkupGridControl.observeField("selectedGridItem", "HomePageGridList_OnSelectedItemChange")
+    m.customMarkupGrid.observeField("focusedChild","OnGridlistFocusChanged")
+
+    m.VideoCarouselControl.observeField("selectedRowItem", "HomePageCarousel_OnVideoClickedInRow")
+
+    m.dropDownGrp.observeField("focusedChild","OnDropDownFocusChange")
+
+    m.top.observeField("focusedChild","OnFocusedChild")
+end sub
+
+sub HomePageCarousel_OnVideoClickedInRow()
+    filmDetail = m.VideoCarouselControl.selectedRowItem
+    print "filmedetail carousel  : "
+    CheckAndOpenDetailPageCarousel(filmDetail.id)
+end sub
+
+sub CheckAndOpenDetailPageCarousel( id as dynamic)
+    if(m.filmsData <> invalid)
+        for each film in m.filmsData
+            if(film.id.ToStr() = id.ToStr())
+                filmDetail = {
+                    id : film.id,
+                    title: film.title,
+                    poster_url: film.poster_url,
+                    synopsis: film.synopsis,
+                    production_year: film.production_year,
+                    duration : film.duration_mins,
+                    film_url : film.film_url,
+                    trailer_url : film.trailer_url,
+                    director_and_cast : film.director_and_cast,
+                    genres : film.genres,
+                    award_url : film.award_url,
+                    isFilm : true
+
+                }
+                m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+            end if
+        end for
+    end if
+end sub
+
+sub OnDropDownFocusChange()
+    if(m.dropDownGrp.hasFocus())
+        m.iconSelected.visible = true
+    else
+        m.iconSelected.visible = false
+    end if
+end sub
+
+sub OnRowlistFocusChanged()
+    if((m.videoRowlistControl.hasFocus() or m.videoRowlistControl.IsInFocusChain()) and m.rowListAnim)
+        ShowFilmDetails()
+        m.Scene.callFunc("hideTopBar")
+        m.filmDetailGrp.visible = true
+        m.rowListAnim = false
+    end if
+end sub
+
+sub OnGridlistFocusChanged()
+    if((m.customMarkupGrid.hasFocus() or m.customMarkupGrid.IsInFocusChain()) and m.markupGridAnim)
+        ShowFilmDetails()
+        m.Scene.callFunc("hideTopBar")
+        m.filmDetailGrp.visible = true
+        m.markupGridAnim = false
+    end if
+end sub
+
+sub ShowFilmDetails()
+    if(m.carouselData <> invalid and m.VideoCarouselControl.visible = true)
+        if m.RowListUpCarouselAnimation.control = "start"
+              m.RowListUpCarouselAnimation.control = "stop"
+        end if
+        m.RowListDownCarouselAnimation.control = "start"
+    else if(m.VideoMarkupGridControl.visible = true)
+        if m.GridListUpCarouselAnimation.control = "start"
+              m.GridListUpCarouselAnimation.control = "stop"
+        end if
+        m.GridListDownCarouselAnimation.control = "start"
+    else
+        if m.RowListUpAnimation.control = "start"
+              m.RowListUpAnimation.control = "stop"
+        end if
+        m.RowListDownAnimation.control = "start"
+    end if
+end sub
+
+sub HideFilmDetails()
+    if(m.carouselData <> invalid and m.VideoCarouselControl.visible = true )
+        if m.RowListDownCarouselAnimation.control = "start"
+            m.RowListDownCarouselAnimation.control = "stop"
+        end if
+        m.RowListUpCarouselAnimation.control = "start"
+        m.filmDetailGrp.visible = false
+    else if(m.VideoMarkupGridControl.visible = true)
+        if m.GridListDownCarouselAnimation.control = "start"
+              m.GridListDownCarouselAnimation.control = "stop"
+        end if
+        m.GridListUpCarouselAnimation.control = "start"
+    else
+        if m.RowListDownAnimation.control = "start"
+            m.RowListDownAnimation.control = "stop"
+        end if
+        m.RowListUpAnimation.control = "start"
+        m.filmDetailGrp.visible = false
+    end if
+end sub
+
+sub OnRowListFocusGone()
+    HideFilmDetails()
+    m.rowListAnim = true
+    m.markupGridAnim = true
+    m.Scene.callFunc("showTopBar")
+end sub
+
+
+sub HomePageRowList_OnFocusedItemChange()
+    filmDetail = m.VideoRowListControl.focusedRowItem
+    m.filmTitleLabel.text = UCase(filmDetail.title.ToStr())
+    m.filmYearLabel.text = filmDetail.production_year
+    m.filmTimeLabel.text = filmDetail.duration.ToStr() + " mins"
+    m.filmSynopsysLabel.text = filmDetail.synopsis
+end sub
+
+sub HomePageRowList_OnVideoClickedInRow()
+    filmDetail = m.videoRowlistControl.selectedRowItem
+    m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+end sub
+
+sub HomePageGridList_OnFocusedItemChange()
+    filmDetail = m.VideoMarkupGridControl.focusedGridItem
+    m.filmTitleLabel.text = UCase(filmDetail.title.ToStr())
+    m.filmYearLabel.text = filmDetail.production_year
+    m.filmTimeLabel.text = filmDetail.duration.ToStr() + " mins"
+    m.filmSynopsysLabel.text = filmDetail.synopsis
+end sub
+
+sub HomePageGridList_OnSelectedItemChange()
+    filmDetail = m.VideoMarkupGridControl.selectedGridItem
+    m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+end sub
+
+sub getFilmsDataAPI()
+    m.getFilmsData = CreateObject("roSGNode", "ContentServiceAction")
+    m.getFilmsData.functionName = "GetUserFilms"
+    m.getFilmsData.ObserveField("result", "OnGetFilmsAPIResponse")
+    m.getFilmsData.control = "RUN"
+end sub
+
+sub OnGetFilmsAPIResponse(event as dynamic)
+    print "OnFilmsAPIResponse : "
+    response = event.getData()
+
+    if response.ok = true AND response.data <> invalid
+        m.filmsData = response.data.data
+        showFilmsData()
+    else
+
+    end if
+    ShowHideLoader(false)
+    m.getFilmsData = invalid
+end sub
+
+sub getCategoriesAPI()
+    ShowHideLoader(true)
+    m.getCategoriesData = CreateObject("roSGNode", "ContentServiceAction")
+    m.getCategoriesData.functionName = "GetUserFilmsGenres"
+    m.getCategoriesData.ObserveField("result", "OnGetCategoriesAPIResponse")
+    m.getCategoriesData.control = "RUN"
+end sub
+
+sub OnGetCategoriesAPIResponse(event as dynamic)
+    print "OnCategoriesAPIResponse : "
+    response = event.getData()
+
+    if response.ok = true AND response.data <> invalid
+        m.categories = response.data.data
+        getCarouselAPI()
+    else
+
+    end if
+    m.getCategoriesData = invalid
+end sub
+
+sub getCarouselAPI()
+    m.getCarouselData = CreateObject("roSGNode", "ContentServiceAction")
+    m.getCarouselData.functionName = "GetUserTGCSelect"
+    m.getCarouselData.ObserveField("result", "OnGetCarouselAPIResponse")
+    m.getCarouselData.control = "RUN"
+end sub
+
+sub OnGetCarouselAPIResponse(event as dynamic)
+    print "OnCarouselAPIResponse : "
+    response = event.getData()
+
+    if response.ok = true AND response.data <> invalid
+        m.carouselData = response.data.data
+        showCarouselData()
+    else
+
+    end if
+    getFilmsDataAPI()
+    m.getCarouselData = invalid
+end sub
+
+function notContains(arr as Object, value as String) as Boolean
+    for each entry in arr
+        if entry = value
+            return false
+        end if
+    end for
+    return true
+end function
+
+sub showCarouselData()
+    if(m.carouselData <> invalid )
+        filmsDataCategoryWise = []
+        carouselItems = { "title" : "carousel", "films" : m.carouselData }
+        filmsDataCategoryWise.push(carouselItems)
+        m.VideoCarouselControl.content = filmsDataCategoryWise
+        SetFocus(m.VideoCarouselControl)
+    end if
+end sub
+
+sub showFilmsData()
+    filmsDataCategoryWise = []
+
+    if(m.categories <> invalid)
+        for each category in m.categories
+            categoryFilms = []
+            for each film in m.filmsData
+                if(NOT(notContains(film.genres, category)))
+                    categoryFilms.push(film)
+                end if
+            end for
+            if(categoryFilms <> invalid and categoryFilms.Count() > 0)
+                categoryData = { "title" : category, "films" : categoryFilms }
+                filmsDataCategoryWise.push(categoryData)
+            end if
+        end for
+    end if
+    m.videoRowlistControl.content = filmsDataCategoryWise
+    if(m.carouselData = invalid)
+        m.VideoCarouselControl.visible = false
+        m.videoRowlistControl.translation="[48,140]"
+        SetFocus(m.videoRowlistControl)
+    else
+        m.VideoCarouselControl.visible = true
+        m.videoRowlistControl.translation="[48,800]"
+    end if
+    m.VideoMarkupGridControl.visible = false
+    m.videoRowlistControl.visible = true
+end sub
+
+sub showFilmsCategoryWise(selectedCategory as string)
+    if(m.filmsData <> invalid)
+        filmsCategoryWise = []
+        for each film in m.filmsData
+            if(NOT(notContains(film.genres,selectedCategory)))
+                filmsCategoryWise.push(film)
+            end if
+        end for
+        filmsData = { "title" : selectedCategory, "series" : filmsCategoryWise, "page" : "films" }
+        m.VideoMarkupGridControl.gridContent = filmsData
+        m.videoRowlistControl.visible = false
+        m.VideoCarouselControl.visible = false
+        m.VideoMarkupGridControl.visible = true
+        SetFocus(m.dropDownGrp)
+    end if
+
+end sub
+
+sub SetupFonts()
+    m.filmTitleLabel.font = m.fonts.Nunitobold40
+    m.filmSynopsysLabel.font = m.fonts.NunitoRegular26
+    m.filmYearLabel.font = m.fonts.NunitoRegular30
+    m.filmTimeLabel.font = m.fonts.NunitoRegular30
+    m.filmBulletLabel.font = m.fonts.NunitoRegular30
+    m.categoryNameMenu.font = m.fonts.NunitoRegular26
+end sub
+
+sub setupColor()
+
+end sub
+
+sub OnCategoryMenuSelected()
+    if(m.top.selectedCategoryMenu = "ALL")
+        m.categoryNameMenu.text = m.top.selectedCategoryMenu
+        dropDownTextGrpRect = m.categoryNameMenu.boundingRect()
+        m.iconSelected.width = dropDownTextGrpRect.width + 90
+        showFilmsData()
+        m.Scene.callFunc("hideLabelList")
+    else
+        m.categoryNameMenu.text = m.top.selectedCategoryMenu
+        dropDownTextGrpRect = m.categoryNameMenu.boundingRect()
+        m.iconSelected.width = dropDownTextGrpRect.width + 90
+        showFilmsCategoryWise(m.top.selectedCategoryMenu)
+        m.Scene.callFunc("hideLabelList")
+    end if
+end sub
+
+sub CreateBusySpinnerControls()
+    m.mainScenePreloaderGroup = m.top.findNode("mainScenePreloaderGroup")
+    m.mainScenePreloaderLbl = m.top.findNode("mainScenePreloaderLbl")
+    m.mainScenePreloaderLbl.text = ""
+    m.mainScenePreloader = m.top.FindNode("mainScenePreloader")
+    m.mainScenePreloader.poster.uri = "pkg:/images/loader.png"
+    m.mainScenePreloader.poster.width = "160"
+    m.mainScenePreloader.poster.height = "160"
+    m.mainScenePreloaderLbl.color = "#FFFFFF"
+    m.mainScenePreloaderLbl.font = m.fonts.Nunitobold30
+end sub
+
+sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false as boolean, isRight = false as boolean, isBottom = false as boolean)
+
+    m.scene.IsLoadingData = isShow
+    m.mainScenePreloaderGroup.visible = isShow
+    m.mainScenePreloaderGroup.setFocus(isShow)
+    if (isShow = false)
+        RestoreFocus()
+    end if
+
+    m.mainScenePreloaderLbl.text = message
+
+    if (isCenter = true)
+        m.mainScenePreloader.translation="[880, 540]"
+        m.mainScenePreloaderLbl.translation="[0, 600]"
+    end if
+end sub
+
+sub showLabelList()
+    labelListData = []
+    labelListData.push("ALL")
+    for each label in m.categories
+        if(NOT(label = "Series"))
+            labelListData.push(label)
+        end if
+    end for
+
+    labelData = {
+        "result" : labelListData
+        "page" : "home"
+    }
+    m.Scene.callFunc("openLabelList",labelData)
+end sub
+
+sub OnFocusedChild()
+    ? "HomePage : Focus child change"
+    if(m.top.hasFocus())
+        RestoreFocus()
+        if(m.VideoCarouselControl.hasFocus() or m.VideoCarouselControl.IsInFocusChain())
+            m.Scene.callFunc("showTopBar")
+        end if
+    end if
+end sub
+
+
+function onKeyEvent(key as String, press as Boolean) as Boolean
+    result = false
+    if press then
+        print "keyevent HomePage => " key " "press
+
+        if key = "OK"
+            if(m.dropDownGrp.hasFocus())
+                showLabelList()
+            end if
+        else if key = "back"
+        else if key = "down"
+            if(m.VideoCarouselControl.hasFocus() or m.VideoCarouselControl.IsInFocusChain())
+                SetFocus(m.videoRowlistControl)
+                result = true
+            else if(m.dropDownGrp.hasFocus())
+                if(m.carouselData <> invalid and m.VideoCarouselControl.visible = true)
+                    SetFocus(m.VideoCarouselControl)
+                    result = true
+                else
+                    if(m.videoRowlistControl.visible = true)
+                        SetFocus(m.videoRowlistControl)
+                        result = true
+                    else if(m.VideoMarkupGridControl.visible = true and m.customMarkupGrid.content <> invalid and m.customMarkupGrid.content.getChildCount() > 0)
+                        SetFocus(m.customMarkupGrid)
+                        result = true
+                    end if
+                end if
+            end if
+        else if key = "up"
+            if(m.videoRowlistControl.hasFocus() or m.videoRowlistControl.IsInFocusChain() or m.customMarkupGrid.hasFocus() or m.customMarkupGrid.IsInFocusChain())
+                if(m.carouselData <> invalid and m.VideoCarouselControl.visible = true)
+                    SetFocus(m.VideoCarouselControl)
+                    result = true
+                else
+                    SetFocus(m.dropDownGrp)
+                    result = true
+                end if
+                OnRowListFocusGone()
+            else if(m.VideoCarouselControl.hasFocus() or m.VideoCarouselControl.IsInFocusChain())
+                SetFocus(m.dropDownGrp)
+                result = true
+            end if
+        end if
+    end if
+    return result
+end function

@@ -1,0 +1,242 @@
+Function init()
+    m.theme = GlobalGet("Theme")
+    m.fonts = GlobalGet("Fonts")
+    m.InitConfigs = GlobalGet("InitConfigs")
+
+    ' Local Data
+    m.row = CreateObject("roAssociativeArray")
+
+    m.rlVideoRowList = m.top.findNode("rlVideoRowList")
+    m.rlVideoRowList.observeField("rowItemSelected", "RlItems_RowItemSelected")
+    m.rlVideoRowList.observeField("rowItemFocused", "RlItems_RowItemFocused")
+
+    m.top.observeField("focusedChild", "VideoRowList_FocusedChild")
+
+    m.rlVideoRowList.focusBitmapUri="pkg:/images/focus_grid_light.9.png"
+
+    setupColor()
+    setupFonts()
+End Function
+
+sub setupColor()
+    m.rlVideoRowList.focusBitmapBlendColor = m.theme.PrimaryAccentColor
+    m.rlVideoRowList.focusFootprintBlendColor = m.theme.PrimaryAccentColor
+    m.rlVideoRowList.rowLabelColor = m.theme.White
+
+end sub
+
+sub setupFonts()
+    m.fonts = Globalget("Fonts")
+    m.rlVideoRowList.rowLabelFont = m.fonts.NunitoSemibold30
+end sub
+
+function OnRowListDataReceived()
+    categoryItemData = m.top.content
+
+    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
+      all_content = createObject("roSGNode", "ContentNode")
+    else
+      all_content = m.rlVideoRowList.content
+    end if
+    for each categoryData in categoryItemData
+        if(categoryData.title = "carousel")
+            categoryItem = all_content.CreateChild("ContentNode")
+            categoryItem.id = categoryData.title
+            categoryItem.title = ""
+            m.rlVideoRowList.itemSize = "[1920, 551]"
+            m.rlVideoRowList.rowItemSize = "[[981,551]]"
+            m.rlVideoRowList.rowHeights="[551]"
+            m.rlVideoRowList.focusXOffset="[469]"
+            for each item in categoryData.films
+                FilmItemData = CreateObject("roSGNode", "FilmItemData")
+                FilmItemData.id = item.film_id
+                FilmItemData.title = item.title
+                FilmItemData.poster_url = item.image_url
+                FilmItemData.isCarousel = true
+                categoryItem.appendChild(FilmItemData)
+            end for
+        else
+            categoryItem = all_content.CreateChild("ContentNode")
+            categoryItem.id = categoryData.title
+            m.rlVideoRowList.itemSize = "[1870, 318]"
+            m.rlVideoRowList.rowItemSize = "[[220, 318]]"
+            m.rlVideoRowList.rowHeights="[318]"
+            m.rlVideoRowList.focusXOffset="[0]"
+            categoryItem.title = UCase(categoryData.title.ToStr())
+            for each item in categoryData.films
+                FilmItemData = CreateObject("roSGNode", "FilmItemData")
+                FilmItemData.id = item.id
+                FilmItemData.title = item.title
+                FilmItemData.poster_url = item.poster_url
+                FilmItemData.trailer_url = item.trailer_url
+                FilmItemData.synopsis = item.synopsis
+                FilmItemData.award_url = item.award_url
+                FilmItemData.film_url = item.film_url
+                FilmItemData.director_and_cast = item.director_and_cast
+                FilmItemData.production_year = item.production_year
+                FilmItemData.duration = item.duration_mins
+                FilmItemData.genres = item.genres
+                FilmItemData.isFilm = true
+                categoryItem.appendChild(FilmItemData)
+            end for
+        end if
+    end for
+    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
+      m.rlVideoRowList.content = all_content
+      if(categoryItemData[0].title = "carousel")
+          m.rlVideoRowList.jumpToRowItem="[0,2]"
+      end if
+    end if
+end function
+
+function OnRowListSeasonDataReceived()
+    seasonItemData = m.top.seasonContent
+
+    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
+      all_content = createObject("roSGNode", "ContentNode")
+    else
+      all_content = m.rlVideoRowList.content
+    end if
+    categoryItem = all_content.CreateChild("ContentNode")
+    categoryItem.id = "seasons"
+    categoryItem.title = ""
+    m.rlVideoRowList.itemSize = "[1920, 70]"
+    m.rlVideoRowList.rowItemSize = "[[190, 60]]"
+    m.rlVideoRowList.rowHeights="[70]"
+    m.rlVideoRowList.itemComponentName = "SeasonRowListItem"
+    m.rlVideoRowList.focusXOffset="[10]"
+    firstTime = true
+    for each item in seasonItemData
+        SeasonItemData = CreateObject("roSGNode", "SeasonItemData")
+        SeasonItemData.seasonName = item.title
+        SeasonItemData.isFilm = false
+        SeasonItemData.episodes = item.films
+        if(firstTime = true)
+            SeasonItemData.isSelected = true
+            firstTime = false
+        else
+            SeasonItemData.isSelected = false
+        end if
+        categoryItem.appendChild(SeasonItemData)
+    end for
+    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
+        m.rlVideoRowList.content = all_content
+    end if
+end function
+
+function OnRowListEpisodesDataReceived()
+    episodesItemData = m.top.episodesContent
+
+    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
+      all_content = createObject("roSGNode", "ContentNode")
+    else
+      all_content = m.rlVideoRowList.content
+    end if
+    categoryItem = all_content.CreateChild("ContentNode")
+    categoryItem.id = "episodes"
+    categoryItem.title = ""
+    m.rlVideoRowList.itemSize = "[1820, 620]"
+    m.rlVideoRowList.rowItemSize = "[[450, 600]]"
+    m.rlVideoRowList.rowHeights="[600]"
+    m.rlVideoRowList.itemComponentName = "EpisodesRowListItem"
+    m.rlVideoRowList.focusXOffset="[0]"
+    for each item in episodesItemData
+        EpisodesItemData = CreateObject("roSGNode", "FilmItemData")
+        EpisodesItemData.id = item.id
+        EpisodesItemData.film_url = item.film_url
+        EpisodesItemData.duration = item.duration_mins
+        EpisodesItemData.title = item.title
+        EpisodesItemData.synopsis = item.synopsis
+        EpisodesItemData.poster_url = item.poster_url
+        EpisodesItemData.isFilm = false
+        EpisodesItemData.director_and_cast = item.director_and_cast
+        EpisodesItemData.isEpisode = true
+        categoryItem.appendChild(EpisodesItemData)
+    end for
+    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
+        m.rlVideoRowList.content = all_content
+    end if
+end function
+
+sub VideoRowList_FocusedChild(event as object)
+    if (m.top.hasFocus() and m.top.IsInFocusChain()) then
+        m.rlVideoRowList.setFocus(true)
+    end if
+end sub
+
+sub RlItems_RowItemFocused(event as object)
+    data = event.GetData()
+    childRow = m.rlVideoRowList.content.getChild(data[0])
+    childNode = childRow.getChild(data[1])
+    position = [data[0], data[1], childRow.id]
+    m.top.focusPosition = position
+    m.top.focusedRowPosition = data[0]
+
+    if (childNode <> invalid)
+        if(childNode.isFilm = true)
+            m.top.focusedRowItem = {
+              id : childNode.id,
+              title: childNode.title,
+              poster_url: childNode.poster_url,
+              synopsis: childNode.synopsis,
+              production_year: childNode.production_year,
+              duration : childNode.duration,
+
+            }
+        end if
+    end if
+end sub
+
+sub RlItems_RowItemSelected(event as object)
+    data = event.GetData()
+    childRow = m.rlVideoRowList.content.getChild(data[0])
+    childNode = childRow.getChild(data[1])
+
+    if (childNode <> invalid)
+        if(childNode.isFilm = true)
+            m.top.selectedRowItem = {
+            id : childNode.id,
+            title: childNode.title,
+            poster_url: childNode.poster_url,
+            synopsis: childNode.synopsis,
+            production_year: childNode.production_year,
+            duration : childNode.duration,
+            film_url : childNode.film_url,
+            trailer_url : childNode.trailer_url,
+            director_and_cast : childNode.director_and_cast,
+            genres : childNode.genres,
+            award_url : childNode.award_url,
+            isFilm : childNode.isFilm
+            }
+        else
+            if(childNode.isCarousel <> true)
+                SelectSeasonId(childNode.seasonName)
+                m.top.selectedRowItem = {
+                    seasonName: childNode.seasonName,
+                    episodes: childNode.episodes,
+                    isFilm: childNode.isFilm
+                }
+            else
+            m.top.selectedRowItem = {
+                id : childNode.id,
+                title : childNode.title,
+                poster_url : childNode.poster_url
+            }
+            end if
+        end if
+    end if
+end sub
+
+sub SelectSeasonId(selectedOptionMenuId as String)
+    for index = 0 to m.rlVideoRowList.content.getChildCount() - 1
+        child = m.rlVideoRowList.content.getChild(index)
+        for i=0 to child.getChildCount() - 1
+            childOfChild = child.getChild(i)
+            if childOfChild.seasonName = selectedOptionMenuId
+                childOfChild.isselected = true
+            else
+                childOfChild.isselected = false
+            end if
+        end for
+    end for
+end sub

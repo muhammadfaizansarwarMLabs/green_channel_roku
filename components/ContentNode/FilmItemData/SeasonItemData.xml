@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SeasonItemData" extends="ContentNode">
+  <interface>
+    <field id="seasonName" type="string" />
+    <field id="episodes" type="assocarray" />
+    <field id="isFilm" type="boolean"/>
+    <field id="isSelected" type="boolean"/>
+  </interface>
+</component>

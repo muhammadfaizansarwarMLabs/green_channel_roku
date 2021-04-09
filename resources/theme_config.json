@@ -1,0 +1,11 @@
+{
+  "PrimaryAccentColor": "#8DC740",
+  "White" : "#FFFFFF",
+  "White80" : "#FFFFFFCC",
+  "Black" : "#000000",
+  "Gray" : "#696969",
+  "Yellow" : "#FCF865",
+  "Red" : "#E02F52",
+  "primaryTextColor": "#FFFFFF",
+  "ButtonBackgroundColorUnfocus": "#7A7A7A"
+}

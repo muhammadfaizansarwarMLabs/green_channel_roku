@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="EpisodesRowListItem" extends="Group">
+    <script type="text/brightscript" uri="pkg:/components/controls/RowList/EpisodesRowListItem.brs"/>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+
+    <interface>
+        <field id="width" type="float" onChange="onSizeChange"/>
+        <field id="height" type="float" onChange="onSizeChange"/>
+        <field id="itemContent" type="node" onChange="OnContentChange"/>
+
+        <field id="focusPercent" type="float" onChange="FocusPercent_Changed" alwaysNotify="false"/>
+        <field id="lastFocusPercent" type="float" alwaysNotify="false"/>
+        <field id="itemHasFocus" type="boolean" onChange="ItemHasFocus_Changed" alwaysNotify="false"/>
+        <field id="gridHasFocus" type="boolean" onChange="ParentHasFocus_Changed" alwaysNotify="false"/>
+    </interface>
+
+    <children>
+        <Poster id="iconSelected" width="450" height="600" uri="pkg:/images/Rectangle_bg.png" translation="[0,0]"/>
+        <Poster id="posterImage" width="450" height="280"
+            LoadWidth="450" LoadHeight="280"
+            loadDisplayMode="scaleToZoom"
+            uri="pkg:/images/Rectangle_bg.png"
+            loadingBitmapUri="pkg:/images/Rectangle_bg.png"
+            visible="true"
+            failedBitmapUri="pkg:/images/Rectangle_bg.png"
+            translation="[0,0]"/>
+        <Label id="lTitle" translation="[10,300]" maxLines="5" wrap="true" width="430" height="250"/>
+        <LayoutGroup id="timeAndYearGrp"
+              layoutDirection="horiz"
+              itemSpacings="14"
+              translation="[10,560]">
+            <Label id="filmYearLabel" text=""  />
+            <Label id="filmBulletLabel" text="•"/>
+            <Label id="filmTimeLabel" text=""  />
+        </LayoutGroup>
+    </children>
+</component>

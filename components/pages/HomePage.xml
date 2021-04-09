@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="HomePage" extends="Group" >
+    <script type="text/brightscript" uri="pkg:/components/pages/HomePage.brs"/>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+     <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+
+    <interface>
+         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+         <field id="selectedCategoryMenu" type="string" onChange="OnCategoryMenuSelected" alwaysNotify="true" />
+
+         <function name="OnRowListFocusGone"/>
+    </interface>
+
+    <children>
+        <Group id="dropDownGrp" translation="[48,130]">
+            <Poster id="iconSelected" width="130" height="80" translation="[0,0]" uri="pkg:/images/focus_grid_light.9.png" blendColor="#8DC740" visible="false"/>
+            <LayoutGroup id="dropDownTextGroup" layoutDirection="horiz"
+                horizAlignment="left"
+                itemSpacings="7"
+                vertAlignment="center"
+                translation = "[30,40]"
+                visible ="true" >
+                  <Label id="categoryNameMenu" translation="[0,0]" text="ALL" horizAlign="center" vertAlign="center" />
+                  <Poster id="dropDownIcon" width="20" height="20" translation="[0,80]" uri="pkg:/images/drop_down_arrow.png"  />
+            </LayoutGroup>
+        </Group>
+        <Group id="filmsRowlistData">
+            <VideoRowList id="VideoCarouselControl" translation="[0,170]" visible="true"/>
+        </Group>
+        <LayoutGroup id="filmDetailGrp" layoutDirection="vert"
+            horizAlignment="left"
+            itemSpacings="15"
+            translation = "[134,41]"
+            visible ="true" opacity="0">
+            <Label id="filmTitleLabel" text=""  horizAlign="left" width="1784"/>
+            <LayoutGroup id="timeAndYearGrp"
+                  layoutDirection="horiz"
+                  itemSpacings="14">
+                <Label id="filmYearLabel" text=""  />
+                <Label id="filmBulletLabel" text="•"/>
+                <Label id="filmTimeLabel" text=""  />
+            </LayoutGroup>
+            <Label id="filmSynopsysLabel" text="" wrap="true" maxLines="5" lineSpacing="0"  horizAlign="left" width="1573"/>
+        </LayoutGroup>
+        <Group id="filmsRowlistData">
+            <VideoRowList id="VideoRowListControl" translation="[48,800]" visible="true"/>
+            <CustomMarkupGrid id="VideoMarkupGridControl" translation="[48,200]" visible="false"/>
+        </Group>
+        <Animation id="RowListDownAnimation"
+               duration="0.5"
+               repeat="false"
+               easeFunction="linear">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[48.0, 140.0], [48.0, 383.0]]" fieldToInterp="VideoRowListControl.translation"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="filmDetailGrp.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="dropDownGrp.opacity"/>
+        </Animation>
+
+        <Animation id="RowListUpAnimation"
+               duration="0.5"
+               repeat="false"
+               easeFunction="linear">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[48.0, 383.0], [48.0, 140.0]]" fieldToInterp="VideoRowListControl.translation"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="filmDetailGrp.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="dropDownGrp.opacity"/>
+        </Animation>
+
+        <Animation id="RowListDownCarouselAnimation"
+               duration="0.5"
+               repeat="false"
+               easeFunction="linear">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[48.0, 800.0], [48.0, 383.0]]" fieldToInterp="VideoRowListControl.translation"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="filmDetailGrp.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="VideoCarouselControl.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="dropDownGrp.opacity"/>
+        </Animation>
+
+        <Animation id="RowListUpCarouselAnimation"
+               duration="0.5"
+               repeat="false"
+               easeFunction="linear">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[48.0, 383.0], [48.0, 800.0]]" fieldToInterp="VideoRowListControl.translation"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="filmDetailGrp.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="VideoCarouselControl.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="dropDownGrp.opacity"/>
+        </Animation>
+
+        <Animation id="GridListDownCarouselAnimation"
+               duration="0.5"
+               repeat="false"
+               easeFunction="linear">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[48.0, 200.0], [48.0, 383.0]]" fieldToInterp="VideoMarkupGridControl.translation"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="filmDetailGrp.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="VideoCarouselControl.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="dropDownGrp.opacity"/>
+        </Animation>
+
+        <Animation id="GridListUpCarouselAnimation"
+               duration="0.5"
+               repeat="false"
+               easeFunction="linear">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[48.0, 383.0], [48.0, 200.0]]" fieldToInterp="VideoMarkupGridControl.translation"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="filmDetailGrp.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="VideoCarouselControl.opacity"/>
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="dropDownGrp.opacity"/>
+        </Animation>
+
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
+            <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
+        </Group>
+
+    </children>
+</component>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="TopBar" extends="Group">
+    <script type="text/brightscript" uri="pkg:/components/controls/TopBar/TopBar.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+
+    <interface>
+        <field id="selectedMenuID" type="string" alwaysNotify="true" value=""/>
+        <field id="triggerSelectAction" type="string" alwaysNotify="true" value="" onChange="OnTriggerSelectAction"/>
+        <field id="triggerFocusPage" type="string" alwaysNotify="true" value="" onChange="OntriggerFocusPageAction"/>
+        <field id="menuData" type="array" alwaysNotify="true" onChange="CreateMenuItems"/>
+    </interface>
+
+    <children>
+        <Group translation="[0,0]">
+            <Rectangle id="rect" color="#000000" width="1920" height="130"/>
+            <Poster id="pLogo" uri="pkg:/images/TGC-short.png" width="70" height="76" loadDisplayMode="scaleToFit" translation="[40,20]" visible="true" opacity="1.0"/>
+
+            <MarkupGrid
+                id="optionsGrid"
+                translation="[558,45]"
+                itemComponentName="TopBarItemComponent"
+                numColumns="5"
+                numRows="1"
+                focusBitmapUri="pkg:/images/9pwhite_$$RES$$.9.png"
+                horizFocusAnimationStyle="floatingFocus"
+                vertFocusAnimationStyle="floatingFocus"
+                visible="true"
+              />
+
+        </Group>
+    </children>
+</component>

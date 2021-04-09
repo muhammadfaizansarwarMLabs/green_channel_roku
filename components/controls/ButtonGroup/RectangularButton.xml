@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<component name="RectangularButton" extends="Group">
+  <script type="text/brightscript" uri="pkg:/components/controls/ButtonGroup/RectangularButton.brs" />
+  <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+
+  <interface>
+    <field id="itemContent" type="node" onChange="itemContentChanged"/>
+
+    <field id="isZoom"  type="boolean" value="false" alwaysNotify="true" />
+    <field id="focused"  type="boolean" value="false" alwaysNotify="true" onChange="on_focused_changed" />
+    <field id="selected" type="boolean" value="false" alwaysNotify="true" />
+
+    <field id="showSelectionBar" type="Boolean" value="false" />
+    <field id="hideBackground" type="boolean" value="false" alwaysNotify="true" onChange="on_hideBackground_changed" />
+    <field id="hideOnUnFocus" type="boolean" value="false" alwaysNotify="true" onChange="on_hideOnUnFocus_changed" />
+
+    <field id="focusedImage" type="string" value="" alwaysNotify="true" onChange="on_focusedImage_changed" />
+
+    <field id="title"  type="string" value="" onchange="on_title_change" />
+    <field id="subTitle" type="string" value="" onchange="on_subtitle_change" />
+    <field id="title_placeholder"  type="string" value="" onChange="on_title_placeholder_change"/>
+    <field id="maximumWidth"  type="string" value="450" onChange="on_maxWidth_change"/>
+    <field id="width"  type="string" value="" onchange="on_width_change" />
+    <field id="height" type="string" value="" onchange="on_height_change" />
+    <field id="font_size_text" type="string" value="" onchange="on_rect_border_fontsize_change" />
+    <field id="fill_rect_width" type="string" value="" onchange="on_fillrect_width_change" />
+    <field id="fill_rect_height" type="string" value="" onchange="on_fillrect_height_change" />
+    <field id="fill_rect_color" type="string" value="" onchange="on_fillrect_color_change" />
+    <field id="focusBlendColor" type="string" value="" onchange="on_focusBlendColor_change" />
+    <field id="unFocusBlendColor" type="string" value="" onchange="on_unFocusBlendColor_change" />
+    <field id="focusFontColor" type="string" value="" onchange="on_focusFontColor_change" />
+    <field id="unFocusFontColor" type="string" value="" onchange="on_unFocusFontColor_change" />
+
+    <field id="imageUri" type="string" value="" onChange="on_button_image_change" />
+    <field id="IsSelected" type="boolean" value="false" onChange="on_buttonSelection_value_change" alwaysNotify="true"/>
+    <field id="isTextBox" type="boolean" value="false" onChange="on_isTextBox_change"/>
+  </interface>
+
+
+  <children>
+
+    <Group id="grpMain">
+        <Poster
+          id="background"
+          width="180"
+          height="70" uri="pkg:/images/white_fill_corner_radius_10.9.png" visible="false">
+        </Poster>
+
+        <Label
+          id="title"
+          translation = "[0,0]"
+          width="180"
+          horizAlign="center"
+          vertAlign="center"
+          maxLines="1"
+          visible = "false"
+          wrap="false">
+        </Label>
+
+        <Label
+          id="titleHidden"
+          translation = "[0,0]"
+          horizAlign="center"
+          vertAlign="center"
+          maxLines="1"
+          visible = "false"
+          wrap="false">
+        </Label>
+
+        <ScrollingLabel
+            id="subtitle"
+            translation = "[0,0]"
+            maxWidth="0"
+            horizAlign="right"
+            vertAlign="center"
+            visible="false"
+          />
+
+        <Label
+          id="title_placeholder"
+          translation = "[15,0]"
+          width="180"
+          horizAlign="left"
+          vertAlign="center"
+          maxLines="1"
+          visible = "true"
+          wrap="false">
+        </Label>
+
+
+        <Rectangle id="selectedBar" visible="false" height="4" translation="[2, 50]"/>
+    </Group>
+
+    <Label
+      id="titleZoom"
+      translation = "[0,0]"
+      width="180"
+      horizAlign="center"
+      vertAlign="center"
+      maxLines="1"
+      visible = "false"
+      wrap="false">
+    </Label>
+    <Label
+      id="title_placeholder_Zoom"
+      translation = "[0,0]"
+      width="180"
+      horizAlign="left"
+      vertAlign="center"
+      maxLines="1"
+      visible = "true"
+      wrap="false">
+    </Label>
+
+
+  </children>
+
+</component>

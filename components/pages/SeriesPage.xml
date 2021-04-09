@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SeriesPage" extends="Group" >
+    <script type="text/brightscript" uri="pkg:/components/pages/SeriesPage.brs"/>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+     <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+
+    <interface>
+       <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->
+         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+    </interface>
+
+    <children>
+          <CustomLabelList id="SeriesLabellist" translation="[40,171]" labelSize="[341,50]" isBackgroundVisible="false" text_align="left" label_align="left" />
+          <CustomMarkupGrid id="SerieslistGridControl" visible="true" translation="[470, 80]"/>
+          <Group id="mainScenePreloaderGroup" visible="false">
+              <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
+              <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
+              <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
+          </Group>
+    </children>
+</component>

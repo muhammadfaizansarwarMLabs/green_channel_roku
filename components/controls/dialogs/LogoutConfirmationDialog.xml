@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LogoutConfirmationDialog" extends="Group" initialFocus="TryAgainBtnGrp">
+    <script type="text/brightscript" uri="pkg:/components/controls/dialogs/LogoutConfirmationDialog.brs"/>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <interface>
+          <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+         <field id="isBackPressed" type="boolean" alwaysNotify="true"/>
+    </interface>
+
+    <children>
+        <Poster id="pLogo" uri="pkg:/images/tgc_roku_bg.png" width="1920" height="1080" loadDisplayMode="scaleToFit" translation="[0,0]" visible="true" opacity="1.0"/>
+        <Label id="informationMainLabel" text="" translation="[0,271]" horizAlign="center" width="1920"/>
+        <Label id="descriptionLabel" text="" translation="[327,510]" width="1267" horizAlign="center" wrap="true" />
+        <ButtonGroup
+            id="TryAgainBtnGrp"
+            layoutDirection="horiz"
+            horizAlignment="left"
+            itemSpacings="28"
+            default_focus_index="0" translation = "[732,862]">
+              <RectangularButton id="yesBtn" translation="[0,0]" isZoom="true" width="208" height="80" font_size_text="Nunitobold34"/>
+              <RectangularButton id="noBtn" translation="[0,0]" isZoom="true" width="208" height="80" font_size_text="Nunitobold34"/>
+        </ButtonGroup>
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
+            <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
+        </Group>
+    </children>
+</component>

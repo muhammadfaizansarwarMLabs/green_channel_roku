@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="FilmItemData" extends="ContentNode">
+  <interface>
+    <field id="id" type="integer" />
+    <field id="title" type="string" />
+    <field id="poster_url" type="string" />
+    <field id="synopsis" type="string" />
+    <field id="award_url" type="string" />
+    <field id="film_url" type="string" />
+    <field id="trailer_url" type="string" />
+    <field id="director_and_cast" type="string" />
+    <field id="production_year" type="string" />
+    <field id="duration" type="integer" />
+    <field id="genres" type="array" />
+    <field id="isCarousel" type="boolean" value="false"/>
+    <field id="isFilm" type="boolean"/>
+    <field id="isEpisode" type="boolean" value="false"/>
+  </interface>
+</component>

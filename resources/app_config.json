@@ -1,0 +1,31 @@
+{
+    "baseUrl": "https://dev-site.thegreenchannel.tv/",
+    "serverBaseUrl" : "",
+    "apiKey": "37c8cb50512ba458fb501798708a34f1",
+    "MenuItems": [{
+        "menuId": "home",
+        "title": "HOME",
+        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+        "normalIcon": "",
+        "component": "HomePage"
+      },{
+        "menuId": "series",
+        "title": "SERIES",
+        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+        "normalIcon": "",
+        "component": "SeariesPage"
+      },{
+        "menuId": "movies",
+        "title": "MOVIES",
+        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+        "normalIcon": "",
+        "component": "ShortsPage"
+      },{
+        "menuId": "settings",
+        "title": "SETTINGS",
+        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+        "normalIcon": "",
+        "component": "SettingsPage"
+      }
+    ]
+}
