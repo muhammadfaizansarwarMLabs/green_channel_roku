@@ -18,7 +18,24 @@ function ContentService__New()
     this.GetUserFilmsSavePosition = UserService__GetUserFilmsSavePosition
     this.GetUserTGCSelect = UserService__GetUserTGCSelect
     this.GetUserTemsOfService = UserService__GetUserTemsOfService
+    this.GetUserPrivacyPolicy = UserService__GetUserPrivacyPolicy
     return this
+end function
+
+function UserService__GetUserPrivacyPolicy()
+    path = GlobalGet("baseUrl") + "wp-json/tgc/v1/site/subscription/description"
+
+    headers = GetTGCHeaders()
+    data = invalid
+    response = getRequest(path, data, headers, false)
+
+    if (response.isSuccess)
+        return ok(ParseJSON(response.response), response.headers)
+    else
+        return error(getErrorReason(response))
+    end if
+
+    return response
 end function
 
 function UserService__GetUserTemsOfService()
@@ -89,7 +106,7 @@ end function
 
 function UserService__GetUserFilmsGenres()
     path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/films/genres"
-    
+
     headers = GetTGCHeaders()
     data = invalid
     response = getRequest(path, data, headers, false)

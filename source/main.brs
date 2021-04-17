@@ -12,6 +12,15 @@ function showSGScreen(args = invalid as Dynamic) as Void
 
     InitGlobals(screen)
 
+
+    if args.contentId <> invalid AND args.mediaType <> invalid
+        scene.DeeplinkingContentID = LCase(args.contentId)
+        scene.DeeplinkingMediaType = LCase(args.mediaType)
+        scene.deepLinkingLand = true
+    else
+        print "[Main][No deeplinking.......]"
+    end if
+
     screen.show()
     scene.ObserveField("exitChannel", port)
 

@@ -2,6 +2,7 @@
     "baseUrl": "https://dev-site.thegreenchannel.tv/",
     "serverBaseUrl" : "",
     "apiKey": "37c8cb50512ba458fb501798708a34f1",
+    "videoInterval" : 10,
     "MenuItems": [{
         "menuId": "home",
         "title": "HOME",

@@ -13,8 +13,13 @@
 
         <field id="isVideoPlayerStopped" type="boolean" alwaysNotify="true"/>
         <field id="videoName" type="string" alwaysNotify="true" />
+        <field id="videoStartPosition" type="integer" value="0" alwaysNotify="true"/>
         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
-
+        <field id="isTrailer" type="boolean" alwaysNotify="true" value="false"/>
+        <field id="lastPositionInSecond" type="integer" value="0"/>
+        <field id="videoOpenState" type="string"/>
+        <field id="videoDuration" type="integer"/>
+        <field id="film_id_play" type="integer"/>
         <function name="ClosePlayer"/>
     </interface>
     <children>

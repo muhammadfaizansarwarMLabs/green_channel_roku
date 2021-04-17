@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="EpisodeRowList" extends="RowList">
+    <script type="text/brightscript" uri="EpisodeRowList.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+
+    <interface>
+      <field id="EpisodeYear" type="string" alwaysNotify="true"/>
+      <field id="episodesContent" type="roArray" value="[]" alwaysNotify="true" onChange="onEpisodeItemsUpdated" />
+      <field id="itemComponentName" type="string" alwaysNotify="true" onChange="onItemComponentNameUpdated"/>
+    </interface>
+</component>

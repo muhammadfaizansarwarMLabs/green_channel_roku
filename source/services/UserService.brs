@@ -23,10 +23,10 @@ function UserService__GuestUser()
 
     data = invalid
 
-    response = getRequest(path, data, headers)
+    response = getRequest(path, data, headers, true)
     ' print "[HomeApi][GetAlbumList][response] : " response
     if (response.isSuccess)
-        return ok(ParseJSON(response.response))
+        return ok(ParseJSON(response.response),response.headers)
     else
         return error(getErrorReason(response))
     end if

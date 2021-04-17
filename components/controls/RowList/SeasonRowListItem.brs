@@ -22,7 +22,7 @@ Sub OnContentChange()
 
 
     if (itemContent.isselected = true)
-        m.iconSelected.visible = true
+        m.iconSelected.visible = false
         m.lTitle.color = m.theme.PrimaryAccentColor
     else
         m.iconSelected.visible = false

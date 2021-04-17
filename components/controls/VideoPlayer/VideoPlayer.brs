@@ -7,11 +7,10 @@ sub init()
     m.theme = GlobalGet("Theme")
     m.fonts = GlobalGet("Fonts")
 
-    m.videoUrl = invalid
-
     m.videoPlayer = m.top.findNode("videoPlayer")
     m.videoPlayer.observeField("state", "OnVideoPlayerStatusChange")
-    
+
+
     m.lastPlayError = false
 
     m.ViewStackManager = CreateViewStackManager()
@@ -39,9 +38,83 @@ end sub
 sub onVisibleChange(event as object)
     if m.top.visible = true then
         m.headers = invalid
-        m.videoUrl = invalid
+        m.videoPlayer.observeField("position","OnVideoPositionChanged")
         videoUrl = m.top.videoUrl
-        PlayVideo(videoUrl)
+        SetupVideo(videoUrl)
+        print "m.top.film_id_play ---> " m.top.film_id_play
+        if(m.top.film_id_play <> 0)
+            getVideoPositionAPI(m.top.film_id_play)
+        else
+            PlayVideo(0)
+        end if
+    end if
+end sub
+
+function SetupVideo(streamUrl as string)
+    m.lastPlayError = false
+    Print "[VideoPlayer] [SetupVideo] =====> "SetupVideo
+    videoContent = createObject("RoSGNode", "ContentNode")
+    videoContent.url = streamUrl
+    videoContent.title = m.top.videoName
+    videoContent.streamformat = "auto"
+
+    videocontent.live = false
+    if(m.RegistryManager.GetUserInfo() <> invalid)
+        cookieValueString = m.RegistryManager.GetCookies()
+        m.videoPlayer.AddHeader("Cookie", cookieValueString)
+    else
+        cookieValueString = m.RegistryManager.GetGuestCookies()
+        m.videoPlayer.AddHeader("Cookie", cookieValueString)
+    end if
+    m.videoPlayer.enableTrickPlay = true
+    m.videoPlayer.visible = true
+    m.videoPlayer.content = videoContent
+end function
+
+sub getVideoPositionAPI(id as integer)
+    m.getPositionData = CreateObject("roSGNode", "ContentServiceAction")
+    m.getPositionData.film_id = id
+    m.getPositionData.functionName = "GetUserFilmsSavePosition"
+    m.getPositionData.ObserveField("result", "OnGetVideoPositionAPIResponse")
+    m.getPositionData.control = "RUN"
+end sub
+
+sub OnGetVideoPositionAPIResponse(event as dynamic)
+    print "OnGetVideoPositionAPIResponse : ================"
+    response = event.getData()
+    if response.ok = true AND response.data <> invalid AND response.data.data <> invalid
+        print"Success"
+        print "m.top.videoDuration : " m.top.videoDuration * 60
+        print "response.data.data : " response.data.data
+        position_seconds = response.data.data.position_seconds
+        if((m.top.videoDuration * 60) - 10 > position_seconds)
+            PlayVideo(position_seconds)
+        else
+            PlayVideo(0)
+        end if
+    else
+        print "Error"
+        PlayVideo(0)
+    end if
+    m.getPositionData = invalid
+end sub
+
+sub PlayVideo(position as integer)
+    if(position > 0 and m.top.isTrailer = false)
+        print"====================> videoplayer seek time : "position
+        m.videoPlayer.seek = position
+    end if
+    m.videoPlayer.control = "play"
+    m.videoPlayer.setFocus(true)
+end sub
+
+sub OnVideoPositionChanged(event as object)
+    m.videoPos = event.getData() \ 1
+    if(m.top.film_id_play <> 0)
+        if(Cint(m.videoPos) MOD m.InitConfigs.videoInterval = 0)
+            print "Position : "Cint(m.videoPlayer.position)
+            saveVideoPositionAPI(m.top.film_id_play,Cint(m.videoPos))
+        end if
     end if
 end sub
 
@@ -50,45 +123,62 @@ sub OnVideoPlayerStatusChange(event as dynamic)
     m.lastVideoStatus = videoStatus
     if videoStatus = "finished" then
       if m.top.videoUrl <> invalid  Then
+          m.top.lastPositionInSecond = m.videoPlayer.duration
+          if(m.top.film_id_play <> 0)
+              saveVideoPositionAPI(m.top.film_id_play,m.videoPlayer.duration)
+          end if
           ClosePlayer()
       end if
 
     else if videoStatus = "error"
         print"Inside error"
+        print "errorCode : " m.videoPlayer.errorCode
+        print "errorMsg : " m.videoPlayer.errorMsg
+        print "errorStr : " m.videoPlayer.errorStr
+        print "errorInfo : " m.videoPlayer.errorInfo
         ClosePlayer()
+    else if videoStatus ="paused"
+        print"Video paused : "m.videoPlayer.position
+        if(m.top.film_id_play <> 0)
+            saveVideoPositionAPI(m.top.film_id_play,Cint(m.videoPlayer.position))
+        end if
     end if
 end sub
 
-Sub ClosePlayer()
+sub saveVideoPositionAPI(id as integer, position_seconds as integer)
+    if m.savePositionDataTask <> invalid Then
+        m.savePositionDataTask.control = "stop"
+    end if
+    m.savePositionDataTask = CreateObject("roSGNode", "ContentServiceAction")
+    m.savePositionDataTask.film_id = id
+    m.savePositionDataTask.position_seconds = position_seconds
+    m.savePositionDataTask.functionName = "SetUserFilmsSavePosition"
+    m.savePositionDataTask.ObserveField("result", "OnSaveVideoPositionAPIResponse")
+    m.savePositionDataTask.control = "RUN"
+end sub
 
+sub OnSaveVideoPositionAPIResponse(event as dynamic)
+    print "OnSaveVideoPositionAPIResponse : "
+    response = event.getData()
+    if response.ok = true AND response.data <> invalid
+        print"success"
+    else
+        print"failed"
+    end if
+    m.savePositionDataTask = invalid
+end sub
+
+Sub ClosePlayer()
+  print"video duration ::: "m.videoPlayer.duration
+  print"video position ::: "Cint(m.videoPlayer.position)
+  m.videoPlayer.unobserveField("position")
   m.top.videoUrl = invalid
   m.videoPlayer.visible = false
   m.videoPlayer.control = "stop"
   m.videoPlayer.content = invalid
   m.top.isVideoPlayerStopped = true
-
+  m.top.videoStartPosition = 0
 end Sub
-
-function PlayVideo(streamUrl as string)
-    m.lastPlayError = false
-    Print "[VideoPlayer] [PlayVideo] =====> "PlayVideo
-    videoContent = createObject("RoSGNode", "ContentNode")
-    videoContent.url = streamUrl
-    videoContent.title = m.top.videoName
-    videoContent.streamformat = "auto"
-
-    videocontent.live = false
-
-    cookieValueString = m.RegistryManager.GetCookies()
-    m.videoPlayer.AddHeader("Cookie", cookieValueString)
-    m.videoPlayer.enableTrickPlay = true
-    m.videoPlayer.visible = true
-    m.videoPlayer.content = videoContent
-    m.videoPlayer.control = "play"
-    m.videoPlayer.setFocus(true)
-
-
-end function
 
 function OnDeletePage(event as dynamic)
 
@@ -96,6 +186,7 @@ function OnDeletePage(event as dynamic)
 	ClosePlayer()
   end if
 end function
+
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
@@ -109,6 +200,10 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 m.videoPlayer.control = "resume"
             end if
         else if key = "back"
+            m.top.lastPositionInSecond = Cint(m.videoPlayer.position)
+            if(m.top.film_id_play <> 0)
+                saveVideoPositionAPI(m.top.film_id_play,Cint(m.videoPlayer.position))
+            end if
             ClosePlayer()
             result = true
         else if key = "down" or key = "up" or key = "left" or key = "right" then

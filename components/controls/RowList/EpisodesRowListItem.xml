@@ -18,23 +18,26 @@
     </interface>
 
     <children>
-        <Poster id="iconSelected" width="450" height="600" uri="pkg:/images/Rectangle_bg.png" translation="[0,0]"/>
-        <Poster id="posterImage" width="450" height="280"
-            LoadWidth="450" LoadHeight="280"
+        <Poster id="backSelectedImage" width="470" height="600" uri="pkg:/images/Rectangle_bg.png" translation="[0,0]"/>
+        <Rectangle id="backSelected" width="470" height="600" translation="[0,0]" visible = "false" color="#8DC740" />
+        <Poster id="posterImage" width="470" height="264"
+            LoadWidth="470" LoadHeight="264"
             loadDisplayMode="scaleToZoom"
             uri="pkg:/images/Rectangle_bg.png"
             loadingBitmapUri="pkg:/images/Rectangle_bg.png"
             visible="true"
             failedBitmapUri="pkg:/images/Rectangle_bg.png"
             translation="[0,0]"/>
-        <Label id="lTitle" translation="[10,300]" maxLines="5" wrap="true" width="430" height="250"/>
-        <LayoutGroup id="timeAndYearGrp"
-              layoutDirection="horiz"
-              itemSpacings="14"
-              translation="[10,560]">
-            <Label id="filmYearLabel" text=""  />
-            <Label id="filmBulletLabel" text="•"/>
-            <Label id="filmTimeLabel" text=""  />
-        </LayoutGroup>
+        <Group id="episodeDescription">
+            <Label id="lTitle" translation="[10,284]" maxLines="5" wrap="true" width="430"/>
+            <LayoutGroup id="timeAndYearGrp"
+                  layoutDirection="horiz"
+                  itemSpacings="14"
+                  translation="[10,544]">
+                <Label id="filmYearLabel" text=""  />
+                <Label id="filmBulletLabel" text="•"/>
+                <Label id="filmTimeLabel" text=""  />
+            </LayoutGroup>
+        </Group>
     </children>
 </component>

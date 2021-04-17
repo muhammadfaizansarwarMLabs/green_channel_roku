@@ -24,12 +24,18 @@
               <CustomLabelList id="SettingsLabellist" translation="[48,375]" labelSize="[445,50]" isBackgroundVisible="false" text_align="center" label_align="left" />
               <LayoutGroup id="userDetailGrp" layoutDirection="vert"
                   horizAlignment="left"
-                  itemSpacings="12"
+                  itemSpacings="60"
                   vertAlignment="center"
                   translation = "[676,460]"
                   visible ="true">
-                  <Label id="userNameText" horizAlign="left" width="800"/>
-                  <Label id="emailText" horizAlign="left" width="800"/>
+                  <LayoutGroup layoutDirection="horiz" horizAlignment="left" itemSpacings="10" vertAlignment="center">
+                      <Label id="userNameLbl" text="User: " horizAlign="left" height="40" vertAlign="center"/>
+                      <Label id="userNameText" horizAlign="left" width="900" height="40" vertAlign="center"/>
+                  </LayoutGroup>
+                  <LayoutGroup layoutDirection="horiz" horizAlignment="left" itemSpacings="10" vertAlignment="center">
+                      <Label id="emailTextLbl" text="Email: " horizAlign="left" height="40" vertAlign="center"/>
+                      <Label id="emailText" horizAlign="left" width="900" height="40" vertAlign="center"/>
+                  </LayoutGroup>
               </LayoutGroup>
           </Group>
           <Group id="mainScenePreloaderGroup" visible="false">

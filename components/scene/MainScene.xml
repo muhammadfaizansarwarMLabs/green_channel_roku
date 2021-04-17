@@ -13,6 +13,23 @@
 
   <interface>
     <field id="IsLoadingData" type="boolean" alwaysNotify="true"/>
+    <field id="IAPID" type="string" value="com.thegreenchannel.rokumonthly.test"/>
+    <field id="startIAPFlow" type="boolean" value="false" onChange="OnStartIAPFlow"/>
+    <field id="IAPNoBtnSelected" type="boolean" value="false" alwaysNotify="true"/>
+    <field id="hasRokuAccess" type="boolean" value="false"/>
+    <field id="isForStartIAP" type="boolean" value="false"/>
+    <field id="productPrice" type="string" />
+    <field id="productFreeTrialQuantity" type="integer" />
+    <field id="productFreeTrialType" type="string" />
+
+    <field id="sentLaunchCompleteEvent" type="boolean" alwaysNotify="true" onChange="sendAppLaunchCompleteBeacon"/>
+		<field id="sentAppDialogInitiateEvent" type="boolean" alwaysNotify="true" onChange="sendAppDialogInitiateBeacon" />
+		<field id="sentAppDialogCompleteEvent" type="boolean" alwaysNotify="true" onChange="sendAppDialogCompleteBeacon" />
+
+    <field id="DeeplinkingContentID" type="string"  />
+		<field id="DeeplinkingMediaType" type="string"  />
+		<field id="DeeplinkMsg" type="string" alwaysNotify="true" onChange="ChangeDeeplinkDialogMessage"/>
+		<field id="deepLinkingLand" type="boolean"/>
 
     <function name="openLabelList" />
     <function name="hideLabelList" />
@@ -25,9 +42,12 @@
     <function name="hideTopBar"/>
     <function name="DeleteControls"/>
     <function name="ShowDetailPage"/>
+    <function name="ShowRegistrationPage"/>
   </interface>
 
   <children>
+      <Timer id="toastMessageTimer" repeat="true" duration="4" />
+      <RokuBillingTask id="billing" />
       <Group id="gPageContainer"/>
       <Group id="mainScenePreloaderGroup" visible="false">
           <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>

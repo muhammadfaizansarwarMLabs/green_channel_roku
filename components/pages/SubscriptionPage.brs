@@ -14,6 +14,8 @@ sub SetLocals()
     m.theme = GlobalGet("theme")
     m.fonts = GlobalGet("Fonts")
     m.InitConfigs = GlobalGet("InitConfigs")
+    m.ViewStackManager = CreateViewStackManager()
+    m.RegistryManager = CreateRegistryManager()
 
     'informatio dialog'
     m.informationPopUpOpen = false
@@ -83,6 +85,11 @@ end sub
 
 sub on_bstartSubBtn_button_pressed()
     print"start subscription pressed"
+    if(m.RegistryManager.GetUserInfo() <> invalid)
+        m.Scene.startIAPFlow = true
+    else
+        m.Scene.callFunc("ShowRegistrationPage", false)
+    end if
 end sub
 
 sub on_btermsBtn_button_pressed()
@@ -90,7 +97,29 @@ sub on_btermsBtn_button_pressed()
 end sub
 
 sub on_bprivacyBtn_button_pressed()
-    ShowHidePrivacyPolicyDialog()
+    getPrivacyPolicyAPI()
+end sub
+
+sub getPrivacyPolicyAPI()
+    ShowHideLoader(true)
+    m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
+    m.getTOSData.functionName = "GetUserPrivacyPolicy"
+    m.getTOSData.ObserveField("result", "OnGetPrivacyAPIResponse")
+    m.getTOSData.control = "RUN"
+end sub
+
+sub OnGetPrivacyAPIResponse(event as dynamic)
+    print "OnPrivacyAPIResponse : "
+    response = event.getData()
+
+    if response.ok = true AND response.data <> invalid
+        m.privacyData = response.data.data.header + response.data.data.body + response.data.data.footer
+        ShowHidePrivacyPolicyDialog()
+    else
+
+    end if
+    m.getTOSData = invalid
+    ShowHideLoader(false)
 end sub
 
 sub getTemsOfUseAPI()
@@ -147,7 +176,7 @@ sub ShowHidePrivacyPolicyDialog()
 
       m.CustomInformationDialog.id = "PrivacyPolicyDialog"
       m.CustomInformationDialog.textHeader = "PRIVACY POLICY"
-      m.CustomInformationDialog.textDescription = "Nunc facilisis ut enim ac sollicitudin. Donec quis nulla nec eros posuere elementum. Duis in neque augue. Integer id purus nec tortor porta cursus. Mauris lobortis pellentesque tristique. Suspendisse potenti. Donec vel suscipit lectus. Quisque porta aliquet mauris eget consequat. In a leo ac ligula mollis Mauris lobortis pellentesque tristique. Suspendisse potenti. Donec vel suscipit lectus. Quisque porta aliquet mauris eget consequat. In a leo ac ligula mollis Mauris lobortis pellentesque tristique. Suspendisse potenti. Donec vel suscipit lectus. Quisque porta aliquet mauris eget consequat. In a leo ac ligula mollis "
+      m.CustomInformationDialog.textDescription = m.privacyData
 
       m.top.appendChild(m.CustomInformationDialog)
       m.CustomInformationDialog.SetFocus(true)
@@ -183,7 +212,12 @@ sub SetupFonts()
     m.conditionalTextLabel.text = "By starting your scubscription you agree to our TERMS OF USE and PRIVACY POLICY"
     m.subscriptionPageLabel.font = m.fonts.NunitoExtrabold50
     m.descriptionTextLabel.font = m.fonts.NunitoRegular26
-    m.descriptionTextLabel.text = "We give a voice to all living things. Are you ready to listen? Join us today and enjoy 7 days of free access to The Green Channel. Then, pay only CAD $9.99 per month to continue exploring our thoughtfully curated collection of award-winning documentaries dealing with today's most urgent environmental questions — and solutions. When you join The Green Channel, you're joining a community of people who care and who have committed to giving back. We give back a portion of every subscription fee to fund the future of environmental filmmaking."
+    trialDays = m.Scene.productFreeTrialQuantity
+    if (trialDays > 0)
+        m.descriptionTextLabel.text = "We give a voice to all living things. Are you ready to listen? Join us today and enjoy " + m.Scene.productFreeTrialQuantity.tostr() + " " + LCase(m.Scene.productFreeTrialType) + " of free access to The Green Channel. Then, pay only " + m.Scene.productPrice + " per month to continue exploring our thoughtfully curated collection of award-winning documentaries dealing with today's most urgent environmental questions — and solutions. When you join The Green Channel, you're joining a community of people who care and who have committed to giving back. We give back a portion of every subscription fee to fund the future of environmental filmmaking."
+    else
+        m.descriptionTextLabel.text = "We give a voice to all living things. Are you ready to listen? Join us today and enjoy The Green Channel. Then, pay only " + m.Scene.productPrice + " per month to continue exploring our thoughtfully curated collection of award-winning documentaries dealing with today's most urgent environmental questions — and solutions. When you join The Green Channel, you're joining a community of people who care and who have committed to giving back. We give back a portion of every subscription fee to fund the future of environmental filmmaking."
+    end if
 end sub
 
 sub setupColor()

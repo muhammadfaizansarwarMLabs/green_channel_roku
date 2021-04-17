@@ -15,5 +15,6 @@
     <field id="isCarousel" type="boolean" value="false"/>
     <field id="isFilm" type="boolean"/>
     <field id="isEpisode" type="boolean" value="false"/>
+    <field id="selectionStatus" type="integer" value="2"/> 
   </interface>
 </component>

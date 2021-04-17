@@ -10,6 +10,7 @@ sub init()
 end sub
 
 sub Initialize()
+    m.Scene.isForStartIAP = false
     getCategoriesAPI()
 end sub
 
@@ -205,6 +206,7 @@ end sub
 
 sub OnGetFilmsAPIResponse(event as dynamic)
     print "OnFilmsAPIResponse : "
+    ShowHideLoader(false)
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
@@ -213,7 +215,6 @@ sub OnGetFilmsAPIResponse(event as dynamic)
     else
 
     end if
-    ShowHideLoader(false)
     m.getFilmsData = invalid
 end sub
 
@@ -280,13 +281,28 @@ end sub
 
 sub showFilmsData()
     filmsDataCategoryWise = []
-
+    deepLinkingFilmDetail = invalid
     if(m.categories <> invalid)
         for each category in m.categories
             categoryFilms = []
             for each film in m.filmsData
                 if(NOT(notContains(film.genres, category)))
                     categoryFilms.push(film)
+                end if
+                if(m.Scene.DeeplinkingContentID.ToInt() = film.id)
+                    deepLinkingFilmDetail = {}
+                    deepLinkingFilmDetail.id = film.id
+                    deepLinkingFilmDetail.title = film.title
+                    deepLinkingFilmDetail.poster_url = film.poster_url
+                    deepLinkingFilmDetail.trailer_url = film.trailer_url
+                    deepLinkingFilmDetail.synopsis = film.synopsis
+                    deepLinkingFilmDetail.award_url = film.award_url
+                    deepLinkingFilmDetail.film_url = film.film_url
+                    deepLinkingFilmDetail.director_and_cast = film.director_and_cast
+                    deepLinkingFilmDetail.production_year = film.production_year
+                    deepLinkingFilmDetail.duration = film.duration_mins
+                    deepLinkingFilmDetail.genres = film.genres
+                    deepLinkingFilmDetail.isFilm = true
                 end if
             end for
             if(categoryFilms <> invalid and categoryFilms.Count() > 0)
@@ -306,6 +322,17 @@ sub showFilmsData()
     end if
     m.VideoMarkupGridControl.visible = false
     m.videoRowlistControl.visible = true
+    if(deepLinkingFilmDetail <> invalid)
+        print "Deeplinkinking Film Detail : "deepLinkingFilmDetail
+        m.Scene.callFunc("ShowDetailPage",deepLinkingFilmDetail,false)
+        if(m.Scene.DeeplinkingMediaType ="series")
+            m.Scene.DeeplinkingMediaType = ""
+            m.Scene.DeeplinkingContentID = ""
+        end if
+    else
+        m.Scene.DeeplinkingMediaType = ""
+        m.Scene.DeeplinkingContentID = ""
+    end if
 end sub
 
 sub showFilmsCategoryWise(selectedCategory as string)

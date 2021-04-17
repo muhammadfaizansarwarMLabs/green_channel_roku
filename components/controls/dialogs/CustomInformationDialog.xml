@@ -15,7 +15,7 @@
 
     <children>
         <Poster id="pLogo" width="1920" height="1080" loadwidth="1920" loadHeight="1080" loadDisplayMode="scaleToFit" translation="[0,0]"  uri="pkg:/images/tgc_roku_bg.png" visible="true" opacity="1.0"/>
-        <Label id="informationMainLabel" text="" translation="[0,271]" horizAlign="center" width="1920"/>
-        <ScrollableText id="descriptionLabel" text="" translation="[327,358]" width="1267" height="650" horizAlign = "center" />
+        <Label id="informationMainLabel" text="" translation="[0,171]" horizAlign="center" width="1920"/>
+        <ScrollableText id="descriptionLabel" text="" translation="[327,258]" width="1267" height="750" horizAlign = "center" />
     </children>
 </component>

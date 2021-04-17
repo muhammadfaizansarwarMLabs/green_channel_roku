@@ -127,16 +127,12 @@ end function
 function OnRowListEpisodesDataReceived()
     episodesItemData = m.top.episodesContent
 
-    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
-      all_content = createObject("roSGNode", "ContentNode")
-    else
-      all_content = m.rlVideoRowList.content
-    end if
+    all_content = createObject("roSGNode", "ContentNode")
     categoryItem = all_content.CreateChild("ContentNode")
     categoryItem.id = "episodes"
     categoryItem.title = ""
     m.rlVideoRowList.itemSize = "[1820, 620]"
-    m.rlVideoRowList.rowItemSize = "[[450, 600]]"
+    m.rlVideoRowList.rowItemSize = "[[470, 600]]"
     m.rlVideoRowList.rowHeights="[600]"
     m.rlVideoRowList.itemComponentName = "EpisodesRowListItem"
     m.rlVideoRowList.focusXOffset="[0]"
@@ -153,9 +149,8 @@ function OnRowListEpisodesDataReceived()
         EpisodesItemData.isEpisode = true
         categoryItem.appendChild(EpisodesItemData)
     end for
-    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
-        m.rlVideoRowList.content = all_content
-    end if
+    m.rlVideoRowList.content = all_content
+
 end function
 
 sub VideoRowList_FocusedChild(event as object)
@@ -206,21 +201,38 @@ sub RlItems_RowItemSelected(event as object)
             director_and_cast : childNode.director_and_cast,
             genres : childNode.genres,
             award_url : childNode.award_url,
-            isFilm : childNode.isFilm
+            isFilm : childNode.isFilm,
+            isEpisode : childNode.isEpisode
             }
         else
             if(childNode.isCarousel <> true)
-                SelectSeasonId(childNode.seasonName)
-                m.top.selectedRowItem = {
-                    seasonName: childNode.seasonName,
-                    episodes: childNode.episodes,
-                    isFilm: childNode.isFilm
-                }
+                if(childNode.isEpisode <> true)
+                    SelectSeasonId(childNode.seasonName)
+                    m.top.selectedRowItem = {
+                        seasonName: childNode.seasonName,
+                        episodes: childNode.episodes,
+                        isFilm: childNode.isFilm,
+                        isEpisode : childNode.isEpisode
+                    }
+                else
+                    m.top.selectedRowItem = {
+                        id : childNode.id,
+                        title: childNode.title,
+                        poster_url: childNode.poster_url,
+                        synopsis: childNode.synopsis,
+                        duration : childNode.duration,
+                        film_url : childNode.film_url,
+                        director_and_cast : childNode.director_and_cast,
+                        isFilm : childNode.isFilm,
+                        isEpisode : childNode.isEpisode
+                    }
+                end if
             else
             m.top.selectedRowItem = {
                 id : childNode.id,
                 title : childNode.title,
-                poster_url : childNode.poster_url
+                poster_url : childNode.poster_url,
+                isEpisode : childNode.isEpisode
             }
             end if
         end if

@@ -95,7 +95,7 @@ function postRequest(path as String, data as Dynamic, headers as Dynamic, requir
                 else
                   successResponse = success(event.GetString())
                 end if
-                 print "BaseRequester : Success response : "  successResponse
+                 'print "BaseRequester : Success response : "  successResponse
                 return successResponse
             else
                 failureResponse = fail(code, event.GetString())

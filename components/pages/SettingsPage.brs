@@ -14,10 +14,12 @@ end sub
 
 sub Initialize()
     if(m.RegistryManager.GetUserInfo() <> invalid)
+        m.userDetailGrp.visible = true
         labelListData = ["TERMS OF USE","PRIVACY POLICY","SIGN OUT"]
-        m.userNameText.text = "User: " + m.RegistryManager.GetUserInfo().username
-        m.emailText.text = "Email: " + m.RegistryManager.GetUserInfo().email
+        m.userNameText.text = m.RegistryManager.GetUserInfo().username
+        m.emailText.text = m.RegistryManager.GetUserInfo().email
     else
+        m.userDetailGrp.visible = false
         labelListData = ["TERMS OF USE","PRIVACY POLICY","SIGN IN"]
     end if
     labelData = {
@@ -41,7 +43,10 @@ end sub
 
 sub SetControls()
     m.SettingsLabellist = m.top.findNode("SettingsLabellist")
+    m.userDetailGrp = m.top.findNode("userDetailGrp")
+    m.userNameLbl = m.top.findNode("userNameLbl")
     m.userNameText = m.top.findNode("userNameText")
+    m.emailTextLbl = m.top.findNode("emailTextLbl")
     m.emailText = m.top.findNode("emailText")
     m.mainSettingPageGrp = m.top.findNode("mainSettingPageGrp")
 end sub
@@ -87,7 +92,7 @@ sub OnCategorySelected(event as dynamic)
         getTemsOfUseAPI()
 
     else if(data = "PRIVACY POLICY")
-        ShowHidePrivacyPolicyDialog()
+        getPrivacyPolicyAPI()
     else if(data = "SIGN OUT")
         ShowHideLogoutConfirmationDialog()
     else if(data = "SIGN IN")
@@ -105,12 +110,34 @@ sub getTemsOfUseAPI()
 end sub
 
 sub OnGetTOSAPIResponse(event as dynamic)
-    print "OnCategoriesAPIResponse : "
+    print "OnTOSAPIResponse : "
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
         m.tosData = response.data.data
         ShowHideTermsOfUseDialog()
+    else
+
+    end if
+    m.getTOSData = invalid
+    ShowHideLoader(false)
+end sub
+
+sub getPrivacyPolicyAPI()
+    ShowHideLoader(true)
+    m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
+    m.getTOSData.functionName = "GetUserPrivacyPolicy"
+    m.getTOSData.ObserveField("result", "OnGetPrivacyAPIResponse")
+    m.getTOSData.control = "RUN"
+end sub
+
+sub OnGetPrivacyAPIResponse(event as dynamic)
+    print "OnPrivacyAPIResponse : "
+    response = event.getData()
+
+    if response.ok = true AND response.data <> invalid
+        m.privacyData = response.data.data.header + response.data.data.body + response.data.data.footer
+        ShowHidePrivacyPolicyDialog()
     else
 
     end if
@@ -152,7 +179,7 @@ sub ShowHidePrivacyPolicyDialog()
 
       m.CustomInformationDialog.id = "PrivacyPolicyDialog"
       m.CustomInformationDialog.textHeader = "PRIVACY POLICY"
-      m.CustomInformationDialog.textDescription = "Nunc facilisis ut enim ac sollicitudin. Donec quis nulla nec eros posuere elementum. Duis in neque augue. Integer id purus nec tortor porta cursus. Mauris lobortis pellentesque tristique. Suspendisse potenti. Donec vel suscipit lectus. Quisque porta aliquet mauris eget consequat. In a leo ac ligula mollis Mauris lobortis pellentesque tristique. Suspendisse potenti. Donec vel suscipit lectus. Quisque porta aliquet mauris eget consequat. In a leo ac ligula mollis Mauris lobortis pellentesque tristique. Suspendisse potenti. Donec vel suscipit lectus. Quisque porta aliquet mauris eget consequat. In a leo ac ligula mollis "
+      m.CustomInformationDialog.textDescription = m.privacyData
 
       m.top.appendChild(m.CustomInformationDialog)
       m.Scene.callFunc("hideTopBar")
@@ -220,8 +247,10 @@ sub openLabelList( data as dynamic)
 end sub
 
 sub SetupFonts()
-    m.userNameText.font = m.fonts.NunitoRegular50
-    m.emailText.font = m.fonts.NunitoRegular50
+    m.userNameText.font = m.fonts.NunitoRegular40
+    m.emailText.font = m.fonts.NunitoRegular40
+    m.userNameLbl.font = m.fonts.NunitoRegular50
+    m.emailTextLbl.font = m.fonts.NunitoRegular50
 end sub
 
 sub setupColor()

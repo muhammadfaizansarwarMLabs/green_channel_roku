@@ -47,12 +47,12 @@
                       <Label id="filmBulletLabel" text="•"/>
                       <Label id="filmTimeLabel" text=""  />
                   </LayoutGroup>
-                  <Label id="filmSynopsysLabel" text="" wrap="true" maxLines="24" lineSpacing="0" horizAlign="left" width="1242"/>
+                  <Label id="filmSynopsysLabel" text="" wrap="true" maxLines="20" lineSpacing="0" horizAlign="left" width="1242"/>
               </LayoutGroup>
           </Group>
           <Group id="seasonDetailGrp" translation="[80,930]">
               <VideoRowList id="SeasonsRowListControl" translation="[0,0]" visible="true"/>
-              <VideoRowList id="EpisodesRowListControl" translation="[0,140]" visible="true"/>
+              <EpisodeRowList id="EpisodesRowListControl" translation="[0,200]" visible="true"/>
           </Group>
           <VideoPlayerControl id="videoPlayerControl" visible = "false" />
           <Animation id="RowListDownAnimation"
@@ -67,8 +67,13 @@
                  duration="0.5"
                  repeat="false"
                  easeFunction="linear">
-              <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[80.0, 150.0], [80.0, 930.0]]" fieldToInterp="VideoRowListControl.translation"/>
+              <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[80.0, 150.0], [80.0, 930.0]]" fieldToInterp="seasonDetailGrp.translation"/>
               <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="DetailGrp.opacity"/>
           </Animation>
+          <Group id="mainScenePreloaderGroup" visible="false">
+              <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
+              <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
+              <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
+          </Group>
     </children>
 </component>

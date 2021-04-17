@@ -45,6 +45,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             else if(m.top.id = "PrivacyPolicyDialog")
                 m.top.isBackPressed = true
                 result = true
+            else
+                m.top.isBackPressed = true
+                result = true
             end if
 
         end if

@@ -149,14 +149,29 @@ sub OnSignInWithPasswordAPIResponse(event as dynamic)
         m.headers = response.headers
         SetCookieToRegistry()
         m.RegistryManager.SaveOpenMode("LOGGEDIN")
-        m.Scene.callFunc("DeleteControls")
-        m.Scene.callFunc("CreateTopBar")
-        m.Scene.callFunc("ShowHomePage",true)
+        m.RegistryManager.SaveUserName(m.top.userName)
+        m.RegistryManager.SaveUserPassword(m.top.password)
+        if(m.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.hasRokuAccess = true or m.Scene.isForStartIAP = false)
+            m.Scene.callFunc("DeleteControls")
+            m.Scene.callFunc("CreateTopBar")
+            m.Scene.callFunc("ShowHomePage",true)
+        else
+            m.Scene.ObserveField("IAPNoBtnSelected","onIAPNoBtnPress")
+            m.Scene.startIAPFlow = true
+        end if
     else
         ShowHideErrorDialog()
     end if
     ShowHideLoader(false)
     m.signInWithPassword = invalid
+end sub
+
+sub onIAPNoBtnPress()
+    m.Scene.callFunc("DeleteControls")
+    m.Scene.callFunc("CreateTopBar")
+    m.Scene.callFunc("ShowHomePage",true)
+    m.Scene.unobserveField("IAPNoBtnSelected")
+
 end sub
 
 function SetCookieToRegistry()

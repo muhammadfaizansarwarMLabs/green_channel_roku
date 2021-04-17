@@ -70,12 +70,16 @@ sub OnLogoutAPIResponse(event as dynamic)
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
-        m.RegistryManager.ClearUserInfo()
-        m.RegistryManager.ClearCookies()
-        m.Scene.callFunc("ShowSelectionPage",true)
-        m.Scene.callFunc("DeleteControls")
+        print "Logout Success"
     else
+        print "Logout Failed"
     end if
+
+    m.RegistryManager.ClearUserInfo()
+    m.RegistryManager.ClearCookies()
+    m.Scene.callFunc("ShowSelectionPage",true)
+    m.Scene.callFunc("DeleteControls")
+
     ShowHideLoader(false)
     m.CallLogout = invalid
 end sub

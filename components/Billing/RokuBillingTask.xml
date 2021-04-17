@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- ********** Copyright 2015 Roku Corp.  All Rights Reserved. ********** -->
+
+<component name="RokuBillingTask" extends="Task">
+    <interface>
+        <field id="userDataToShare"     type="string"        alwaysNotify="true"    value="email"/>
+        <field id="purchaseID"       type="string"           alwaysNotify="true"    onChange="OnPurchaseIDChanged"/>
+        <field id="products"            type="assocarray"    alwaysNotify="true"/>
+        <field id="purchaseResult"      type="assocarray"    alwaysNotify="true"/>
+    </interface>
+
+    <script type="text/brightscript"  uri="pkg:/components/Billing/RokuBillingTask.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+</component>

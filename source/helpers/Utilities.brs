@@ -76,15 +76,10 @@ function GetUriConfig() as object
 end function
 
 Function GetOsVersion() as string
-  version = createObject("roDeviceInfo").GetVersion()
-
-  major = Mid(version, 3, 1)
-  minor = Mid(version, 5, 2)
-  'build = Mid(version, 8, 5)
-
-  return major + "." + minor
+  version = createObject("roDeviceInfo").GetOSVersion()
+  print "version :: " version
+  return version.major + "." + version.minor + "." + version.revision + "." + version.build
 end Function
-
 
 Function GetAppVersion() as string
   manifest = GetManifestAsAA()

@@ -7,6 +7,7 @@ Sub init()
     m.filmYearLabel = m.top.findNode("filmYearLabel")
     m.filmTimeLabel = m.top.findNode("filmTimeLabel")
     m.filmBulletLabel = m.top.findNode("filmBulletLabel")
+    m.backSelected = m.top.findNode("backSelected")
     m.top.lastFocusPercent = 0
     SetupFonts()
     changeFocus(0)
@@ -26,6 +27,25 @@ Sub OnContentChange()
     m.posterImage.uri = itemContent.poster_url
     m.filmTimeLabel.text = itemContent.duration.ToStr() +" min"
     m.filmYearLabel.text = itemContent.production_year
+    if(itemContent.selectionStatus = 0)
+        m.backSelected.visible = false
+        m.filmYearLabel.color = m.theme.White
+        m.filmTimeLabel.color = m.theme.White
+        m.filmBulletLabel.color = m.theme.White
+        m.lTitle.color = m.theme.White
+    else if(itemContent.selectionStatus = 1)
+        m.backSelected.visible = true
+        m.filmYearLabel.color = "#000000"
+        m.filmTimeLabel.color = "#000000"
+        m.filmBulletLabel.color = "#000000"
+        m.lTitle.color = "#000000"
+    else
+        m.backSelected.visible = false
+        m.filmYearLabel.color = m.theme.White
+        m.filmTimeLabel.color = m.theme.White
+        m.filmBulletLabel.color = m.theme.White
+        m.lTitle.color = m.theme.White
+    end if
 
     m.lTitle.visible = true
 end sub

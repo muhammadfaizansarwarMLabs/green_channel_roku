@@ -46,3 +46,8 @@ function GetUserTemsOfService() as void
     response = ContentService().GetUserTemsOfService()
     m.top.result = response
 end function
+
+function GetUserPrivacyPolicy() as void
+    response = ContentService().GetUserPrivacyPolicy()
+    m.top.result = response
+end function
