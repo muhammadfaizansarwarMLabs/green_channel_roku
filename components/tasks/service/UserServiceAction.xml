@@ -11,6 +11,7 @@
     <field id="username" type="string"/>
     <field id="email" type="string"/>
     <field id="password" type="string"/>
+    <field id="applicationTransactionId" type="string"/>
     <field id="result" type="assocarray"/>
   </interface>
 </component>

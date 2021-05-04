@@ -302,20 +302,20 @@ function SetGuestCookieToRegistry()
 end function
 
 function GetCookieObject(cookie as dynamic) as string
-  cookieValue = cookie.split(";")
+    cookieValue = cookie.split(";")
 
-  For each item in cookieValue
-    cookieKeyValue = item.split("=")
-    if cookieKeyValue.count() > 1 then
-      key = cookieKeyValue[0].trim()
-      value = cookieKeyValue[1].trim()
-      if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
-          return Key+"="+value+"; "
-      end if
-    end if
-  End For
+    For each item in cookieValue
+        cookieKeyValue = item.split("=")
+        if cookieKeyValue.count() > 1 then
+            key = cookieKeyValue[0].trim()
+            value = cookieKeyValue[1].trim()
+            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
+                return Key+"="+value+"; "
+            end if
+        end if
+    End For
 
-  return ""
+    return ""
 end function
 
 sub OnStartIAPFlow()
@@ -333,6 +333,12 @@ sub OnStartIAPFlow()
 end sub
 
 sub SetupBilling()
+    if(m.InitConfigs.IsProductionRelease = true)
+        m.top.IAPID = m.InitConfigs.ProductionIAPID
+    else
+        m.top.IAPID = m.InitConfigs.TestIAPID
+    end if
+    ?"IAP ID: "m.top.IAPID
     ShowHideLoader(true)
     m.billing = m.top.FindNode("billing")
     m.billing.ObserveField("products", "On_Products_Fetched")
@@ -344,7 +350,7 @@ end sub
 function On_Products_Fetched()
     subscriptions = []
     for each item in m.billing.products.validpurchased.list
-        print "item : " item
+        'print "item : " item
         subscriptions.Push(item.code + " > " + item.name + " " + item.cost)
     end for
 
@@ -370,12 +376,43 @@ function On_Purchased()
         m.top.hasRokuAccess = true
         m.Scene.callFunc("DeleteControls")
         'Need to add validate receipt API. here before login API
-        CallSignInWithPassword(m.RegistryManager.GetUserName(),m.RegistryManager.GetUserPassword())
+        CallValidateTransactionAPI(m.RegistryManager.GetUserName(),m.RegistryManager.GetUserPassword(), m.billing.purchaseResult.purchaseId)
+
     else
         print "FAILED >> Failed to purchase"
         ShowErrorMessageDialog("Error", "Failed to purchase subscription.", false)
     end if
 end function
+
+sub CallValidateTransactionAPI(username as string, password as string, purchaseId as string)
+    ShowHideLoader(true)
+    m.validateTransaction = CreateObject("roSGNode", "UserServiceAction")
+    m.validateTransaction.username = username
+    m.validateTransaction.password = password
+    m.validateTransaction.applicationTransactionId = purchaseId
+    m.validateTransaction.functionName = "ValidateTransaction"
+    m.validateTransaction.ObserveField("result", "OnValidateTransactionAPIResponse")
+    m.validateTransaction.control = "RUN"
+end sub
+
+sub OnValidateTransactionAPIResponse(event as dynamic)
+    response = event.getData()
+
+    if response.ok = true AND response.data <> invalid
+        print "success response API validate transaction: "
+        if(response.data.data.validated = true)
+            ShowErrorMessageDialog("Congratulations","You have subscribed successfully. Enjoy!",false,true)
+        else
+            ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false,true)
+        end if
+    else
+        print "Error Resopnse validate transaction" response
+        ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false,true)
+    end if
+    ShowHideLoader(false)
+
+    m.validateTransaction = invalid
+end sub
 
 sub checkPurchaseIDAvailableToPurchase(purchaseID as string) as boolean
     availForPurchase = false
@@ -424,7 +461,7 @@ sub UpdatePurchaseStatus()
     'ItemAlreadyPurchased(card.product)
 end sub
 
-sub ShowErrorMessageDialog(titleText as string, messageText as string, isShowYesNoButtons as boolean)
+sub ShowErrorMessageDialog(titleText as string, messageText as string, isShowYesNoButtons as boolean, isTransactipAPIFail = false as boolean)
 		buttons = []
 
 		m.isShowYesNoButtons = isShowYesNoButtons
@@ -435,8 +472,11 @@ sub ShowErrorMessageDialog(titleText as string, messageText as string, isShowYes
 		else
 				buttons.push(CreateButtonData("OK", "okBtn"))
 		end if
-
-		ShowMessageDialog(titleText, messageText, buttons)
+    if(isTransactipAPIFail = true)
+        ShowMessageDialog(titleText, messageText, buttons, isTransactipAPIFail)
+    else
+		    ShowMessageDialog(titleText, messageText, buttons)
+    end if
 end sub
 
 ' Message dialog button section'
@@ -464,7 +504,17 @@ sub messageDialogButtonGroup_ButtonSelected(event as dynamic)
     m.top.IAPNoBtnSelected = true
 end sub
 
-sub ShowMessageDialog(titleText as string, messageText as string, buttons as object)
+sub messageDialogTransactionFailButtonGroup_ButtonSelected(event as dynamic)
+    data = event.GetData()
+
+    m.SubscribeDialog = false
+
+		' Close dialog in all cases'
+		CloseMessageDialog()
+    CallSignInWithPassword(m.RegistryManager.GetUserName(),m.RegistryManager.GetUserPassword())
+end sub
+
+sub ShowMessageDialog(titleText as string, messageText as string, buttons as object, isTransactipAPIFail = false as boolean)
 		if (m.MessageDialog <> invalid) then
 				m.top.removeChild(m.MessageDialog)
 		end if
@@ -475,8 +525,11 @@ sub ShowMessageDialog(titleText as string, messageText as string, buttons as obj
 		m.MessageDialog.buttons = buttons
 		m.MessageDialog.title = titleText
 		m.MessageDialog.message = messageText
-
-		m.MessageDialog.observeField("selectedButton","messageDialogButtonGroup_ButtonSelected")
+    if(isTransactipAPIFail = true)
+        m.MessageDialog.observeField("selectedButton","messageDialogTransactionFailButtonGroup_ButtonSelected")
+    else
+		    m.MessageDialog.observeField("selectedButton","messageDialogButtonGroup_ButtonSelected")
+    end if
 		m.top.appendChild(m.MessageDialog)
 
 		m.MessageDialog.setFocus(true)

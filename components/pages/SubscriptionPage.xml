@@ -4,11 +4,11 @@
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-     <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
 
-     <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
-     <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
-     <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
 
     <interface>
        <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->

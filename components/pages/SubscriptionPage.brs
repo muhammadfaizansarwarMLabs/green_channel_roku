@@ -60,7 +60,6 @@ sub CreateBusySpinnerControls()
 end sub
 
 sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false as boolean, isRight = false as boolean, isBottom = false as boolean)
-
     m.scene.IsLoadingData = isShow
     m.mainScenePreloaderGroup.visible = isShow
     m.mainScenePreloaderGroup.setFocus(isShow)

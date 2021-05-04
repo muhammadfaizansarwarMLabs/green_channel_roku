@@ -41,7 +41,6 @@ sub onVisibleChange(event as object)
         m.videoPlayer.observeField("position","OnVideoPositionChanged")
         videoUrl = m.top.videoUrl
         SetupVideo(videoUrl)
-        print "m.top.film_id_play ---> " m.top.film_id_play
         if(m.top.film_id_play <> 0)
             getVideoPositionAPI(m.top.film_id_play)
         else
@@ -169,22 +168,19 @@ sub OnSaveVideoPositionAPIResponse(event as dynamic)
 end sub
 
 Sub ClosePlayer()
-  print"video duration ::: "m.videoPlayer.duration
-  print"video position ::: "Cint(m.videoPlayer.position)
-  m.videoPlayer.unobserveField("position")
-  m.top.videoUrl = invalid
-  m.videoPlayer.visible = false
-  m.videoPlayer.control = "stop"
-  m.videoPlayer.content = invalid
-  m.top.isVideoPlayerStopped = true
-  m.top.videoStartPosition = 0
+    m.videoPlayer.unobserveField("position")
+    m.top.videoUrl = invalid
+    m.videoPlayer.visible = false
+    m.videoPlayer.control = "stop"
+    m.videoPlayer.content = invalid
+    m.top.isVideoPlayerStopped = true
+    m.top.videoStartPosition = 0
 end Sub
 
 function OnDeletePage(event as dynamic)
-
-  if event.GetData() Then
-	ClosePlayer()
-  end if
+    if event.GetData() Then
+  	   ClosePlayer()
+    end if
 end function
 
 

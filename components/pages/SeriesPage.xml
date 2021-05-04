@@ -4,7 +4,7 @@
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-     <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
 
     <interface>
        <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->

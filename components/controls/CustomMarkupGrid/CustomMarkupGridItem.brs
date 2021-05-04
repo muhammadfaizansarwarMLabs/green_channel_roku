@@ -14,16 +14,16 @@ sub init()
 end sub
 
 sub OnImageLoad(event as Object)
-  status = event.GetData()
-  if event.GetData() = "ready" then
-      m.pMovieImage.visible = true
-      m.slPosterTitle.visible = false
+    status = event.GetData()
+    if event.GetData() = "ready" then
+        m.pMovieImage.visible = true
+        m.slPosterTitle.visible = false
 
-  else
-      m.pMovieImage.visible = false
-      m.slPosterTitle.visible = true
+    else
+        m.pMovieImage.visible = false
+        m.slPosterTitle.visible = true
 
-  end if
+    end if
 end sub
 
 sub ItemContent_Changed()

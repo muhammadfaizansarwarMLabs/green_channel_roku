@@ -25,6 +25,16 @@ function RegisterUser() as void
     m.top.result = response
 end function
 
+function ValidateTransaction() as void
+    registerParams = {
+      "username": m.top.username
+      "transaction_id" : m.top.applicationTransactionId,
+      "password" : m.top.password
+    }
+    response = UserService().ValidateTransaction(registerParams)
+    m.top.result = response
+end function
+
 function GuestUser() as void
 
     response = UserService().GuestUser()

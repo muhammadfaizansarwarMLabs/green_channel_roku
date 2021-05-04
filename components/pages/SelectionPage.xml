@@ -16,31 +16,31 @@
     </interface>
 
     <children>
-      <Group translation="[0,0]">
-          <Poster id="pLogo" uri="pkg:/images/TGC-Logo.png" width="500" height="450" loadDisplayMode="scaleToFit" translation="[408,315]" visible="true" opacity="1.0"/>
-          <ButtonGroup
-              id="BrowseBtnGrp"
-              layoutDirection="vert"
-              horizAlignment="center"
-              itemSpacings="28"
-              default_focus_index="0" translation = "[1622.5,50]">
-                <RectangularButton id="browseBtn" translation="[1400,50]" isZoom="true" width="445" height="80" />
-          </ButtonGroup>
-          <ButtonGroup
-              id="SelectionButtonGroup"
-              layoutDirection="vert"
-              horizAlignment="center"
-              itemSpacings="28"
-              default_focus_index="0" translation = "[1290.5,446]">
+        <Group translation="[0,0]">
+            <Poster id="pLogo" uri="pkg:/images/TGC-Logo.png" width="500" height="450" loadDisplayMode="scaleToFit" translation="[408,315]" visible="true" opacity="1.0"/>
+            <ButtonGroup
+                id="BrowseBtnGrp"
+                layoutDirection="vert"
+                horizAlignment="center"
+                itemSpacings="28"
+                default_focus_index="0" translation = "[1622.5,50]">
+                  <RectangularButton id="browseBtn" translation="[1400,50]" isZoom="true" width="445" height="80" />
+            </ButtonGroup>
+            <ButtonGroup
+                id="SelectionButtonGroup"
+                layoutDirection="vert"
+                horizAlignment="center"
+                itemSpacings="28"
+                default_focus_index="0" translation = "[1290.5,446]">
 
-              <RectangularButton id="freeForBtn" isZoom="true" translation = "[0,0]" width="445" height="80" />
-              <RectangularButton id="loginBtn" isZoom="true" translation = "[0,0]" width="445" height="80" />
-          </ButtonGroup>
-      </Group>
-      <Group id="mainScenePreloaderGroup" visible="false">
-          <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
-          <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
-          <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
-      </Group>
+                <RectangularButton id="freeForBtn" isZoom="true" translation = "[0,0]" width="445" height="80" />
+                <RectangularButton id="loginBtn" isZoom="true" translation = "[0,0]" width="445" height="80" />
+            </ButtonGroup>
+        </Group>
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
+            <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
+        </Group>
     </children>
 </component>

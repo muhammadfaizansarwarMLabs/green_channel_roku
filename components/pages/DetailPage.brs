@@ -84,7 +84,7 @@ sub OnEpisodeSelected(event as dynamic)
     childNode = childRow.getChild(m.EpisodeIndexData[1])
     if(childNode.selectionStatus = 0)
         if(isUserValid())
-            if(m.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.hasRokuAccess = true)
+            if(m.RegistryManager.GetUserInfo().subscription_enabled = true) 'or m.Scene.hasRokuAccess = true)
                 print"EPISODE ID: " childNode
                 m.videoPlayerControl.film_id_play = childNode.id.ToInt()
                 m.videoPlayerControl.videoUrl = childNode.film_url
@@ -156,8 +156,6 @@ sub OnVideoPlayerStopped()
         m.DetailBtnGrp.setFocus(true)
         m.DetailBtnGrp.manual_focus_index = 1
     end if
-    print "lastpositioninsecond: "m.videoPlayerControl.lastPositionInSecond
-    print"videoPlayerControl.film_id_play : "m.videoPlayerControl.film_id_play
 
     m.videoPlayerControl.lastPositionInSecond = 0
     m.videoPlayerControl.film_id_play = 0
@@ -195,7 +193,7 @@ sub on_bwatchNowBtn_button_pressed()
     print "Watch Now Pressed"
     details = m.top.detailData
     if(isUserValid())
-        if(m.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.hasRokuAccess = true)
+        if(m.RegistryManager.GetUserInfo().subscription_enabled = true) '' or m.Scene.hasRokuAccess = true)
             if(details.isFilm = true)
                 final_film_id = 0
                 if(type(details.id) = "roString")
@@ -343,12 +341,10 @@ sub OnFocusedChild()
             m.EpisodesRowListControl.setFocus(true)
         end if
     end if
-
 end sub
 
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-
     result = false
     if press then
         print "keyevent DetailPage => " key " "press

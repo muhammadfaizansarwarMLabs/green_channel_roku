@@ -191,7 +191,7 @@ sub OnSignInWithPasswordAPIResponse(event as dynamic)
         m.RegistryManager.SaveOpenMode("LOGGEDIN")
         m.RegistryManager.SaveUserName(m.top.userName)
         m.RegistryManager.SaveUserPassword(m.top.password)
-        if(m.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.hasRokuAccess = true)
+        if(m.RegistryManager.GetUserInfo().subscription_enabled = true) 'or m.Scene.hasRokuAccess = true)
             m.Scene.callFunc("DeleteControls")
             m.Scene.callFunc("CreateTopBar")
             m.Scene.callFunc("ShowHomePage",true)
@@ -234,20 +234,20 @@ function SetCookieToRegistry()
 end function
 
 function GetCookieObject(cookie as dynamic) as string
-  cookieValue = cookie.split(";")
+    cookieValue = cookie.split(";")
 
-  For each item in cookieValue
-    cookieKeyValue = item.split("=")
-    if cookieKeyValue.count() > 1 then
-      key = cookieKeyValue[0].trim()
-      value = cookieKeyValue[1].trim()
-      if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
-          return Key+"="+value+"; "
-      end if
-    end if
-  End For
+    For each item in cookieValue
+        cookieKeyValue = item.split("=")
+        if cookieKeyValue.count() > 1 then
+            key = cookieKeyValue[0].trim()
+            value = cookieKeyValue[1].trim()
+            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
+                return Key+"="+value+"; "
+            end if
+        end if
+    End For
 
-  return ""
+    return ""
 end function
 
 sub ShowHideErrorDialog(openFrom=" " as string)

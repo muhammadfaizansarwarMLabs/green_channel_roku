@@ -74,10 +74,6 @@ end sub
 sub on_bBrowseBtn_button_pressed()
     print"browse"
     CallGuestAPI()
-    'm.Scene.callFunc("DeleteControls")
-    'm.Scene.callFunc("CreateTopBar")
-    'm.Scene.callFunc("ShowHomePage",true)
-    'm.RegistryManager.SaveOpenMode("BROWSE")
 end sub
 
 sub CallGuestAPI()
@@ -118,7 +114,7 @@ function SetCookieToRegistry()
         end if
     End For
     if cookieValueString <> invalid and cookieValueString <> "" then
-        print "---------- SetHeaderAndSave -----" 
+        print "---------- SetHeaderAndSave -----"
         m.RegistryManager.SaveGuestCookies(cookieValueString)
         GlobalSet("guestCookie",cookieValueString)
     end if

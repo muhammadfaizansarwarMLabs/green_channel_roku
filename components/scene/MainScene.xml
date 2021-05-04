@@ -1,58 +1,58 @@
 <?xml version = "1.0" encoding = "utf-8" ?>
 <!-- Copyright 2016 Roku Corp. All Rights Reserved. -->
 <component name="MainScene" extends="Scene">
-  <script type="text/brightscript" uri="pkg:/components/scene/MainScene.brs"/>
+    <script type="text/brightscript" uri="pkg:/components/scene/MainScene.brs"/>
 
-  <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
 
-  <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
 
-  <interface>
-    <field id="IsLoadingData" type="boolean" alwaysNotify="true"/>
-    <field id="IAPID" type="string" value="com.thegreenchannel.rokumonthly.test"/>
-    <field id="startIAPFlow" type="boolean" value="false" onChange="OnStartIAPFlow"/>
-    <field id="IAPNoBtnSelected" type="boolean" value="false" alwaysNotify="true"/>
-    <field id="hasRokuAccess" type="boolean" value="false"/>
-    <field id="isForStartIAP" type="boolean" value="false"/>
-    <field id="productPrice" type="string" />
-    <field id="productFreeTrialQuantity" type="integer" />
-    <field id="productFreeTrialType" type="string" />
+    <interface>
+        <field id="IsLoadingData" type="boolean" alwaysNotify="true"/>
+        <field id="IAPID" type="string" value="com.thegreenchannel.rokumonthly.test"/>
+        <field id="startIAPFlow" type="boolean" value="false" onChange="OnStartIAPFlow"/>
+        <field id="IAPNoBtnSelected" type="boolean" value="false" alwaysNotify="true"/>
+        <field id="hasRokuAccess" type="boolean" value="false"/>
+        <field id="isForStartIAP" type="boolean" value="false"/>
+        <field id="productPrice" type="string" />
+        <field id="productFreeTrialQuantity" type="integer" />
+        <field id="productFreeTrialType" type="string" />
 
-    <field id="sentLaunchCompleteEvent" type="boolean" alwaysNotify="true" onChange="sendAppLaunchCompleteBeacon"/>
-		<field id="sentAppDialogInitiateEvent" type="boolean" alwaysNotify="true" onChange="sendAppDialogInitiateBeacon" />
-		<field id="sentAppDialogCompleteEvent" type="boolean" alwaysNotify="true" onChange="sendAppDialogCompleteBeacon" />
+        <field id="sentLaunchCompleteEvent" type="boolean" alwaysNotify="true" onChange="sendAppLaunchCompleteBeacon"/>
+    		<field id="sentAppDialogInitiateEvent" type="boolean" alwaysNotify="true" onChange="sendAppDialogInitiateBeacon" />
+    		<field id="sentAppDialogCompleteEvent" type="boolean" alwaysNotify="true" onChange="sendAppDialogCompleteBeacon" />
 
-    <field id="DeeplinkingContentID" type="string"  />
-		<field id="DeeplinkingMediaType" type="string"  />
-		<field id="DeeplinkMsg" type="string" alwaysNotify="true" onChange="ChangeDeeplinkDialogMessage"/>
-		<field id="deepLinkingLand" type="boolean"/>
+        <field id="DeeplinkingContentID" type="string"  />
+    		<field id="DeeplinkingMediaType" type="string"  />
+    		<field id="DeeplinkMsg" type="string" alwaysNotify="true" onChange="ChangeDeeplinkDialogMessage"/>
+    		<field id="deepLinkingLand" type="boolean"/>
 
-    <function name="openLabelList" />
-    <function name="hideLabelList" />
-    <function name="ShowSelectionPage"/>
-    <function name="ShowSubscriptionPage" />
-    <function name="ShowLoginPage" />
-    <function name="CreateTopBar"/>
-    <function name="ShowHomePage"/>
-    <function name="showTopBar"/>
-    <function name="hideTopBar"/>
-    <function name="DeleteControls"/>
-    <function name="ShowDetailPage"/>
-    <function name="ShowRegistrationPage"/>
-  </interface>
+        <function name="openLabelList" />
+        <function name="hideLabelList" />
+        <function name="ShowSelectionPage"/>
+        <function name="ShowSubscriptionPage" />
+        <function name="ShowLoginPage" />
+        <function name="CreateTopBar"/>
+        <function name="ShowHomePage"/>
+        <function name="showTopBar"/>
+        <function name="hideTopBar"/>
+        <function name="DeleteControls"/>
+        <function name="ShowDetailPage"/>
+        <function name="ShowRegistrationPage"/>
+    </interface>
 
-  <children>
-      <Timer id="toastMessageTimer" repeat="true" duration="4" />
-      <RokuBillingTask id="billing" />
-      <Group id="gPageContainer"/>
-      <Group id="mainScenePreloaderGroup" visible="false">
-          <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
-          <BusySpinner id="mainScenePreloader" translation="[880, 400]" control="start" clockwise="true" spinInterval="0.8"/>
-          <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
-      </Group>
-  </children>
+    <children>
+        <Timer id="toastMessageTimer" repeat="true" duration="4" />
+        <RokuBillingTask id="billing" />
+        <Group id="gPageContainer"/>
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
+            <BusySpinner id="mainScenePreloader" translation="[880, 400]" control="start" clockwise="true" spinInterval="0.8"/>
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
+        </Group>
+    </children>
 </component>

@@ -4,11 +4,11 @@
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-     <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
 
-     <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
-     <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
-     <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
 
     <interface>
          <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
@@ -39,7 +39,7 @@
             <Group id="gKeyBoardDialog" visible="false" translation="[0, 10]">
             <Rectangle color="#7A7A7A" opacity="1" translation="[215, 290]" width="1470" height="590"/>
             <Poster uri="pkg:/images/keyboarddialog_back.png" translation="[225, 300]" width="1450" height="570">
-                
+
                 <Label id="labelButton" text = "OK" translation="[515,470]" horizAlign="center" vertAlign="center" Height="80" Width="410" color="0x000000"/>
             </Poster>
         </Group>

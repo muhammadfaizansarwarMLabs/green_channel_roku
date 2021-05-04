@@ -13,7 +13,27 @@ function UserService__New()
     this.LogoutUser = UserService__LogoutUser
     this.RegisterUser = UserService__RegisterUser
     this.GuestUser = UserService__GuestUser
+    this.ValidateTransaction = UserService__ValidateTransaction
     return this
+end function
+
+
+function UserService__ValidateTransaction(requestParams as object)
+    path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/validate_transaction"
+
+    headers = GetTGCCookiesWithHeader()
+
+    data = requestParams
+
+    response = postRequest(path, data, headers,true)
+    ' print "[HomeApi][GetAlbumList][response] : " response
+    if (response.isSuccess)
+        return ok(ParseJSON(response.response),response.headers)
+    else
+        return error(getErrorReason(response))
+    end if
+
+    return response
 end function
 
 function UserService__GuestUser()

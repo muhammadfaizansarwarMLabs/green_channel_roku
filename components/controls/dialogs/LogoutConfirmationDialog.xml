@@ -10,8 +10,8 @@
     <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
     <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
     <interface>
-          <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
-         <field id="isBackPressed" type="boolean" alwaysNotify="true"/>
+        <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+        <field id="isBackPressed" type="boolean" alwaysNotify="true"/>
     </interface>
 
     <children>

@@ -12,7 +12,7 @@
     </interface>
 
     <children>
-      <Label id="slPosterTitle" Width="200" Height="318" horizAlign="center" vertAlign="center" wrap="true" maxlines="4" lineSpacing="0" translation="[10,0]"/>
-      <Poster id="pMovieImage" Width="220" Height="318" LoadWidth="220" LoadHeight="327.23" translation="[0,0]" loadDisplayMode="scaleTozoom" loadingBitmapUri="pkg:/images/default_loading_poster.png" failedBitmapUri="pkg:/images/default_loading_poster.png" />
+        <Label id="slPosterTitle" Width="200" Height="318" horizAlign="center" vertAlign="center" wrap="true" maxlines="4" lineSpacing="0" translation="[10,0]"/>
+        <Poster id="pMovieImage" Width="220" Height="318" LoadWidth="220" LoadHeight="327.23" translation="[0,0]" loadDisplayMode="scaleTozoom" loadingBitmapUri="pkg:/images/default_loading_poster.png" failedBitmapUri="pkg:/images/default_loading_poster.png" />
    </children>
 </component>

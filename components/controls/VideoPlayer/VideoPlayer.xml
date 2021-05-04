@@ -10,7 +10,6 @@
 
     <interface>
         <field id="videoUrl" type="string" alwaysNotify="true"/>
-
         <field id="isVideoPlayerStopped" type="boolean" alwaysNotify="true"/>
         <field id="videoName" type="string" alwaysNotify="true" />
         <field id="videoStartPosition" type="integer" value="0" alwaysNotify="true"/>
@@ -23,8 +22,6 @@
         <function name="ClosePlayer"/>
     </interface>
     <children>
-
         <Video id="videoPlayer" visible="true" translation="[0, 0]" width="1920" height="1080" />
-
     </children>
 </component>

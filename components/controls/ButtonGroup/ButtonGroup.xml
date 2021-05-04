@@ -2,19 +2,19 @@
 
 <component name="ButtonGroup" extends="LayoutGroup">
 
-  <interface>
-    <field id="default_focus_index" type="integer" value="0" onchange="default_focus_index_changed" />
-    <field id="selected_index" type="integer" alwaysNotify="true" />
-    <field id="focused_index" type="integer" alwaysNotify="true" />
-    <field id="isTraversingAllowed" value="true" type="boolean" />
-    <field id="selectedOK" type="integer" alwaysNotify="true" />
-    <field id="selectedButtonID" type="string" alwaysNotify="true" />
-    <field id="move_focus" type="string" alwaysNotify="true" onchange="move_focus_changed" />
-    <field id="manual_focus_index" type="integer" alwaysNotify="true" onchange="manual_focus_index_changed" />
-  </interface>
+    <interface>
+        <field id="default_focus_index" type="integer" value="0" onchange="default_focus_index_changed" />
+        <field id="selected_index" type="integer" alwaysNotify="true" />
+        <field id="focused_index" type="integer" alwaysNotify="true" />
+        <field id="isTraversingAllowed" value="true" type="boolean" />
+        <field id="selectedOK" type="integer" alwaysNotify="true" />
+        <field id="selectedButtonID" type="string" alwaysNotify="true" />
+        <field id="move_focus" type="string" alwaysNotify="true" onchange="move_focus_changed" />
+        <field id="manual_focus_index" type="integer" alwaysNotify="true" onchange="manual_focus_index_changed" />
+    </interface>
 
-  <script type="text/brightscript" uri="pkg:/components/controls/ButtonGroup/ButtonGroup.brs" />
+    <script type="text/brightscript" uri="pkg:/components/controls/ButtonGroup/ButtonGroup.brs" />
 
-  <children></children>
+    <children></children>
 
 </component>

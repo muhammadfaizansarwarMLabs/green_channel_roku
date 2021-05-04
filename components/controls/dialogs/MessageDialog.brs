@@ -78,28 +78,28 @@ sub buttons_Changed()
     m.message.translation = [110,yMessagePos]
 
     if (buttons.count() = 1)
-      xPos =  (1920 - buttonWidth) / 2
-      m.buttonGroup.translation = [xPos,yButtonPos]
+        xPos =  (1920 - buttonWidth) / 2
+        m.buttonGroup.translation = [xPos,yButtonPos]
     else if (buttons.count() = 2)
-      xPos =  (1920 - buttonWidth - buttonWidth - 25) / 2
-      m.buttonGroup.translation = [xPos,yButtonPos]
+        xPos =  (1920 - buttonWidth - buttonWidth - 25) / 2
+        m.buttonGroup.translation = [xPos,yButtonPos]
     end if
 end sub
 
 sub on_selectedOK_changed()
-   m.top.selectedButton = m.buttonGroup.selectedOK.tostr()
+    m.top.selectedButton = m.buttonGroup.selectedOK.tostr()
 end sub
 
 'default keys handler
 function onKeyEvent(key as string, press as boolean) as boolean
     print "[MessageDialog][key] " key "  " press
   'print "                    Message Page : Key = " key " Press = " press
-  if (press) then
-    ' Button handling'
-    if key = "back" then
-        m.top.selectedButton = "back"
+    if (press) then
+      ' Button handling'
+        if key = "back" then
+            m.top.selectedButton = "back"
+        end if
     end if
-  end if
 
-  return true
+    return true
 end function

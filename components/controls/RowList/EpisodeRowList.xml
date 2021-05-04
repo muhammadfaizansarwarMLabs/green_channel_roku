@@ -5,8 +5,8 @@
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
 
     <interface>
-      <field id="EpisodeYear" type="string" alwaysNotify="true"/>
-      <field id="episodesContent" type="roArray" value="[]" alwaysNotify="true" onChange="onEpisodeItemsUpdated" />
-      <field id="itemComponentName" type="string" alwaysNotify="true" onChange="onItemComponentNameUpdated"/>
+        <field id="EpisodeYear" type="string" alwaysNotify="true"/>
+        <field id="episodesContent" type="roArray" value="[]" alwaysNotify="true" onChange="onEpisodeItemsUpdated" />
+        <field id="itemComponentName" type="string" alwaysNotify="true" onChange="onItemComponentNameUpdated"/>
     </interface>
 </component>
