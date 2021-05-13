@@ -3,7 +3,7 @@
     "serverBaseUrl" : "",
     "apiKey": "37c8cb50512ba458fb501798708a34f1",
     "videoInterval" : 10,
-    "IsProductionRelease" : false,
+    "IsProductionRelease" : true,
     "ProductionIAPID" : "com.thegreenchannel.roku.monthly",
     "TestIAPID" : "com.thegreenchannel.rokumonthly.test",
     "MenuItems": [{
