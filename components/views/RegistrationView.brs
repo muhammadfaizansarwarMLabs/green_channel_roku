@@ -1,5 +1,5 @@
 sub init()
-    print "LoginPage : Init"
+    print "RegistrationView : Init"
 
     SetLocals()
     SetControls()
@@ -22,22 +22,26 @@ sub SetLocals()
 end sub
 
 sub SetControls()
-    m.LoginButtonGroup = m.top.findNode("LoginButtonGroup")
-    m.LoginButtonGroup.setFocus(true)
+    m.RegistrationButtonGroup = m.top.findNode("RegistrationButtonGroup")
+    m.RegistrationButtonGroup.setFocus(true)
     m.userNameBtn = m.top.findNode("userNameBtn")
+    m.userEmailBtn = m.top.findNode("userEmailBtn")
     m.passwordBtn = m.top.findNode("passwordBtn")
     m.doLoginBtn = m.top.findNode("doLoginBtn")
 
     m.textUserNameValueLbl = m.top.findNode("textUserNameValueLbl")
     m.textPasswordValueLbl = m.top.findNode("textPasswordValueLbl")
+    m.textUserEmailValueLbl = m.top.findNode("textUserEmailValueLbl")
 end sub
 
 sub SetObservers()
     m.userNameBtn.title = " "
     m.userNameBtn.observeField("selected", "on_buserNameBtn_button_pressed")
+    m.userEmailBtn.title = " "
+    m.userEmailBtn.observeField("selected", "on_buserEmailBtn_button_pressed")
     m.passwordBtn.title = " "
     m.passwordBtn.observeField("selected", "on_bpasswordBtn_button_pressed")
-    m.doLoginBtn.title = "LOG IN"
+    m.doLoginBtn.title = "REGISTER"
     m.doLoginBtn.observeField("selected", "on_bdoLoginBtn_button_pressed")
 
     m.top.observeField("focusedChild","OnFocusedChild")
@@ -84,6 +88,12 @@ sub on_bpasswordBtn_button_pressed()
     ShowDialogKeyboard(passwordText,"password")
 end sub
 
+sub on_buserEmailBtn_button_pressed()
+    m.stateOfKeyboard = "email"
+    emailText = m.top.email
+    ShowDialogKeyboard(emailText,"email")
+end sub
+
 sub on_bdoLoginBtn_button_pressed()
     doValidateLogin()
 end sub
@@ -120,17 +130,47 @@ sub DialogKeyboardButtonSelected(event as object)
 end sub
 
 sub doValidateLogin()
-  	if len(m.top.userName.trim())>0 and len(m.top.password.trim())>0:
-    		CallSignInWithPassword(m.top.userName, m.top.password)
+  	if len(m.top.userName.trim())>0 and len(m.top.password.trim())>0 and len(m.top.email.trim())>0:
+    		CallRegisterInWithPassword(m.top.userName, m.top.email, m.top.password)
   	else if len(m.top.userName.trim())<=0
-  		  ShowHideErrorDialog()
+  		  ShowHideErrorDialog("empty")
   	else if len(m.top.password.trim())<=0
-  		  ShowHideErrorDialog()
+  		  ShowHideErrorDialog("empty")
+    else if len(m.top.email.trim())<=0
+        ShowHideErrorDialog("empty")
   	end if
 end sub
 
-sub CallSignInWithPassword(username as string, password as string)
+sub CallRegisterInWithPassword(username as string, email as string, password as string)
     ShowHideLoader(true)
+    m.registerInWithPassword = CreateObject("roSGNode", "UserServiceAction")
+    m.registerInWithPassword.username = username
+    m.registerInWithPassword.password = password
+    m.registerInWithPassword.email = email
+    m.registerInWithPassword.functionName = "RegisterUser"
+    m.registerInWithPassword.ObserveField("result", "OnRegisterWithPasswordAPIResponse")
+    m.registerInWithPassword.control = "RUN"
+end sub
+
+sub OnRegisterWithPasswordAPIResponse(event as dynamic)
+    print "OnRegistartionAPIResponse : "
+    response = event.getData()
+
+    if response.ok = true AND response.data <> invalid
+        print "success response API: "
+        CallSignInWithPassword(m.top.userName, m.top.password)
+
+    else
+        m.errorMsg = "User already exists."
+        ShowHideErrorDialog()
+
+    end if
+    ShowHideLoader(false)
+    m.registerInWithPassword = invalid
+end sub
+
+sub CallSignInWithPassword(username as string, password as string)
+    'ShowHideLoader(true)
     m.signInWithPassword = CreateObject("roSGNode", "UserServiceAction")
     m.signInWithPassword.username = username
     m.signInWithPassword.password = password
@@ -151,17 +191,16 @@ sub OnSignInWithPasswordAPIResponse(event as dynamic)
         m.RegistryManager.SaveOpenMode("LOGGEDIN")
         m.RegistryManager.SaveUserName(m.top.userName)
         m.RegistryManager.SaveUserPassword(m.top.password)
-        if(m.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.isForStartIAP = false)
-        'm.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.hasRokuAccess = true or m.Scene.isForStartIAP = false'
+        if(m.RegistryManager.GetUserInfo().subscription_enabled = true) 'or m.Scene.hasRokuAccess = true)
             m.Scene.callFunc("DeleteControls")
             m.Scene.callFunc("CreateTopBar")
-            m.Scene.callFunc("ShowHomePage",true)
+            m.Scene.callFunc("ShowHomeView",true)
         else
             m.Scene.ObserveField("IAPNoBtnSelected","onIAPNoBtnPress")
             m.Scene.startIAPFlow = true
         end if
     else
-        ShowHideErrorDialog()
+
     end if
     ShowHideLoader(false)
     m.signInWithPassword = invalid
@@ -170,7 +209,7 @@ end sub
 sub onIAPNoBtnPress()
     m.Scene.callFunc("DeleteControls")
     m.Scene.callFunc("CreateTopBar")
-    m.Scene.callFunc("ShowHomePage",true)
+    m.Scene.callFunc("ShowHomeView",true)
     m.Scene.unobserveField("IAPNoBtnSelected")
 
 end sub
@@ -195,23 +234,23 @@ function SetCookieToRegistry()
 end function
 
 function GetCookieObject(cookie as dynamic) as string
-  cookieValue = cookie.split(";")
+    cookieValue = cookie.split(";")
 
-  For each item in cookieValue
-    cookieKeyValue = item.split("=")
-    if cookieKeyValue.count() > 1 then
-      key = cookieKeyValue[0].trim()
-      value = cookieKeyValue[1].trim()
-      if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
-          return Key+"="+value+"; "
-      end if
-    end if
-  End For
+    For each item in cookieValue
+        cookieKeyValue = item.split("=")
+        if cookieKeyValue.count() > 1 then
+            key = cookieKeyValue[0].trim()
+            value = cookieKeyValue[1].trim()
+            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
+                return Key+"="+value+"; "
+            end if
+        end if
+    End For
 
-  return ""
+    return ""
 end function
 
-sub ShowHideErrorDialog()
+sub ShowHideErrorDialog(openFrom=" " as string)
     if (m.errorPopUpOpen = false) then
         ' Create  Dialog'
         m.ErrorDialog = CreateObject("roSGNode", "ErrorDialog")
@@ -219,8 +258,12 @@ sub ShowHideErrorDialog()
         m.ErrorDialog.id = "ErrorDialog"
         m.informationHeader = m.ErrorDialog.findNode("informationMainLabel")
         m.informationText = m.ErrorDialog.findNode("descriptionLabel")
-        m.informationHeader.text = "LOG IN ERROR"
-        m.informationText.text = "The email address and or password  you have provided is invalid. Please check your credetials and try again"
+        m.informationHeader.text = "REGISTRATION ERROR"
+        if(openFrom = "empty")
+            m.informationText.text = "One or more of the fields was left empty. please make sure you have totally filled everything before you continue"
+        else
+            m.informationText.text = m.errorMsg
+        end if
 
         m.top.appendChild(m.ErrorDialog)
         m.ErrorDialog.setFocus(true)
@@ -229,19 +272,22 @@ sub ShowHideErrorDialog()
         if (m.ErrorDialog <> invalid) then
             m.top.removeChild(m.ErrorDialog)
         end if
-        m.LoginButtonGroup.setFocus(true)
-        m.LoginButtonGroup.manual_focus_index = 2
+        m.RegistrationButtonGroup.setFocus(true)
+        m.RegistrationButtonGroup.manual_focus_index = 3
         m.errorPopUpOpen = false
     end if
 end sub
 
 sub SetFocusOnTextBox()
     if(m.stateOfKeyboard ="username")
-        SetFocus(m.LoginButtonGroup)
-        m.LoginButtonGroup.manual_focus_index = 0
+        SetFocus(m.RegistrationButtonGroup)
+        m.RegistrationButtonGroup.manual_focus_index = 0
+    else if(m.stateOfKeyboard="email")
+        SetFocus(m.RegistrationButtonGroup)
+        m.RegistrationButtonGroup.manual_focus_index = 1
     else
-        SetFocus(m.LoginButtonGroup)
-        m.LoginButtonGroup.manual_focus_index = 1
+        SetFocus(m.RegistrationButtonGroup)
+        m.RegistrationButtonGroup.manual_focus_index = 2
     end if
 end sub
 
@@ -250,6 +296,9 @@ sub SetTextAndCallLogin(enteredText as string)
     if(m.stateOfKeyboard = "username")
         m.top.userName = enteredText
         m.textUserNameValueLbl.text = enteredText
+    else if(m.stateOfKeyboard = "email")
+        m.top.email = enteredText
+        m.textUserEmailValueLbl.text = enteredText
     else
         m.top.password = enteredText
         m.textPasswordValueLbl.text = enteredText
@@ -267,9 +316,9 @@ sub setupColor()
 end sub
 
 sub OnFocusedChild()
-    ? "LoginPage : Focus child change"
+    ? "RegistrationView : Focus child change"
     if(m.top.hasFocus())
-        m.LoginButtonGroup.setFocus(true)
+        m.RegistrationButtonGroup.setFocus(true)
     end if
 end sub
 
@@ -277,7 +326,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent LoginPage => " key " "press
+        print "keyevent RegistrationView => " key " "press
 
         if key = "ok"
 

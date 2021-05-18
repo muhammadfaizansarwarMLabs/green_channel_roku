@@ -1,5 +1,5 @@
 sub init()
-    print "SettingsPage : Init"
+    print "SettingsView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -97,7 +97,7 @@ sub OnCategorySelected(event as dynamic)
         ShowHideLogoutConfirmationDialog()
     else if(data = "SIGN IN")
         m.Scene.callFunc("hideTopBar")
-        m.Scene.callFunc("ShowLoginPage",false)
+        m.Scene.callFunc("ShowLoginView",false)
     end if
 end sub
 
@@ -258,7 +258,7 @@ sub setupColor()
 end sub
 
 sub OnFocusedChild()
-    ? "SettingsPage : Focus child change"
+    ? "SettingsView : Focus child change"
     if(m.top.hasFocus())
         m.Scene.callFunc("showTopBar")
         SetFocus(m.SettingsLabellist)
@@ -269,7 +269,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SettingsPage => " key " "press
+        print "keyevent SettingsView => " key " "press
 
         if key = "ok"
 

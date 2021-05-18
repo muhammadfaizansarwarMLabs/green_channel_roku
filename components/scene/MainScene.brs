@@ -95,8 +95,8 @@ end sub
 
 sub toastMessageTimerExpired()
 		print "[MainScene][toastMessageTimerExpired] : "
-    if (m.top.DeeplinkingContentID = "" OR m.closeDialogDuetoLoginPageDisplayed = true) then
-				m.closeDialogDuetoLoginPageDisplayed = false
+    if (m.top.DeeplinkingContentID = "" OR m.closeDialogDuetoLoginViewDisplayed = true) then
+				m.closeDialogDuetoLoginViewDisplayed = false
         m.top.DeeplinkMsg = ""
         m.toastMessageTimer.control = "stop"
 
@@ -203,7 +203,7 @@ sub Initialize()
             CallGuestAPI()
         end if
     else
-        ShowSelectionPage()
+        ShowSelectionView()
     end if
 end sub
 
@@ -229,7 +229,7 @@ sub OnSignInWithPasswordAPIResponse(event as dynamic)
         m.RegistryManager.SaveOpenMode("LOGGEDIN")
         'm.Scene.callFunc("DeleteControls")
         m.Scene.callFunc("CreateTopBar")
-        m.Scene.callFunc("ShowHomePage",true)
+        m.Scene.callFunc("ShowHomeView",true)
     else
         'ShowHideErrorDialog()
     end if
@@ -255,7 +255,7 @@ sub OnGuestAPIResponse(event as dynamic)
         m.RegistryManager.SaveOpenMode("BROWSE")
         'm.Scene.callFunc("DeleteControls")
         m.Scene.callFunc("CreateTopBar")
-        m.Scene.callFunc("ShowHomePage",true)
+        m.Scene.callFunc("ShowHomeView",true)
     else
 
     end if
@@ -547,28 +547,28 @@ sub CloseMessageDialog()
     m.ViewStackManager.FocusTop()
 end sub
 
-sub ShowHomePage(isReplace = false as boolean)
-    m.HomePage = GetHomePageObject(isReplace)
+sub ShowHomeView(isReplace = false as boolean)
+    m.HomeView = GetHomeViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.HomePage)
+        m.ViewStackManager.ReplaceScreen(m.HomeView)
     else
-        m.ViewStackManager.ShowScreen(m.HomePage)
+        m.ViewStackManager.ShowScreen(m.HomeView)
     end if
-    'setFocus(m.HomePage)
+    'setFocus(m.HomeView)
 end sub
 
-function GetHomePageObject(isReplace as boolean) as Object
+function GetHomeViewObject(isReplace as boolean) as Object
     if isReplace
-       m.gPageContainer.removeChild(m.HomePage)
-       m.HomePage = invalid
+       m.gPageContainer.removeChild(m.HomeView)
+       m.HomeView = invalid
     end if
-    if m.HomePage = invalid
-        m.HomePage = createObject("roSGNode", "HomePage")
-        m.HomePage.visible = false
-        m.HomePage.id = "HomePage"
+    if m.HomeView = invalid
+        m.HomeView = createObject("roSGNode", "HomeView")
+        m.HomeView.visible = false
+        m.HomeView.id = "HomeView"
     end if
-    m.gPageContainer.appendChild(m.HomePage)
-    return m.HomePage
+    m.gPageContainer.appendChild(m.HomeView)
+    return m.HomeView
 end function
 
 sub ShowFeaturesPage(isReplace = false as boolean)
@@ -578,7 +578,6 @@ sub ShowFeaturesPage(isReplace = false as boolean)
     else
         m.ViewStackManager.ShowScreen(m.FeaturesPage)
     end if
-    'setFocus(m.HomePage)
 end sub
 
 function GetFeaturesPageObject(isReplace as boolean) as Object
@@ -596,184 +595,181 @@ function GetFeaturesPageObject(isReplace as boolean) as Object
 end function
 
 
-sub ShowSeriesPage(isReplace = false as boolean)
-    m.SeriesPage = GetSeriesPageObject(isReplace)
+sub ShowSeriesView(isReplace = false as boolean)
+    m.SeriesView = GetSeriesViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.SeriesPage)
+        m.ViewStackManager.ReplaceScreen(m.SeriesView)
     else
-        m.ViewStackManager.ShowScreen(m.SeriesPage)
+        m.ViewStackManager.ShowScreen(m.SeriesView)
     end if
-    'setFocus(m.HomePage)
 end sub
 
-function GetSeriesPageObject(isReplace as boolean) as Object
+function GetSeriesViewObject(isReplace as boolean) as Object
     if isReplace
-       m.gPageContainer.removeChild(m.SeriesPage)
-       m.SeriesPage = invalid
+       m.gPageContainer.removeChild(m.SeriesView)
+       m.SeriesView = invalid
     end if
-    if m.SeriesPage = invalid
-        m.SeriesPage = createObject("roSGNode", "SeriesPage")
-        m.SeriesPage.visible = false
-        m.SeriesPage.id = "SeriesPage"
+    if m.SeriesView = invalid
+        m.SeriesView = createObject("roSGNode", "SeriesView")
+        m.SeriesView.visible = false
+        m.SeriesView.id = "SeriesView"
     end if
-    m.gPageContainer.appendChild(m.SeriesPage)
-    return m.SeriesPage
+    m.gPageContainer.appendChild(m.SeriesView)
+    return m.SeriesView
 end function
 
 
-sub ShowMoviesPage(isReplace = false as boolean)
-    m.MoviesPage = GetMoviesPageObject(isReplace)
+sub ShowMoviesView(isReplace = false as boolean)
+    m.MoviesView = GetMoviesViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.MoviesPage)
+        m.ViewStackManager.ReplaceScreen(m.MoviesView)
     else
-        m.ViewStackManager.ShowScreen(m.MoviesPage)
+        m.ViewStackManager.ShowScreen(m.MoviesView)
     end if
-    'setFocus(m.HomePage)
 end sub
 
-function GetMoviesPageObject(isReplace as boolean) as Object
+function GetMoviesViewObject(isReplace as boolean) as Object
     if isReplace
-       m.gPageContainer.removeChild(m.MoviesPage)
-       m.MoviesPage = invalid
+       m.gPageContainer.removeChild(m.MoviesView)
+       m.MoviesView = invalid
     end if
-    if m.MoviesPage = invalid
-        m.MoviesPage = createObject("roSGNode", "MoviesPage")
-        m.MoviesPage.visible = false
-        m.MoviesPage.id = "MoviesPage"
+    if m.MoviesView = invalid
+        m.MoviesView = createObject("roSGNode", "MoviesView")
+        m.MoviesView.visible = false
+        m.MoviesView.id = "MoviesView"
     end if
-    m.gPageContainer.appendChild(m.MoviesPage)
-    return m.MoviesPage
+    m.gPageContainer.appendChild(m.MoviesView)
+    return m.MoviesView
 end function
 
-sub ShowSettingsPage(isReplace = false as boolean)
-    m.SettingsPage = GetSettingsPageObject(isReplace)
+sub ShowSettingsView(isReplace = false as boolean)
+    m.SettingsView = GetSettingsViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.SettingsPage)
+        m.ViewStackManager.ReplaceScreen(m.SettingsView)
     else
-        m.ViewStackManager.ShowScreen(m.SettingsPage)
+        m.ViewStackManager.ShowScreen(m.SettingsView)
     end if
-    m.SettingsPage.setFocus(true)
+    m.SettingsView.setFocus(true)
 end sub
 
-function GetSettingsPageObject(isReplace as boolean) as Object
+function GetSettingsViewObject(isReplace as boolean) as Object
     if isReplace
-       m.gPageContainer.removeChild(m.SettingsPage)
-       m.SettingsPage = invalid
+       m.gPageContainer.removeChild(m.SettingsView)
+       m.SettingsView = invalid
     end if
-    if m.SettingsPage = invalid
-        m.SettingsPage = createObject("roSGNode", "SettingsPage")
-        m.SettingsPage.visible = false
-        m.SettingsPage.id = "SettingsPage"
+    if m.SettingsView = invalid
+        m.SettingsView = createObject("roSGNode", "SettingsView")
+        m.SettingsView.visible = false
+        m.SettingsView.id = "SettingsView"
     end if
-    m.gPageContainer.appendChild(m.SettingsPage)
-    return m.SettingsPage
+    m.gPageContainer.appendChild(m.SettingsView)
+    return m.SettingsView
 end function
 
-sub ShowLoginPage(isReplace = false as boolean)
-    m.LoginPage = GetLoginPageObject(isReplace)
+sub ShowLoginView(isReplace = false as boolean)
+    m.LoginView = GetLoginViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.LoginPage)
+        m.ViewStackManager.ReplaceScreen(m.LoginView)
     else
-        m.ViewStackManager.ShowScreen(m.LoginPage)
+        m.ViewStackManager.ShowScreen(m.LoginView)
     end if
-    m.LoginPage.setFocus(true)
+    m.LoginView.setFocus(true)
 end sub
 
-function GetLoginPageObject(isReplace as boolean) as Object
-    m.LoginPage = invalid
+function GetLoginViewObject(isReplace as boolean) as Object
+    m.LoginView = invalid
     if isReplace
-       m.gPageContainer.removeChild(m.LoginPage)
-       m.LoginPage = invalid
+       m.gPageContainer.removeChild(m.LoginView)
+       m.LoginView = invalid
     end if
-    if m.LoginPage = invalid
-        m.LoginPage = createObject("roSGNode", "LoginPage")
-        m.LoginPage.visible = false
-        m.LoginPage.id = "LoginPage"
+    if m.LoginView = invalid
+        m.LoginView = createObject("roSGNode", "LoginView")
+        m.LoginView.visible = false
+        m.LoginView.id = "LoginView"
     end if
-    m.gPageContainer.appendChild(m.LoginPage)
-    return m.LoginPage
+    m.gPageContainer.appendChild(m.LoginView)
+    return m.LoginView
 end function
 
-sub ShowRegistrationPage(isReplace = false as boolean)
-    m.RegistrationPage = GetRegistrationPageObject(isReplace)
+sub ShowRegistrationView(isReplace = false as boolean)
+    m.RegistrationView = GetRegistrationViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.RegistrationPage)
+        m.ViewStackManager.ReplaceScreen(m.RegistrationView)
     else
-        m.ViewStackManager.ShowScreen(m.RegistrationPage)
+        m.ViewStackManager.ShowScreen(m.RegistrationView)
     end if
-    m.RegistrationPage.setFocus(true)
+    m.RegistrationView.setFocus(true)
 end sub
 
-function GetRegistrationPageObject(isReplace as boolean) as Object
-    m.RegistrationPage = invalid
+function GetRegistrationViewObject(isReplace as boolean) as Object
+    m.RegistrationView = invalid
     if isReplace
-       m.gPageContainer.removeChild(m.RegistrationPage)
-       m.RegistrationPage = invalid
+       m.gPageContainer.removeChild(m.RegistrationView)
+       m.RegistrationView = invalid
     end if
-    if m.RegistrationPage = invalid
-        m.RegistrationPage = createObject("roSGNode", "RegistrationPage")
-        m.RegistrationPage.visible = false
-        m.RegistrationPage.id = "RegistrationPage"
+    if m.RegistrationView = invalid
+        m.RegistrationView = createObject("roSGNode", "RegistrationView")
+        m.RegistrationView.visible = false
+        m.RegistrationView.id = "RegistrationView"
     end if
-    m.gPageContainer.appendChild(m.RegistrationPage)
-    return m.RegistrationPage
+    m.gPageContainer.appendChild(m.RegistrationView)
+    return m.RegistrationView
 end function
 
-sub ShowSubscriptionPage(isReplace = false as boolean)
-    m.SubscriptionPage = GetSubscriptionPageObject(isReplace)
+sub ShowSubscriptionView(isReplace = false as boolean)
+    m.SubscriptionView = GetSubscriptionViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.SubscriptionPage)
+        m.ViewStackManager.ReplaceScreen(m.SubscriptionView)
     else
-        m.ViewStackManager.ShowScreen(m.SubscriptionPage)
+        m.ViewStackManager.ShowScreen(m.SubscriptionView)
     end if
-    m.SubscriptionPage.setFocus(true)
+    m.SubscriptionView.setFocus(true)
 end sub
 
-function GetSubscriptionPageObject(isReplace as boolean) as Object
-    m.SubscriptionPage = invalid
+function GetSubscriptionViewObject(isReplace as boolean) as Object
+    m.SubscriptionView = invalid
     if isReplace
-       m.gPageContainer.removeChild(m.SubscriptionPage)
-       m.SubscriptionPage = invalid
+       m.gPageContainer.removeChild(m.SubscriptionView)
+       m.SubscriptionView = invalid
     end if
-    if m.SubscriptionPage = invalid
-        m.SubscriptionPage = createObject("roSGNode", "SubscriptionPage")
-        m.SubscriptionPage.visible = false
-        m.SubscriptionPage.id = "SubscriptionPage"
+    if m.SubscriptionView = invalid
+        m.SubscriptionView = createObject("roSGNode", "SubscriptionView")
+        m.SubscriptionView.visible = false
+        m.SubscriptionView.id = "SubscriptionView"
     end if
-    m.gPageContainer.appendChild(m.SubscriptionPage)
-    return m.SubscriptionPage
+    m.gPageContainer.appendChild(m.SubscriptionView)
+    return m.SubscriptionView
 end function
 
 
-sub ShowSelectionPage(isReplace = false as boolean, isForStartIAP = false as boolean)
+sub ShowSelectionView(isReplace = false as boolean, isForStartIAP = false as boolean)
     if(m.top.DeeplinkingMediaType <> invalid AND m.top.DeeplinkingContentID <> invalid)
         CloseDeeplinkDialog()
     end if
 
     m.top.isForStartIAP = isForStartIAP
 
-    m.SelectionPage = GetSelectionPageObject(isReplace)
+    m.SelectionView = GetSelectionViewObject(isReplace)
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.SelectionPage)
+        m.ViewStackManager.ReplaceScreen(m.SelectionView)
     else
-        m.ViewStackManager.ShowScreen(m.SelectionPage)
+        m.ViewStackManager.ShowScreen(m.SelectionView)
     end if
-    m.SelectionPage.setFocus(true)
+    m.SelectionView.setFocus(true)
 end sub
 
-function GetSelectionPageObject(isReplace as boolean) as Object
-    'm.SelectionPage = invalid
+function GetSelectionViewObject(isReplace as boolean) as Object
     if isReplace
-       m.gPageContainer.removeChild(m.SelectionPage)
-       m.SelectionPage = invalid
+       m.gPageContainer.removeChild(m.SelectionView)
+       m.SelectionView = invalid
     end if
-    if m.SelectionPage = invalid
-        m.SelectionPage = createObject("roSGNode", "SelectionPage")
-        m.SelectionPage.visible = false
-        m.SelectionPage.id = "SelectionPage"
+    if m.SelectionView = invalid
+        m.SelectionView = createObject("roSGNode", "SelectionView")
+        m.SelectionView.visible = false
+        m.SelectionView.id = "SelectionView"
     end if
-    m.gPageContainer.appendChild(m.SelectionPage)
-    return m.SelectionPage
+    m.gPageContainer.appendChild(m.SelectionView)
+    return m.SelectionView
 end function
 
 sub openLabelList( data as dynamic)
@@ -797,7 +793,7 @@ end sub
 
 sub OnCategorySelected(event as dynamic)
     data = event.getData()
-    m.HomePage.selectedCategoryMenu = data
+    m.HomeView.selectedCategoryMenu = data
 end sub
 
 sub hideLabelList()
@@ -814,10 +810,10 @@ sub DeleteControls()
         m.top.removeChild(m.TopBar)
     end if
     m.TopBar = invalid
-    m.HomePage = invalid
-    m.SeriesPage = invalid
-    m.MoviesPage = invalid
-    m.SettingsPage = invalid
+    m.HomeView = invalid
+    m.SeriesView = invalid
+    m.MoviesView = invalid
+    m.SettingsView = invalid
 end sub
 
 sub CreateTopBar()
@@ -841,40 +837,40 @@ end sub
 
 sub OpenMenuPage(pageNumber as string, isReplace = true as boolean)
     if (pageNumber = "home") then
-        ShowHomePage(isReplace)
+        ShowHomeView(isReplace)
     else if (pageNumber = "series") then
-        ShowSeriesPage(isReplace)
+        ShowSeriesView(isReplace)
     else if (pageNumber = "movies") then
-        ShowMoviesPage(isReplace)
+        ShowMoviesView(isReplace)
     else if (pageNumber = "settings") then
-        ShowSettingsPage(isReplace)
+        ShowSettingsView(isReplace)
     end if
 end sub
 
-sub ShowDetailPage(filmDetail as dynamic,isReplace = false as boolean)
-    m.DetailPage = GetDetailPageObject(true)
-    m.DetailPage.detailData = filmDetail
+sub ShowDetailView(filmDetail as dynamic,isReplace = false as boolean)
+    m.DetailView = GetDetailViewObject(true)
+    m.DetailView.detailData = filmDetail
     if (isReplace = true) then
-        m.ViewStackManager.ReplaceScreen(m.DetailPage)
+        m.ViewStackManager.ReplaceScreen(m.DetailView)
     else
-        m.ViewStackManager.ShowScreen(m.DetailPage)
+        m.ViewStackManager.ShowScreen(m.DetailView)
     end if
-    m.DetailPage.setFocus(true)
+    m.DetailView.setFocus(true)
 end sub
 
-function GetDetailPageObject(isReplace as boolean) as Object
+function GetDetailViewObject(isReplace as boolean) as Object
     if isReplace
-       m.top.removeChild(m.DetailPage)
-       m.DetailPage = invalid
+       m.top.removeChild(m.DetailView)
+       m.DetailView = invalid
     end if
-    if m.DetailPage = invalid
-        m.DetailPage = createObject("roSGNode", "DetailPage")
-        m.DetailPage.visible = false
-        m.DetailPage.id = "DetailPage"
+    if m.DetailView = invalid
+        m.DetailView = createObject("roSGNode", "DetailView")
+        m.DetailView.visible = false
+        m.DetailView.id = "DetailView"
     end if
 
-    m.top.appendChild(m.DetailPage)
-    return m.DetailPage
+    m.top.appendChild(m.DetailView)
+    return m.DetailView
 end function
 
 sub CreateFonts()

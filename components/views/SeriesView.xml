@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<component name="SeriesPage" extends="Group" >
-    <script type="text/brightscript" uri="pkg:/components/pages/SeriesPage.brs"/>
+<component name="SeriesView" extends="Group" >
+    <script type="text/brightscript" uri="pkg:/components/views/SeriesView.brs"/>
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>

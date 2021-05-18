@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<component name="HomePage" extends="Group" >
-    <script type="text/brightscript" uri="pkg:/components/pages/HomePage.brs"/>
+<component name="HomeView" extends="Group" >
+    <script type="text/brightscript" uri="pkg:/components/views/HomeView.brs"/>
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>

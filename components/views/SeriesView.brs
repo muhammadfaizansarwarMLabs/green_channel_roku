@@ -1,5 +1,5 @@
 sub init()
-    print "SeriesPage : Init"
+    print "SeriesView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -32,14 +32,14 @@ end sub
 
 sub SetObservers()
     m.SeriesLabellist.observeField("selectedCategory","OnCategorySelected")
-    m.SerieslistGridControl.observeField("selectedGridItem", "SeriesPageGridList_OnSelectedItemChange")
+    m.SerieslistGridControl.observeField("selectedGridItem", "SeriesViewGridList_OnSelectedItemChange")
     m.top.observeField("focusedChild","OnFocusedChild")
 end sub
 
-sub SeriesPageGridList_OnSelectedItemChange()
+sub SeriesViewGridList_OnSelectedItemChange()
     filmDetail = m.SerieslistGridControl.selectedGridItem
     print "FilmDetail : "filmDetail
-    m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+    m.Scene.callFunc("ShowDetailView",filmDetail,false)
 end sub
 
 sub CreateBusySpinnerControls()
@@ -181,7 +181,7 @@ sub setupColor()
 end sub
 
 sub OnFocusedChild()
-    ? "SeriesPage : Focus child change"
+    ? "SeriesView : Focus child change"
     if(m.top.hasFocus())
         m.Scene.callFunc("showTopBar")
         RestoreFocus()
@@ -192,7 +192,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SeriesPage => " key " "press
+        print "keyevent SeriesView => " key " "press
 
         if key = "ok"
         else if key = "left"

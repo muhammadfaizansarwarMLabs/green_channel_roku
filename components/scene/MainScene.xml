@@ -33,16 +33,16 @@
 
         <function name="openLabelList" />
         <function name="hideLabelList" />
-        <function name="ShowSelectionPage"/>
-        <function name="ShowSubscriptionPage" />
-        <function name="ShowLoginPage" />
+        <function name="ShowSelectionView"/>
+        <function name="ShowSubscriptionView" />
+        <function name="ShowLoginView" />
         <function name="CreateTopBar"/>
-        <function name="ShowHomePage"/>
+        <function name="ShowHomeView"/>
         <function name="showTopBar"/>
         <function name="hideTopBar"/>
         <function name="DeleteControls"/>
-        <function name="ShowDetailPage"/>
-        <function name="ShowRegistrationPage"/>
+        <function name="ShowDetailView"/>
+        <function name="ShowRegistrationView"/>
     </interface>
 
     <children>

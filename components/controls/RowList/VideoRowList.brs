@@ -84,7 +84,11 @@ function OnRowListDataReceived()
     if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
       m.rlVideoRowList.content = all_content
       if(categoryItemData[0].title = "carousel")
-          m.rlVideoRowList.jumpToRowItem="[0,2]"
+          if(m.rlVideoRowList.content.count() > 2)
+              m.rlVideoRowList.jumpToRowItem="[0,2]"
+          else
+              m.rlVideoRowList.jumpToRowItem="[0,0]"
+          end if
       end if
     end if
 end function

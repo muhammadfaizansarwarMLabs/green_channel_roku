@@ -1,5 +1,5 @@
 sub init()
-    print "SubscriptionPage : Init"
+    print "SubscriptionView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -24,7 +24,7 @@ end sub
 
 sub SetControls()
     m.mainSubscriptionGrp = m.top.findNode("mainSubscriptionGrp")
-    m.subscriptionPageLabel = m.top.findNode("subscriptionPageLabel")
+    m.subscriptionViewLabel = m.top.findNode("subscriptionViewLabel")
     m.descriptionTextLabel = m.top.findnode("descriptionTextLabel")
     m.conditionalTextLabel = m.top.findNode("conditionalTextLabel")
     m.SubscriptionButtonGroup = m.top.findNode("SubscriptionButtonGroup")
@@ -87,7 +87,7 @@ sub on_bstartSubBtn_button_pressed()
     if(m.RegistryManager.GetUserInfo() <> invalid)
         m.Scene.startIAPFlow = true
     else
-        m.Scene.callFunc("ShowRegistrationPage", false)
+        m.Scene.callFunc("ShowRegistrationView", false)
     end if
 end sub
 
@@ -144,7 +144,7 @@ sub OnGetTOSAPIResponse(event as dynamic)
 end sub
 
 sub ShowHideTermsOfUseDialog()
-  ? "Subscription Page : ShowHideTermsOfUseDialog "
+  ? "Subscription View : ShowHideTermsOfUseDialog "
   if (m.informationPopUpOpen = false) then
       m.mainSubscriptionGrp.visible = false
       ' Create  Dialog'
@@ -209,7 +209,7 @@ end sub
 sub SetupFonts()
     m.conditionalTextLabel.font = m.fonts.NunitoRegular26
     m.conditionalTextLabel.text = "By starting your scubscription you agree to our TERMS OF USE and PRIVACY POLICY"
-    m.subscriptionPageLabel.font = m.fonts.NunitoExtrabold50
+    m.subscriptionViewLabel.font = m.fonts.NunitoExtrabold50
     m.descriptionTextLabel.font = m.fonts.NunitoRegular26
     trialDays = m.Scene.productFreeTrialQuantity
     if (trialDays > 0)
@@ -224,7 +224,7 @@ sub setupColor()
 end sub
 
 sub OnFocusedChild()
-    ? "SubscriptionPage : Focus child change"
+    ? "SubscriptionView : Focus child change"
     if(m.top.hasFocus())
         m.SubscriptionButtonGroup.setFocus(true)
     end if
@@ -234,7 +234,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SubscriptionPage => " key " "press
+        print "keyevent SubscriptionView => " key " "press
 
         if key = "ok"
 

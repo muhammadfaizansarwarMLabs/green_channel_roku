@@ -1,5 +1,5 @@
 sub init()
-    print "HomePage : Init"
+    print "HomeView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -51,28 +51,28 @@ end sub
 
 sub SetObservers()
     m.videoRowlistControl.observeField("focusedChild","OnRowlistFocusChanged")
-    m.VideoRowListControl.observeField("selectedRowItem", "HomePageRowList_OnVideoClickedInRow")
-    m.VideoRowListControl.observeField("focusedRowPosition", "HomePageRowList_OnRowIndexChange")
-    m.VideoRowListControl.observeField("focusedRowItem", "HomePageRowList_OnFocusedItemChange")
+    m.VideoRowListControl.observeField("selectedRowItem", "HomeViewRowList_OnVideoClickedInRow")
+    m.VideoRowListControl.observeField("focusedRowPosition", "HomeViewRowList_OnRowIndexChange")
+    m.VideoRowListControl.observeField("focusedRowItem", "HomeViewRowList_OnFocusedItemChange")
 
-    m.VideoMarkupGridControl.observeField("focusedGridItem", "HomePageGridList_OnFocusedItemChange")
-    m.VideoMarkupGridControl.observeField("selectedGridItem", "HomePageGridList_OnSelectedItemChange")
+    m.VideoMarkupGridControl.observeField("focusedGridItem", "HomeViewGridList_OnFocusedItemChange")
+    m.VideoMarkupGridControl.observeField("selectedGridItem", "HomeViewGridList_OnSelectedItemChange")
     m.customMarkupGrid.observeField("focusedChild","OnGridlistFocusChanged")
 
-    m.VideoCarouselControl.observeField("selectedRowItem", "HomePageCarousel_OnVideoClickedInRow")
+    m.VideoCarouselControl.observeField("selectedRowItem", "HomeViewCarousel_OnVideoClickedInRow")
 
     m.dropDownGrp.observeField("focusedChild","OnDropDownFocusChange")
 
     m.top.observeField("focusedChild","OnFocusedChild")
 end sub
 
-sub HomePageCarousel_OnVideoClickedInRow()
+sub HomeViewCarousel_OnVideoClickedInRow()
     filmDetail = m.VideoCarouselControl.selectedRowItem
     print "filmedetail carousel  : "
-    CheckAndOpenDetailPageCarousel(filmDetail.id)
+    CheckAndOpenDetailViewCarousel(filmDetail.id)
 end sub
 
-sub CheckAndOpenDetailPageCarousel( id as dynamic)
+sub CheckAndOpenDetailViewCarousel( id as dynamic)
     if(m.filmsData <> invalid)
         for each film in m.filmsData
             if(film.id.ToStr() = id.ToStr())
@@ -91,7 +91,7 @@ sub CheckAndOpenDetailPageCarousel( id as dynamic)
                     isFilm : true
 
                 }
-                m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+                m.Scene.callFunc("ShowDetailView",filmDetail,false)
             end if
         end for
     end if
@@ -171,7 +171,7 @@ sub OnRowListFocusGone()
 end sub
 
 
-sub HomePageRowList_OnFocusedItemChange()
+sub HomeViewRowList_OnFocusedItemChange()
     filmDetail = m.VideoRowListControl.focusedRowItem
     m.filmTitleLabel.text = UCase(filmDetail.title.ToStr())
     m.filmYearLabel.text = filmDetail.production_year
@@ -179,12 +179,12 @@ sub HomePageRowList_OnFocusedItemChange()
     m.filmSynopsysLabel.text = filmDetail.synopsis
 end sub
 
-sub HomePageRowList_OnVideoClickedInRow()
+sub HomeViewRowList_OnVideoClickedInRow()
     filmDetail = m.videoRowlistControl.selectedRowItem
-    m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+    m.Scene.callFunc("ShowDetailView",filmDetail,false)
 end sub
 
-sub HomePageGridList_OnFocusedItemChange()
+sub HomeViewGridList_OnFocusedItemChange()
     filmDetail = m.VideoMarkupGridControl.focusedGridItem
     m.filmTitleLabel.text = UCase(filmDetail.title.ToStr())
     m.filmYearLabel.text = filmDetail.production_year
@@ -192,9 +192,9 @@ sub HomePageGridList_OnFocusedItemChange()
     m.filmSynopsysLabel.text = filmDetail.synopsis
 end sub
 
-sub HomePageGridList_OnSelectedItemChange()
+sub HomeViewGridList_OnSelectedItemChange()
     filmDetail = m.VideoMarkupGridControl.selectedGridItem
-    m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+    m.Scene.callFunc("ShowDetailView",filmDetail,false)
 end sub
 
 sub getFilmsDataAPI()
@@ -324,7 +324,7 @@ sub showFilmsData()
     m.videoRowlistControl.visible = true
     if(deepLinkingFilmDetail <> invalid)
         print "Deeplinkinking Film Detail : "deepLinkingFilmDetail
-        m.Scene.callFunc("ShowDetailPage",deepLinkingFilmDetail,false)
+        m.Scene.callFunc("ShowDetailView",deepLinkingFilmDetail,false)
         if(m.Scene.DeeplinkingMediaType ="series")
             m.Scene.DeeplinkingMediaType = ""
             m.Scene.DeeplinkingContentID = ""
@@ -428,7 +428,7 @@ sub showLabelList()
 end sub
 
 sub OnFocusedChild()
-    ? "HomePage : Focus child change"
+    ? "HomeView : Focus child change"
     if(m.top.hasFocus())
         RestoreFocus()
         if(m.VideoCarouselControl.hasFocus() or m.VideoCarouselControl.IsInFocusChain())
@@ -441,7 +441,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent HomePage => " key " "press
+        print "keyevent HomeView => " key " "press
 
         if key = "OK"
             if(m.dropDownGrp.hasFocus())

@@ -1,5 +1,5 @@
 sub init()
-    print "SelectionPage : Init"
+    print "SelectionView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -94,7 +94,7 @@ sub OnGuestAPIResponse(event as dynamic)
         m.RegistryManager.SaveOpenMode("BROWSE")
         m.Scene.callFunc("DeleteControls")
         m.Scene.callFunc("CreateTopBar")
-        m.Scene.callFunc("ShowHomePage",true)
+        m.Scene.callFunc("ShowHomeView",true)
     else
 
     end if
@@ -141,12 +141,12 @@ end function
 sub on_bLoginBtn_button_pressed()
   'm.top.selectedButton = 1
   print"Login Pressed"
-  m.Scene.callFunc("ShowLoginPage", false)
+  m.Scene.callFunc("ShowLoginView", false)
 end sub
 
 
 sub on_bFreeForBtn_button_pressed()
-    m.Scene.callFunc("ShowSubscriptionPage",false)
+    m.Scene.callFunc("ShowSubscriptionView",false)
 end sub
 
 sub SetupFonts()
@@ -158,7 +158,7 @@ sub setupColor()
 end sub
 
 sub OnFocusedChild()
-    ? "SelectionPage : Focus child change"
+    ? "SelectionView : Focus child change"
     if(m.top.hasFocus())
         m.SelectionButtonGroup.setFocus(true)
     end if
@@ -169,7 +169,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SelectionPage => " key " "press
+        print "keyevent SelectionView => " key " "press
 
         if key = "up"
             if(m.SelectionButtonGroup.hasFocus() or m.SelectionButtonGroup.IsInFocusChain())

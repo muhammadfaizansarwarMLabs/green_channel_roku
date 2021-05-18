@@ -1,5 +1,5 @@
 sub init()
-    print "MoviesPage : Init"
+    print "MoviesView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -38,7 +38,7 @@ end sub
 sub MoviePageGridList_OnSelectedItemChange()
     filmDetail = m.MovieslistGridControl.selectedGridItem
     print "FilmDetail : "filmDetail
-    m.Scene.callFunc("ShowDetailPage",filmDetail,false)
+    m.Scene.callFunc("ShowDetailView",filmDetail,false)
 end sub
 
 sub CreateBusySpinnerControls()
@@ -180,7 +180,7 @@ sub setupColor()
 end sub
 
 sub OnFocusedChild()
-    ? "MoviesPage : Focus child change"
+    ? "MoviesView : Focus child change"
     if(m.top.hasFocus())
         m.Scene.callFunc("showTopBar")
         RestoreFocus()
@@ -191,7 +191,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent MoviesPage => " key " "press
+        print "keyevent MoviesView => " key " "press
 
         if key = "ok"
         else if key = "left"

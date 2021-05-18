@@ -179,7 +179,7 @@ end Sub
 
 function OnDeletePage(event as dynamic)
     if event.GetData() Then
-  	   ClosePlayer()
+  	ClosePlayer()
     end if
 end function
 

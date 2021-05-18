@@ -1,5 +1,5 @@
 sub init()
-    print "DetailPage : Init"
+    print "DetailView : Init"
 
     SetLocals()
     SetControls()
@@ -95,11 +95,11 @@ sub OnEpisodeSelected(event as dynamic)
                 m.videoPlayerControl.visible = true
                 m.videoOpenState = "EPISODE"
             else
-                m.Scene.callFunc("ShowSubscriptionPage",false)
+                m.Scene.callFunc("ShowSubscriptionView",false)
                 m.Scene.callFunc("hideTopBar")
             end if
         else
-            m.Scene.callFunc("ShowSelectionPage", false, true)
+            m.Scene.callFunc("ShowSelectionView", false, true)
             m.Scene.callFunc("hideTopBar")
         end if
     else if(childNode.selectionStatus = 1)
@@ -229,11 +229,11 @@ sub on_bwatchNowBtn_button_pressed()
                 'getVideoPositionAPI(final_film_id)
             end if
         else
-            m.Scene.callFunc("ShowSubscriptionPage",false)
+            m.Scene.callFunc("ShowSubscriptionView",false)
             m.Scene.callFunc("hideTopBar")
         end if
     else
-        m.Scene.callFunc("ShowSelectionPage", false, true)
+        m.Scene.callFunc("ShowSelectionView", false, true)
         m.Scene.callFunc("hideTopBar")
     end if
 end sub
@@ -333,7 +333,7 @@ sub setupColor()
 end sub
 
 sub OnFocusedChild()
-    ? "DetailPage : Focus child change"
+    ? "DetailView : Focus child change"
     if(m.top.hasFocus())
         if(m.DetailGrp.opacity > 0)
             m.DetailBtnGrp.setFocus(true)
@@ -347,7 +347,7 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent DetailPage => " key " "press
+        print "keyevent DetailView => " key " "press
         if key = "up"
             if(m.SeasonsRowListControl.hasFocus() or m.SeasonsRowListControl.IsInFocusChain())
                 SetFocus(m.DetailBtnGrp)

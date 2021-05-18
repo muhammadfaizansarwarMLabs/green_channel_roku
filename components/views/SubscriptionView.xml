@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<component name="SubscriptionPage" extends="Group" initialFocus="SubscriptionButtonGroup">
-    <script type="text/brightscript" uri="pkg:/components/pages/SubscriptionPage.brs"/>
+<component name="SubscriptionView" extends="Group" initialFocus="SubscriptionButtonGroup">
+    <script type="text/brightscript" uri="pkg:/components/views/SubscriptionView.brs"/>
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
@@ -19,7 +19,7 @@
 
     <children>
           <Group id="mainSubscriptionGrp">
-              <Label id="subscriptionPageLabel" text="SUBSCRIBE" height="68" width="1920" translation="[0, 0]" horizAlign="center" vertAlign="center" />
+              <Label id="subscriptionViewLabel" text="SUBSCRIBE" height="68" width="1920" translation="[0, 0]" horizAlign="center" vertAlign="center" />
               <Label id="descriptionTextLabel" text="" width="1500" wrap="true" translation="[210,105]" horizAlign="center" vertAlign="center"/>
               <ButtonGroup
                   id="SubscriptionButtonGroup"

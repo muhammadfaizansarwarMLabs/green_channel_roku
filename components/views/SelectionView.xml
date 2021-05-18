@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<component name="SelectionPage" extends="Group" initialFocus="SelectionButtonGroup">
-    <script type="text/brightscript" uri="pkg:/components/pages/SelectionPage.brs"/>
+<component name="SelectionView" extends="Group" initialFocus="SelectionButtonGroup">
+    <script type="text/brightscript" uri="pkg:/components/views/SelectionView.brs"/>
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>

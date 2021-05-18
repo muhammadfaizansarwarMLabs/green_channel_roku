@@ -77,7 +77,7 @@ sub OnLogoutAPIResponse(event as dynamic)
 
     m.RegistryManager.ClearUserInfo()
     m.RegistryManager.ClearCookies()
-    m.Scene.callFunc("ShowSelectionPage",true)
+    m.Scene.callFunc("ShowSelectionView",true)
     m.Scene.callFunc("DeleteControls")
 
     ShowHideLoader(false)

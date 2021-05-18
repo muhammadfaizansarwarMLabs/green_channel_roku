@@ -11,25 +11,25 @@
         "title": "HOME",
         "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
         "normalIcon": "",
-        "component": "HomePage"
+        "component": "HomeView"
       },{
         "menuId": "series",
         "title": "SERIES",
         "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
         "normalIcon": "",
-        "component": "SeariesPage"
+        "component": "SeriesView"
       },{
         "menuId": "movies",
         "title": "MOVIES",
         "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
         "normalIcon": "",
-        "component": "ShortsPage"
+        "component": "MoviesView"
       },{
         "menuId": "settings",
         "title": "SETTINGS",
         "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
         "normalIcon": "",
-        "component": "SettingsPage"
+        "component": "SettingsView"
       }
     ]
 }

@@ -39,9 +39,6 @@ sub InitGlobals(screen as object)
     appTheme = GetAppThemeConfig()
     GlobalSet("Theme", appTheme)
 
-    uriConfig = GetUriConfig()
-    GlobalSet("UriConfig", uriConfig)
-
     osVersion = GetOsVersion()
     GlobalSet("OsVersion", osVersion)
 
@@ -65,13 +62,6 @@ function GetAppThemeConfig() as object
     appThemeContent = ReadAsciiFile("pkg:/resources/theme_config.json")
     params = ParseJson(appThemeContent)
     print "Utilities : App Theme Config Params : " ' params
-    return params
-end function
-
-function GetUriConfig() as object
-    uriContent = ReadAsciiFile("pkg:/resources/uri_config.json")
-    params = ParseJson(uriContent)
-    print "Utilities : Uri Config Params : "  params
     return params
 end function
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<component name="RegistrationPage" extends="Group" initialFocus="LoginButtonGroup">
-    <script type="text/brightscript" uri="pkg:/components/pages/RegistrationPage.brs"/>
+<component name="LoginView" extends="Group" initialFocus="LoginButtonGroup">
+    <script type="text/brightscript" uri="pkg:/components/views/LoginView.brs"/>
 
     <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
     <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
@@ -14,7 +14,6 @@
          <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
          <field id="userName" type="string" />
          <field id="password" type="string"/>
-         <field id="email" type="string"/>
 
          <function name="ShowHideErrorDialog"/>
     </interface>
@@ -22,22 +21,20 @@
     <children>
         <Group translation="[0,0]">
             <Poster id="pLogo" uri="pkg:/images/TGC-Logo.png" width="500" height="450" loadDisplayMode="scaleToFit" translation="[408,315]" visible="true" opacity="1.0"/>
-            <Group id="RegistraionGrp">
+            <Group id="LoginGrp">
                 <ButtonGroup
-                    id="RegistrationButtonGroup"
+                    id="LoginButtonGroup"
                     layoutDirection="vert"
                     horizAlignment="center"
                     itemSpacings="28"
                     default_focus_index="0" translation = "[1290.5,446]">
 
                     <RectangularButton id="userNameBtn" isZoom="false" isTextBox="true" translation = "[0,0]" width="445" height="80" />
-                    <RectangularButton id="userEmailBtn" isZoom="false" isTextBox="true" translation = "[0,0]" width="445" height="80" />
                     <RectangularButton id="passwordBtn" isZoom="false" isTextBox="true" translation = "[0,0]" width="445" height="80" />
                     <RectangularButton id="doLoginBtn" isZoom="true" translation="[0,0]" width="445" height="80" />
                 </ButtonGroup>
                 <TextEditBox id="textUserNameValueLbl" hintText="USERNAME" hintTextColor="#565656" fontSize="26" textColor="#000000" width="435" height="80" text="" translation="[1078,451]" backgroundUri="pkg:/images/nil.png" />
-                <TextEditBox id="textUserEmailValueLbl" hintText="EMAIL" hintTextColor="#565656" fontSize="26" textColor="#000000" width="435" height="80" text="" translation="[1078,560]" backgroundUri="pkg:/images/nil.png" />
-                <TextEditBox id="textPasswordValueLbl" hintText="PASSWORD" hintTextColor="#565656" fontSize="26" textColor="#000000" secureMode="true" width="435" height="80" text="" translation="[1078,669]" backgroundUri="pkg:/images/nil.png" />
+                <TextEditBox id="textPasswordValueLbl" hintText="PASSWORD" hintTextColor="#565656" fontSize="26" textColor="#000000" secureMode="true" width="435" height="80" text="" translation="[1078,560]" backgroundUri="pkg:/images/nil.png" />
             </Group>
             <Group id="gKeyBoardDialog" visible="false" translation="[0, 10]">
             <Rectangle color="#7A7A7A" opacity="1" translation="[215, 290]" width="1470" height="590"/>
