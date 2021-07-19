@@ -182,8 +182,14 @@ sub ShowHideLoader(isShow as boolean, message = " " as string, isCenter = false 
 end sub
 
 sub SetApiUrls()
-    baseUrl = m.InitConfigs.baseUrl
-    apiKey = m.InitConfigs.apiKey
+    if (m.InitConfigs.IsProductionRelease = true)
+        baseUrl = m.InitConfigs.baseUrlProd
+        apiKey = m.InitConfigs.apiKeyProd
+    else
+        baseUrl = m.InitConfigs.baseUrlDev
+        apiKey = m.InitConfigs.apiKeyDev
+    end if
+
     GlobalSet("baseUrl", baseUrl)
     GlobalSet("apiKey", apiKey)
     if(m.RegistryManager.GetCookies() <> invalid)
@@ -334,9 +340,9 @@ end sub
 
 sub SetupBilling()
     if(m.InitConfigs.IsProductionRelease = true)
-        m.top.IAPID = m.InitConfigs.ProductionIAPID
+        m.top.IAPID = m.InitConfigs.IAPIDProd
     else
-        m.top.IAPID = m.InitConfigs.TestIAPID
+        m.top.IAPID = m.InitConfigs.IAPIDDev
     end if
     ?"IAP ID: "m.top.IAPID
     ShowHideLoader(true)

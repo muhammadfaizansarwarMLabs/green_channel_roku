@@ -16,7 +16,7 @@
     </interface>
 
     <children>
-          <Poster id="pLogo" uri="pkg:/images/tgc_roku_bg.png" width="1920" height="1080" loadDisplayMode="scaleToFit" translation="[0,0]" visible="true" opacity="1.0"/>
+          <Poster id="pLogo" width="1920" height="1080" loadwidth="1920" loadheight="1080" loadDisplayMode="scaleToFit" uri="pkg:/images/tgc_roku_bg.png" translation="[0,0]" visible="true" opacity="1.0"/>
           <Group id="DetailGrp">
               <Poster id="pVideoImage" translation="[62,80]"
                 Width="450" Height="650"

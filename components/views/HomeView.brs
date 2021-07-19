@@ -210,6 +210,11 @@ sub OnGetFilmsAPIResponse(event as dynamic)
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
+        drmProxy = response.data.drm_proxy
+        print "drmProxy >>>>>>>>>>>> " drmProxy
+        if (drmProxy <> invalid)
+            GlobalSet("drmProxy", drmProxy)
+        end if
         m.filmsData = response.data.data
         showFilmsData()
     else

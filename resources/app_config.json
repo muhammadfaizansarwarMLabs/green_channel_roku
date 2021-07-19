@@ -1,11 +1,14 @@
 {
-    "baseUrl": "https://dev-site.thegreenchannel.tv/",
-    "serverBaseUrl" : "",
-    "apiKey": "37c8cb50512ba458fb501798708a34f1",
+    "IsProductionRelease" : false,
+    "baseUrlProd": "https://thegreenchannel.tv/",
+    "baseUrlDev": "https://dev-site.thegreenchannel.tv/",
+    "apiKeyProd": "49fea825d63188d87b8f3ee0d961482a",
+    "apiKeyDev": "37c8cb50512ba458fb501798708a34f1",
+    "IAPIDProd" : "com.thegreenchannel.roku.monthly",
+    "IAPIDDev" : "com.thegreenchannel.rokumonthly.test",
+
     "videoInterval" : 10,
-    "IsProductionRelease" : true,
-    "ProductionIAPID" : "com.thegreenchannel.roku.monthly",
-    "TestIAPID" : "com.thegreenchannel.rokumonthly.test",
+
     "MenuItems": [{
         "menuId": "home",
         "title": "HOME",

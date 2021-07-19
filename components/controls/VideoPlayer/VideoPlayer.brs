@@ -51,9 +51,10 @@ end sub
 
 function SetupVideo(streamUrl as string)
     m.lastPlayError = false
-    Print "[VideoPlayer] [SetupVideo] =====> "SetupVideo
+    Print "[VideoPlayer] [SetupVideo] =====> "streamUrl
     videoContent = createObject("RoSGNode", "ContentNode")
     videoContent.url = streamUrl
+
     videoContent.title = m.top.videoName
     videoContent.streamformat = "auto"
 
@@ -65,6 +66,30 @@ function SetupVideo(streamUrl as string)
         cookieValueString = m.RegistryManager.GetGuestCookies()
         m.videoPlayer.AddHeader("Cookie", cookieValueString)
     end if
+
+    length = Len(streamUrl)
+    mpdPos = Instr(1, streamUrl, ".mpd")
+
+    ' TODO: take this from API'
+    drmProxy = GlobalGet("drmProxy")
+    print "Global > drmProxy = " drmProxy
+
+    m.VideoStreamLicenseUrl = ""
+    if (drmProxy <> invalid AND drmProxy <> "")
+        print "Using DRM Proxy from SERVER : " drmProxy
+        m.VideoStreamLicenseUrl = drmProxy
+    end if
+
+    ' Check if stream is MPD that means its DRM stream'
+    if ((mpdPos = (length - 3)) and m.VideoStreamLicenseUrl <> "")
+        print "This is stream is DRM stream"
+        drmParams = {
+            keySystem: "Widevine"
+            licenseServerURL: m.VideoStreamLicenseUrl
+        }
+        videoContent.drmParams = drmParams
+    end if
+
     m.videoPlayer.enableTrickPlay = true
     m.videoPlayer.visible = true
     m.videoPlayer.content = videoContent
@@ -86,7 +111,8 @@ sub OnGetVideoPositionAPIResponse(event as dynamic)
         print "m.top.videoDuration : " m.top.videoDuration * 60
         print "response.data.data : " response.data.data
         position_seconds = response.data.data.position_seconds
-        if((m.top.videoDuration * 60) - 10 > position_seconds)
+        progressPercentageValue = (100 *  position_seconds) / (m.top.videoDuration * 60)
+        if(progressPercentageValue < 98)
             PlayVideo(position_seconds)
         else
             PlayVideo(0)

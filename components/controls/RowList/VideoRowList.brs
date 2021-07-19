@@ -64,6 +64,7 @@ function OnRowListDataReceived()
             m.rlVideoRowList.focusXOffset="[0]"
             categoryItem.title = UCase(categoryData.title.ToStr())
             for each item in categoryData.films
+                'print "item::::: " item
                 FilmItemData = CreateObject("roSGNode", "FilmItemData")
                 FilmItemData.id = item.id
                 FilmItemData.title = item.title
