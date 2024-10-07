@@ -139,7 +139,6 @@ function SetupFonts(fontSize = "NunitoSemibold24" as string)
         m.title_placeholder_Zoom.font = font
         m.titleHidden.font = font
     else
-        print "*** Error RectangularButton *** : Required fonts not found"
     end if
 end function
 

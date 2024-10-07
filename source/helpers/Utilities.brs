@@ -9,7 +9,6 @@ end function
 '
 sub GlobalSet(key as string, entity as dynamic)
     if (type(entity) = invalid) then
-        print "*** Utilities ERROR *** GlobalSet"
     else
         if (m.global.hasField(key)) then
             m.global.setField(key, entity)
@@ -61,13 +60,11 @@ end sub
 function GetAppThemeConfig() as object
     appThemeContent = ReadAsciiFile("pkg:/resources/theme_config.json")
     params = ParseJson(appThemeContent)
-    print "Utilities : App Theme Config Params : " ' params
     return params
 end function
 
 Function GetOsVersion() as string
   version = createObject("roDeviceInfo").GetOSVersion()
-  print "version :: " version
   return version.major + "." + version.minor + "." + version.revision + "." + version.build
 end Function
 

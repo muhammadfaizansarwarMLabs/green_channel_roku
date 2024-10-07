@@ -1,5 +1,5 @@
 sub init()
-    print "SeriesView : Init"
+    ' print "SeriesView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -21,12 +21,15 @@ sub SetLocals()
     m.fonts = GlobalGet("Fonts")
     m.InitConfigs = GlobalGet("InitConfigs")
     m.categories = []
+    ' changes.addFields.. 
+    m.rowListAnim = true
 end sub
 
 sub SetControls()
     m.SeriesLabellist = m.top.findNode("SeriesLabellist")
     m.SerieslistGridControl = m.top.findNode("SerieslistGridControl")
     m.customMarkupGrid = m.SerieslistGridControl.findNode("customMarkupGrid")
+    m.noSeriesFound =m.top.FindNode("noSeriesFound")
 end sub
 
 
@@ -38,7 +41,6 @@ end sub
 
 sub SeriesViewGridList_OnSelectedItemChange()
     filmDetail = m.SerieslistGridControl.selectedGridItem
-    print "FilmDetail : "filmDetail
     m.Scene.callFunc("ShowDetailView",filmDetail,false)
 end sub
 
@@ -89,9 +91,7 @@ sub getCategoriesAPI()
 end sub
 
 sub OnGetCategoriesAPIResponse(event as dynamic)
-    print "OnCategoriesAPIResponse : "
     response = event.getData()
-
     if response.ok = true AND response.data <> invalid
         m.categories = response.data.data
         labelListData=[]
@@ -121,38 +121,44 @@ sub getSeriesDataAPI()
 end sub
 
 sub OnGetSeriesAPIResponse(event as dynamic)
-    print "OnSeriesAPIResponse : "
-    response = event.getData()
-
-    if response.ok = true AND response.data <> invalid
-        m.seriesData = response.data.data
-        showSeriesData()
-    else
-
-    end if
+    response = event.getData() 
     ShowHideLoader(false)
+    m.noSeriesFound.text = "NO SERIES AVAILABLE !"
+
+    ' TODO: Add series data when available from API
+    ' if response.ok = true AND response.data <> invalid
+    '     m.seriesData = response.data.data
+    '     showSeriesData()
+    ' else
+    '     ShowHideLoader(false)
+    '      m.noSeriesFound.text = "NO SERIES AVAILABLE !"
+
+    ' end if
+    ' ShowHideLoader(false)
     m.getSeriesData = invalid
 end sub
 
 sub showSeriesData()
     if(m.seriesData <> invalid)
-        seriesData = { "title" : "ALL", "series" : m.seriesData }
+        seriesData = { "title" : "ALL", "series" : m.seriesData }  
+        ' changes 
+        ' seriesData = { "title" : "ALL", "series" : m.seriesData }
         m.SerieslistGridControl.gridContent = seriesData
 
     end if
 end sub
 
 
+' updateSeriesData sy comparison start krna he 
 sub updateSeriesData(category as string)
     if(m.seriesData <> invalid)
         seriesCategoryWise = []
         for each series in m.seriesData
-            if(NOT(notContains(series.genres,category)))
+            if((notContains(series.genre,category)))
                 seriesCategoryWise.push(series)
             end if
         end for
         seriesData = { "title" : category, "series" : seriesCategoryWise, "page": "series" }
-        print"series data: " seriesData
         m.SerieslistGridControl.gridContent = seriesData
 
     end if
@@ -192,7 +198,6 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SeriesView => " key " "press
 
         if key = "ok"
         else if key = "left"

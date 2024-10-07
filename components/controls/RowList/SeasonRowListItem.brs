@@ -18,6 +18,7 @@ end sub
 
 Sub OnContentChange()
     itemContent = m.top.itemContent
+    print "what is here in SeasonRowListItem.... 21 >>>>><>>>>>>>>>>",itemContent
     m.lTitle.text  = itemContent.seasonName
 
 

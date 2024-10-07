@@ -1,5 +1,4 @@
 sub init()
-    print "CustomLabelList : Init"
     m.Scene = m.top.GetScene()
     m.theme = GlobalGet("theme")
     m.fonts = GlobalGet("Fonts")
@@ -12,6 +11,8 @@ sub init()
     m.top.observeField("focusedChild","OnFocusedChild")
     m.lastSelectedIndex = 0
     setFonts()
+
+    ' m.labelList.vertFocusAnimationStyle = "floatingFocus"
 
 end sub
 
@@ -92,7 +93,7 @@ end sub
 
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    print "keyevent CustomLabelList => " key " "press
+    ' print "keyevent CustomLabelList => " key " "press
     result = false
     if press
         if key = "back"

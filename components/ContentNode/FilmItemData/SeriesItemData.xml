@@ -10,10 +10,13 @@
         <field id="film_url" type="string" />
         <field id="trailer_url" type="string" />
         <field id="director_and_cast" type="string" />
+        <field id="sku" type="integer" />
         <field id="production_year" type="string" />
-        <field id="duration" type="string" />
-        <field id="genres" type="array" />
-        <field id="seasons" type="assocarray"/>
+        <field id="duration" type="integer" />
+        <field id="genre" type="array" />
+        <!-- <field id="seasons" type="assocarray"/> -->
+        <field id="seasons" type="string"/>
+
         <field id="isFilm" type="boolean"/>
     </interface>
 </component>

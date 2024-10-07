@@ -1,5 +1,4 @@
 sub init()
-    print "LoginView : Init"
 
     SetLocals()
     SetControls()
@@ -140,18 +139,20 @@ sub CallSignInWithPassword(username as string, password as string)
 end sub
 
 sub OnSignInWithPasswordAPIResponse(event as dynamic)
-    print "OnLoginAPIResponse : "
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
-        print "success response API: "
         m.RegistryManager.SaveUserInfo(response.data.data)
+
         m.headers = response.headers
-        SetCookieToRegistry()
+        for each header in m.headers
+        end for
+ 
+        SetCookieToRegistry()   
         m.RegistryManager.SaveOpenMode("LOGGEDIN")
         m.RegistryManager.SaveUserName(m.top.userName)
         m.RegistryManager.SaveUserPassword(m.top.password)
-        if(m.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.isForStartIAP = false)
+        if(m.RegistryManager.GetUserInfo()[0].subscription_enabled = true or m.Scene.isForStartIAP = false)
         'm.RegistryManager.GetUserInfo().subscription_enabled = true or m.Scene.hasRokuAccess = true or m.Scene.isForStartIAP = false'
             m.Scene.callFunc("DeleteControls")
             m.Scene.callFunc("CreateTopBar")
@@ -181,13 +182,13 @@ function SetCookieToRegistry()
     For each item in m.headers
         if item["set-cookie"] <> invalid then
           cookieValue = GetCookieObject(item["set-cookie"])
+
           if cookieValue <> invalid then
             cookieValueString = cookieValueString+cookieValue
           end if
         end if
     End For
     if cookieValueString <> invalid and cookieValueString <> "" then
-        print "---------- SetHeaderAndSave -----"
         m.RegistryManager.SaveCookies(cookieValueString)
         GlobalSet("userCookie",cookieValueString)
     end if
@@ -195,15 +196,22 @@ function SetCookieToRegistry()
 end function
 
 function GetCookieObject(cookie as dynamic) as string
+
   cookieValue = cookie.split(";")
 
+
   For each item in cookieValue
+
     cookieKeyValue = item.split("=")
+
     if cookieKeyValue.count() > 1 then
       key = cookieKeyValue[0].trim()
       value = cookieKeyValue[1].trim()
-      if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
-          return Key+"="+value+"; "
+
+
+ 
+      if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "CloudFront-Key-Pair-Id" or InStr(1,key, "wordpress_logged_in") > 0) then
+                return key + "=" + value + "; "
       end if
     end if
   End For
@@ -277,7 +285,6 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent LoginView => " key " "press
 
         if key = "ok"
 

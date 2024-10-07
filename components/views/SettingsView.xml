@@ -14,8 +14,8 @@
        <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->
          <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
 
-         <function name="ShowHideTermsOfUseDialog"/>
-         <function name="ShowHidePrivacyPolicyDialog"/>
+         <!-- <function name="ShowHideTermsOfUseDialog"/>
+         <function name="ShowHidePrivacyPolicyDialog"/> -->
          <function name="ShowHideLogoutConfirmationDialog"/>
     </interface>
 

@@ -1,9 +1,12 @@
 ' ********** Copyright 2016 Roku Corp.  All Rights Reserved. **********
 sub init()
-    print "MainScene : Init"
+    ' print "MainScene : Init"
 
     m.scene = m.top
+    m.Scene = m.top.GetScene()
+
     m.scene.backgroundURI = "pkg:/images/tgc_roku_bg.png"
+
     m.InitConfigs = GlobalGet("InitConfigs")
     m.theme = GlobalGet("theme")
     m.ViewStackManager = CreateViewStackManager()
@@ -12,24 +15,33 @@ sub init()
     m.gPageContainer = m.top.findNode("gPageContainer")
 
     m.toastMessageTimer = m.top.FindNode("toastMessageTimer")
-  	m.toastMessageTimer.observeField("fire", "toastMessageTimerExpired")
+    m.toastMessageTimer.observeField("fire", "toastMessageTimerExpired")
 
-  	m.top.observeField("deepLinkingLand", "onDeepLinkingLand")
+    m.top.observeField("deepLinkingLand", "onDeepLinkingLand")
     m.appLaunchCompleteBeaconSent = false
     m.appDialogInitiateBeaconSent = false
     m.appDialogCompleteBeaconSent = false
+
+
     SetApiUrls()
     CreateFonts()
     CreateBusySpinnerControls()
     SetupBilling()
 
+
     m.InputTask = createObject("roSgNode", "inputTask")
     m.InputTask.observefield("inputData", "handleInputEvent")
-    m.InputTask.control="RUN"
+    m.InputTask.control = "RUN"
 end sub
 
+
+
+
+
+
+
 sub handleInputEvent(msg)
-    print "[MainScene][handleInputEvent] " msg
+    ' print "[MainScene][handleInputEvent] " msg
 
     if type(msg) = "roSGNodeEvent" and msg.getField() = "inputData"
         deeplink = msg.getData()
@@ -40,14 +52,14 @@ sub handleInputEvent(msg)
 end sub
 
 sub handleDeeplinkWithInputEvent(deeplinkEvent)
-    print "[MainScene][handleDeeplinkWithInputEvent] : " deeplinkEvent
+    ' print "[MainScene][handleDeeplinkWithInputEvent] : " deeplinkEvent
     contentID = deeplinkEvent.contentId
     mediaType = deeplinkEvent.mediaType
 
-    m.top.DeeplinkingContentID =""
-    m.top.DeeplinkingMediaType =""
+    m.top.DeeplinkingContentID = ""
+    m.top.DeeplinkingMediaType = ""
 
-    if (contentID <> invalid AND mediaType <> invalid AND (Lcase(mediaType) = "episode" or Lcase(mediaType) = "movie" or LCase(mediaType) = "series"))' as String)) then
+    if (contentID <> invalid and mediaType <> invalid and (Lcase(mediaType) = "episode" or Lcase(mediaType) = "movie" or LCase(mediaType) = "series"))' as String)) then
         DeleteControls()
         m.top.DeeplinkingContentID = contentID
         m.top.DeeplinkingMediaType = mediaType
@@ -57,57 +69,59 @@ end sub
 
 
 sub onDeepLinkingLand()
-		print "[MainScene][onDeepLinkingLand] : "
+    ' print "[MainScene][onDeepLinkingLand] : "
 
-		m.top.deepLinkingLand = false
-		print "[MainScene][DeeplinkingContentID] : " m.top.DeeplinkingContentID
-		print "[MainScene][DeeplinkingMediaType] : " m.top.DeeplinkingMediaType
+    m.top.deepLinkingLand = false
+    ' print "[MainScene][DeeplinkingContentID] : " m.top.DeeplinkingContentID
+    ' print "[MainScene][DeeplinkingMediaType] : " m.top.DeeplinkingMediaType
 
-  	contentID = lcase(m.top.DeeplinkingContentID)
-		mediaType = m.top.DeeplinkingMediaType
+    contentID = lcase(m.top.DeeplinkingContentID)
+    mediaType = m.top.DeeplinkingMediaType
 
-		isValidDeepLink = false
+    isValidDeepLink = false
 
-		if (contentID <> invalid AND mediaType <> invalid) then
-				if((Lcase(mediaType) = "episode" or Lcase(mediaType) = "movie" or LCase(mediaType) = "series")) then
-						m.top.DeeplinkMsg = "Fetching details for provided id..."
-						isValidDeepLink = true
-				else
-						m.top.DeeplinkMsg = "Provided mediaType is not supported."
-				end if
-		else
-				if (contentID <> invalid OR mediaType <> invalid) then
-						m.top.DeeplinkMsg = "Wrong arguments provided for deeplinking."
-				end if
-		end if
+    if (contentID <> invalid and mediaType <> invalid) then
+        if((Lcase(mediaType) = "episode" or Lcase(mediaType) = "movie" or LCase(mediaType) = "series")) then
+            m.top.DeeplinkMsg = "Fetching details for provided id..."
+            isValidDeepLink = true
+        else
+            m.top.DeeplinkMsg = "Provided mediaType is not supported."
+        end if
+    else
+        if (contentID <> invalid or mediaType <> invalid) then
+            m.top.DeeplinkMsg = "Wrong arguments provided for deeplinking."
+        end if
+    end if
 
-		' Show Toast Message'
-		if (not IsNullOrEmpty(m.top.DeeplinkMsg)) then
-				ShowDeeplinkDialog(m.top.DeeplinkMsg)
-				m.toastMessageTimer.control = "start"
-		end if
+    ' Show Toast Message'
+    if (not IsNullOrEmpty(m.top.DeeplinkMsg)) then
+        ShowDeeplinkDialog(m.top.DeeplinkMsg)
+        m.toastMessageTimer.control = "start"
+    end if
 
-		if (not isValidDeepLink)
-				m.top.DeeplinkingContentID = ""
-				m.top.DeeplinkingMediaType = ""
-		end if
+    if (not isValidDeepLink)
+        m.top.DeeplinkingContentID = ""
+        m.top.DeeplinkingMediaType = ""
+    end if
 end sub
 
 sub toastMessageTimerExpired()
-		print "[MainScene][toastMessageTimerExpired] : "
-    if (m.top.DeeplinkingContentID = "" OR m.closeDialogDuetoLoginViewDisplayed = true) then
-				m.closeDialogDuetoLoginViewDisplayed = false
+    ' print "[MainScene][toastMessageTimerExpired] : "
+    if (m.top.DeeplinkingContentID = "" or m.closeDialogDuetoLoginViewDisplayed = true) then
+        m.closeDialogDuetoLoginViewDisplayed = false
         m.top.DeeplinkMsg = ""
         m.toastMessageTimer.control = "stop"
 
-				CloseDeeplinkDialog()
+        CloseDeeplinkDialog()
     end if
-End sub
+end sub
+
+
 
 sub ChangeDeeplinkDialogMessage()
-		if (m.top.dialog <> invalid)
-				m.top.dialog.message = m.top.DeeplinkMsg
-		end if
+    if (m.top.dialog <> invalid)
+        m.top.dialog.message = m.top.DeeplinkMsg
+    end if
 end sub
 
 sub ShowDeeplinkDialog(message as string)
@@ -122,34 +136,34 @@ sub CloseDeeplinkDialog()
     if (m.top.dialog <> invalid) then
         m.top.dialog.close = true
     end if
-		sendAppLaunchCompleteBeacon()
+    sendAppLaunchCompleteBeacon()
 end sub
 
 sub sendAppLaunchCompleteBeacon()
-	if (m.appLaunchCompleteBeaconSent = false AND (m.appDialogInitiateBeaconSent = false OR m.appDialogCompleteBeaconSent = true))
-			print "Sending AppLaunchComplete.................................................................."
-			m.top.signalBeacon("AppLaunchComplete")
-			m.appLaunchCompleteBeaconSent = true
-	end if
+    if (m.appLaunchCompleteBeaconSent = false and (m.appDialogInitiateBeaconSent = false or m.appDialogCompleteBeaconSent = true))
+        ' print "Sending AppLaunchComplete.................................................................."
+        m.top.signalBeacon("AppLaunchComplete")
+        m.appLaunchCompleteBeaconSent = true
+    end if
 end sub
 
 sub sendAppDialogInitiateBeacon()
-	if (m.appDialogInitiateBeaconSent = false)
-      if (m.appLaunchCompleteBeaconSent = false)
-    			sendAppLaunchCompleteBeacon()
-    			print "Sending AppDialogInitiate.................................................................."
-    			m.top.signalBeacon("AppDialogInitiate")
-      end if
-			m.appDialogInitiateBeaconSent = true
-	end if
+    if (m.appDialogInitiateBeaconSent = false)
+        if (m.appLaunchCompleteBeaconSent = false)
+            sendAppLaunchCompleteBeacon()
+            ' print "Sending AppDialogInitiate.................................................................."
+            m.top.signalBeacon("AppDialogInitiate")
+        end if
+        m.appDialogInitiateBeaconSent = true
+    end if
 end sub
 
 sub sendAppDialogCompleteBeacon()
-	if (m.appDialogCompleteBeaconSent = false AND m.appDialogInitiateBeaconSent = true)
-			print "Sending AppDialogComplete.................................................................."
-			m.top.signalBeacon("AppDialogComplete")
-			m.appDialogCompleteBeaconSent = true
-	end if
+    if (m.appDialogCompleteBeaconSent = false and m.appDialogInitiateBeaconSent = true)
+        ' print "Sending AppDialogComplete.................................................................."
+        m.top.signalBeacon("AppDialogComplete")
+        m.appDialogCompleteBeaconSent = true
+    end if
 end sub
 
 sub CreateBusySpinnerControls()
@@ -176,8 +190,8 @@ sub ShowHideLoader(isShow as boolean, message = " " as string, isCenter = false 
     m.mainScenePreloaderLbl.text = message
 
     if (isCenter = true)
-        m.mainScenePreloader.translation="[880, 400]"
-        m.mainScenePreloaderLbl.translation="[0, 600]"
+        m.mainScenePreloader.translation = "[880, 400]"
+        m.mainScenePreloaderLbl.translation = "[0, 600]"
     end if
 end sub
 
@@ -193,18 +207,20 @@ sub SetApiUrls()
     GlobalSet("baseUrl", baseUrl)
     GlobalSet("apiKey", apiKey)
     if(m.RegistryManager.GetCookies() <> invalid)
-        GlobalSet("userCookie",m.RegistryManager.GetCookies())
+        GlobalSet("userCookie", m.RegistryManager.GetCookies())
     end if
 end sub
 
 sub Initialize()
+
     if(m.RegistryManager.GetUserInfo() <> invalid)
-        if(m.RegistryManager.GetUserName() <> invalid and m.RegistryManager.GetUserPassword <> invalid)
+
+        if(m.RegistryManager.GetUserName() <> invalid and m.RegistryManager.GetUserPassword() <> invalid)
             CallSignInWithPassword(m.RegistryManager.GetUserName(), m.RegistryManager.GetUserPassword())
         end if
 
     else if(m.RegistryManager.GetOpenMode() <> invalid and m.RegistryManager.GetOpenMode() <> "")
-        print "Mode ::::" m.RegistryManager.GetOpenMode()
+        ' print "Mode ::::" m.RegistryManager.GetOpenMode()
         if(m.RegistryManager.GetOpenMode() = "BROWSE")
             CallGuestAPI()
         end if
@@ -224,18 +240,18 @@ sub CallSignInWithPassword(username as string, password as string)
 end sub
 
 sub OnSignInWithPasswordAPIResponse(event as dynamic)
-    print "OnLoginAPIResponse : "
+    ' print "OnLoginAPIResponse : "
     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
-        print "success response API: "
+    if response.ok = true and response.data <> invalid
         m.RegistryManager.SaveUserInfo(response.data.data)
         m.headers = response.headers
         SetCookieToRegistry()
         m.RegistryManager.SaveOpenMode("LOGGEDIN")
         'm.Scene.callFunc("DeleteControls")
         m.Scene.callFunc("CreateTopBar")
-        m.Scene.callFunc("ShowHomeView",true)
+        m.Scene.callFunc("ShowHomeView", true)
+
     else
         'ShowHideErrorDialog()
     end if
@@ -252,16 +268,15 @@ sub CallGuestAPI()
 end sub
 
 sub OnGuestAPIResponse(event as dynamic)
-    print "OnGuestAPIResponse : "
+    ' print "OnGuestAPIResponse : "
     response = event.getData()
-    if response.ok = true AND response.data <> invalid
-        print "success response API: "
+    if response.ok = true and response.data <> invalid
         m.headers = response.headers
         SetGuestCookieToRegistry()
         m.RegistryManager.SaveOpenMode("BROWSE")
         'm.Scene.callFunc("DeleteControls")
         m.Scene.callFunc("CreateTopBar")
-        m.Scene.callFunc("ShowHomeView",true)
+        m.Scene.callFunc("ShowHomeView", true)
     else
 
     end if
@@ -270,20 +285,21 @@ sub OnGuestAPIResponse(event as dynamic)
 end sub
 
 function SetCookieToRegistry()
+
     cookieValueString = ""
 
     For each item in m.headers
+    
         if item["set-cookie"] <> invalid then
-          cookieValue = GetCookieObject(item["set-cookie"])
-          if cookieValue <> invalid then
-            cookieValueString = cookieValueString+cookieValue
-          end if
+            cookieValue = GetCookieObject(item["set-cookie"])
+            if cookieValue <> invalid then
+                cookieValueString = cookieValueString + cookieValue
+            end if
         end if
-    End For
+    end for
     if cookieValueString <> invalid and cookieValueString <> "" then
-        print "---------- SetHeaderAndSave -----"
         m.RegistryManager.SaveCookies(cookieValueString)
-        GlobalSet("userCookie",cookieValueString)
+        GlobalSet("userCookie", cookieValueString)
     end if
 
 end function
@@ -293,50 +309,72 @@ function SetGuestCookieToRegistry()
 
     For each item in m.headers
         if item["set-cookie"] <> invalid then
-          cookieValue = GetCookieObject(item["set-cookie"])
-          if cookieValue <> invalid then
-            cookieValueString = cookieValueString+cookieValue
-          end if
+            cookieValue = GetCookieObject(item["set-cookie"])
+            if cookieValue <> invalid then
+                cookieValueString = cookieValueString + cookieValue
+            end if
         end if
-    End For
+    end for
     if cookieValueString <> invalid and cookieValueString <> "" then
-        print "---------- SetHeaderAndSave -----"
         m.RegistryManager.SaveGuestCookies(cookieValueString)
-        GlobalSet("guestCookie",cookieValueString)
+        GlobalSet("guestCookie", cookieValueString)
+
     end if
 
 end function
 
 function GetCookieObject(cookie as dynamic) as string
+
     cookieValue = cookie.split(";")
 
+
     For each item in cookieValue
+
         cookieKeyValue = item.split("=")
+
         if cookieKeyValue.count() > 1 then
             key = cookieKeyValue[0].trim()
             value = cookieKeyValue[1].trim()
-            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
-                return Key+"="+value+"; "
+
+            ' if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf" or key = "wordpress_logged_in_2f70d7078d6b22bdc694c0377f0632e5") then
+            '     return Key + "=" + value + "; "
+            ' end if
+
+
+            if (key = "CloudFront-Policy" or  key = "CloudFront-Signature" or  key = "CloudFront-Key-Pair-Id" or InStr(1,key, "wordpress_logged_in") > 0) then
+                return key + "=" + value + "; "
             end if
         end if
-    End For
+    end for
 
     return ""
 end function
 
-sub OnStartIAPFlow()
-    if (m.top.startIAPFlow = true)
-        print "[MainScene][OnStartIAPFlow] :>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-        if (checkPurchaseIDAvailableToPurchase(m.top.IAPID) = true)
-            print "Start IAP process................."
-            m.SubscribeDialog = true
-            ShowErrorMessageDialog("Confirm Purchase", "Do you want to subscribe to this channel's " + m.IAPitemDescription + "?", true)
-        else
-            ShowErrorMessageDialog("Information", "There is no subscription plan available." + chr(10) + "If you have already subscribed then please contact support team.", false)
-        end if
-    end if
+
+sub OnStartIAPFlow(event)
+    ' response = event.getData()
+    ' m.RegistryInfo = m.RegistryManager.GetUserInfo()[0].subscription_enabled
+
+    ' if (m.userReponse <> invalid and m.userResponseMemberShip <> "none")
+        ShowErrorMessageDialog("CONGRATULATIONS !", "You have subscribed successfully. Enjoy Green Channel !", true, false)
+    ' else
+    '     ShowErrorMessageDialog("CLICK TO CONTINUE", "Please Subscribe a Plan to Enjoy Green Channel !", false, true)
+    ' end if
+
+    ' print "response and  ", m.userResponseMemberShip
+
+
+
+
     m.top.startIAPFlow = false
 end sub
+
+sub OnStartIAPFlowFalse(event)
+
+        ShowErrorMessageDialog("CLICK TO CONTINUE", "Please Subscribe a Plan to Enjoy Green Channel !", false, true)
+        m.top.startIAPFlowFalse =false
+end sub
+
 
 sub SetupBilling()
     if(m.InitConfigs.IsProductionRelease = true)
@@ -356,36 +394,33 @@ end sub
 function On_Products_Fetched()
     subscriptions = []
     for each item in m.billing.products.validpurchased.list
-        'print "item : " item
         subscriptions.Push(item.code + " > " + item.name + " " + item.cost)
     end for
 
-    print "Valid purchases :: " subscriptions
+    ' print "Valid purchases :: " subscriptions
 
     availSubscriptions = []
     for each item in m.billing.products.availForPurchase.list
-        print "item : " item
+        ' print "item : " item
         availSubscriptions.Push(item.code + " > " + item.name + " " + item.cost)
     end for
-    print "Avail purchases :: " availSubscriptions
+    ' print "Avail purchases :: " availSubscriptions
 
     m.top.hasRokuAccess = ItemAlreadyPurchased(m.top.IAPID)
 
-    print  "m.top.hasRokuAccess ::::: " m.top.hasRokuAccess
+    ' print  "m.top.hasRokuAccess ::::: " m.top.hasRokuAccess
     ShowHideLoader(false)
     Initialize()
 end function
 
 function On_Purchased()
     if (m.billing.purchaseResult <> invalid and m.billing.purchaseResult.issuccess)
-        print "SUCCESS >>> PurchaseID : " m.billing.purchaseResult.purchaseId
         m.top.hasRokuAccess = true
         m.Scene.callFunc("DeleteControls")
         'Need to add validate receipt API. here before login API
-        CallValidateTransactionAPI(m.RegistryManager.GetUserName(),m.RegistryManager.GetUserPassword(), m.billing.purchaseResult.purchaseId)
+        CallValidateTransactionAPI(m.RegistryManager.GetUserName(), m.RegistryManager.GetUserPassword(), m.billing.purchaseResult.purchaseId)
 
     else
-        print "FAILED >> Failed to purchase"
         ShowErrorMessageDialog("Error", "Failed to purchase subscription.", false)
     end if
 end function
@@ -404,16 +439,14 @@ end sub
 sub OnValidateTransactionAPIResponse(event as dynamic)
     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
-        print "success response API validate transaction: "
+    if response.ok = true and response.data <> invalid
         if(response.data.data.validated = true)
-            ShowErrorMessageDialog("Congratulations","You have subscribed successfully. Enjoy!",false,true)
+            ShowErrorMessageDialog("Congratulations", "You have subscribed successfully. Enjoy!", false, true)
         else
-            ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false,true)
+            ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false, true)
         end if
     else
-        print "Error Resopnse validate transaction" response
-        ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false,true)
+        ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false, true)
     end if
     ShowHideLoader(false)
 
@@ -440,27 +473,24 @@ sub checkPurchaseIDAvailableToPurchase(purchaseID as string) as boolean
                 end if
             end for
             if (alreadyPurchased = true)
-                print "Sorry, Product seems already purchased!"
             end if
         else
-              print "Great! Product available for purchase."
         end if
     else
-        print "checkPurchaseIDAvailableToPurchase >>>>>>>>>>>>>>>>>> invalid purchase ID"
     end if
 
     return availForPurchase
 end sub
 
 sub ItemAlreadyPurchased(itemCode) as boolean
-  alreadyPurchased = false
-  for each item in m.billing.products.validpurchased.list
-      if (item.code = itemCode)
-          alreadyPurchased = true
-          exit for
-      end if
-  end for
-  return alreadyPurchased
+    alreadyPurchased = false
+    for each item in m.billing.products.validpurchased.list
+        if (item.code = itemCode)
+            alreadyPurchased = true
+            exit for
+        end if
+    end for
+    return alreadyPurchased
 end sub
 
 sub UpdatePurchaseStatus()
@@ -468,20 +498,26 @@ sub UpdatePurchaseStatus()
 end sub
 
 sub ShowErrorMessageDialog(titleText as string, messageText as string, isShowYesNoButtons as boolean, isTransactipAPIFail = false as boolean)
-		buttons = []
+    buttons = []
 
-		m.isShowYesNoButtons = isShowYesNoButtons
+    m.isShowYesNoButtons = isShowYesNoButtons
 
-		if (isShowYesNoButtons = true)
-				buttons.push(CreateButtonData("Yes", "yesBtn"))
-				buttons.push(CreateButtonData("No", "cancelBtn"))
-		else
-				buttons.push(CreateButtonData("OK", "okBtn"))
-		end if
+    if (isShowYesNoButtons = true)
+        ' buttons.push(CreateButtonData("Yes", "yesBtn"))
+        ' buttons.push(CreateButtonData("No", "cancelBtn"))
+        buttons.push(CreateButtonData("OK", "okBtn"))
+
+    else
+
+        buttons.push(CreateButtonData("OK RIGHT", "okBtnRight"))
+    end if
+
+
+
     if(isTransactipAPIFail = true)
         ShowMessageDialog(titleText, messageText, buttons, isTransactipAPIFail)
     else
-		    ShowMessageDialog(titleText, messageText, buttons)
+        ShowMessageDialog(titleText, messageText, buttons)
     end if
 end sub
 
@@ -489,67 +525,72 @@ end sub
 sub messageDialogButtonGroup_ButtonSelected(event as dynamic)
     data = event.GetData()
 
-		if (m.isShowYesNoButtons = true)
-			m.isShowYesNoButtons = false
+    ' if (m.isShowYesNoButtons = true)
+    ' 	m.isShowYesNoButtons = false
 
-			if (data = "0") then
-          if (m.SubscribeDialog = true)
-              m.billing.purchaseID = m.top.IAPID
-          end if
-			else
+    '     if (data = "0") then
+    '   if (m.SubscribeDialog = true)
+    '       m.billing.purchaseID = m.top.IAPID
+    '   end if
+    ' 	else
 
-			end if
-		else
+    ' 	end if
+    ' else
 
-		end if
+    ' end if
 
     m.SubscribeDialog = false
 
-		' Close dialog in all cases'
-		CloseMessageDialog()
+    ' Close dialog in all cases'
+    CloseMessageDialog()
+    m.Scene.startIAPFlow = false
+    m.Scene.callFunc("ShowHomeView", true)
+
     m.top.IAPNoBtnSelected = true
 end sub
 
 sub messageDialogTransactionFailButtonGroup_ButtonSelected(event as dynamic)
-    data = event.GetData()
+    ' data = event.GetData()
 
-    m.SubscribeDialog = false
+    ' m.SubscribeDialog = false
 
-		' Close dialog in all cases'
-		CloseMessageDialog()
-    CallSignInWithPassword(m.RegistryManager.GetUserName(),m.RegistryManager.GetUserPassword())
+
+    ' Close dialog in all cases'
+    m.Scene.startIAPFlowFalse = false
+    CloseMessageDialog()
+
+    ' CallSignInWithPassword(m.RegistryManager.GetUserName(),m.RegistryManager.GetUserPassword())
 end sub
 
 sub ShowMessageDialog(titleText as string, messageText as string, buttons as object, isTransactipAPIFail = false as boolean)
-		if (m.MessageDialog <> invalid) then
-				m.top.removeChild(m.MessageDialog)
-		end if
-
-		' Create Message Dialog'
-		m.MessageDialog = CreateObject("roSGNode", "MessageDialog")
-		m.MessageDialog.id = "MessageDialog"
-		m.MessageDialog.buttons = buttons
-		m.MessageDialog.title = titleText
-		m.MessageDialog.message = messageText
-    if(isTransactipAPIFail = true)
-        m.MessageDialog.observeField("selectedButton","messageDialogTransactionFailButtonGroup_ButtonSelected")
-    else
-		    m.MessageDialog.observeField("selectedButton","messageDialogButtonGroup_ButtonSelected")
+    if (m.MessageDialog <> invalid) then
+        m.top.removeChild(m.MessageDialog)
     end if
-		m.top.appendChild(m.MessageDialog)
 
-		m.MessageDialog.setFocus(true)
+    ' Create Message Dialog'
+    m.MessageDialog = CreateObject("roSGNode", "MessageDialog")
+    m.MessageDialog.id = "MessageDialog"
+    m.MessageDialog.buttons = buttons
+    m.MessageDialog.title = titleText
+    m.MessageDialog.message = messageText
+    if(isTransactipAPIFail = true)
+        m.MessageDialog.observeField("selectedButton", "messageDialogTransactionFailButtonGroup_ButtonSelected")
+    else
+        m.MessageDialog.observeField("selectedButton", "messageDialogButtonGroup_ButtonSelected")
+    end if
+    m.top.appendChild(m.MessageDialog)
+    m.MessageDialog.setFocus(true)
 end sub
 
 sub CloseMessageDialog()
-		' Remove Exit Confirmation Related components'
-		if (m.MessageDialog <> invalid) then
-				m.top.removeChild(m.MessageDialog)
-		else
-			' Do nothing'
-		end if
+    ' Remove Exit Confirmation Related components'
+    if (m.MessageDialog <> invalid) then
+        m.top.removeChild(m.MessageDialog)
+    else
+        ' Do nothing'
+    end if
 
-		' Focus top page' HBTODO
+    ' Focus top page' HBTODO
     m.ViewStackManager.FocusTop()
 end sub
 
@@ -563,10 +604,42 @@ sub ShowHomeView(isReplace = false as boolean)
     'setFocus(m.HomeView)
 end sub
 
-function GetHomeViewObject(isReplace as boolean) as Object
+
+' changes  .....
+
+sub ShowQrView(isReplace = false as boolean)
+    m.QrCodeView = GetQrViewObject(isReplace)
+    
+    if (isReplace = true) then
+        m.ViewStackManager.ReplaceScreen(m.QrCodeView)
+    else
+        m.ViewStackManager.ShowScreen(m.QrCodeView)
+    end if
+     m.QrCodeView.setFocus(true)
+
+end sub
+
+
+' changes ....
+function GetQrViewObject(isReplace as boolean) as object
     if isReplace
-       m.gPageContainer.removeChild(m.HomeView)
-       m.HomeView = invalid
+        m.gPageContainer.removeChild(m.QrCodeView)
+        m.QrCodeView = invalid
+    end if
+    if m.QrCodeView = invalid
+        m.QrCodeView = createObject("roSGNode", "QrCodeView")
+        m.QrCodeView.visible = false
+        m.QrCodeView.id = "QrCodeView"
+    end if
+    m.gPageContainer.appendChild(m.QrCodeView)
+    return m.QrCodeView
+end function
+
+
+function GetHomeViewObject(isReplace as boolean) as object
+    if isReplace
+        m.gPageContainer.removeChild(m.HomeView)
+        m.HomeView = invalid
     end if
     if m.HomeView = invalid
         m.HomeView = createObject("roSGNode", "HomeView")
@@ -586,10 +659,10 @@ sub ShowFeaturesPage(isReplace = false as boolean)
     end if
 end sub
 
-function GetFeaturesPageObject(isReplace as boolean) as Object
+function GetFeaturesPageObject(isReplace as boolean) as object
     if isReplace
-       m.gPageContainer.removeChild(m.FeaturesPage)
-       m.FeaturesPage = invalid
+        m.gPageContainer.removeChild(m.FeaturesPage)
+        m.FeaturesPage = invalid
     end if
     if m.FeaturesPage = invalid
         m.FeaturesPage = createObject("roSGNode", "FeaturesPage")
@@ -610,10 +683,10 @@ sub ShowSeriesView(isReplace = false as boolean)
     end if
 end sub
 
-function GetSeriesViewObject(isReplace as boolean) as Object
+function GetSeriesViewObject(isReplace as boolean) as object
     if isReplace
-       m.gPageContainer.removeChild(m.SeriesView)
-       m.SeriesView = invalid
+        m.gPageContainer.removeChild(m.SeriesView)
+        m.SeriesView = invalid
     end if
     if m.SeriesView = invalid
         m.SeriesView = createObject("roSGNode", "SeriesView")
@@ -634,10 +707,10 @@ sub ShowMoviesView(isReplace = false as boolean)
     end if
 end sub
 
-function GetMoviesViewObject(isReplace as boolean) as Object
+function GetMoviesViewObject(isReplace as boolean) as object
     if isReplace
-       m.gPageContainer.removeChild(m.MoviesView)
-       m.MoviesView = invalid
+        m.gPageContainer.removeChild(m.MoviesView)
+        m.MoviesView = invalid
     end if
     if m.MoviesView = invalid
         m.MoviesView = createObject("roSGNode", "MoviesView")
@@ -658,10 +731,10 @@ sub ShowSettingsView(isReplace = false as boolean)
     m.SettingsView.setFocus(true)
 end sub
 
-function GetSettingsViewObject(isReplace as boolean) as Object
+function GetSettingsViewObject(isReplace as boolean) as object
     if isReplace
-       m.gPageContainer.removeChild(m.SettingsView)
-       m.SettingsView = invalid
+        m.gPageContainer.removeChild(m.SettingsView)
+        m.SettingsView = invalid
     end if
     if m.SettingsView = invalid
         m.SettingsView = createObject("roSGNode", "SettingsView")
@@ -682,11 +755,11 @@ sub ShowLoginView(isReplace = false as boolean)
     m.LoginView.setFocus(true)
 end sub
 
-function GetLoginViewObject(isReplace as boolean) as Object
+function GetLoginViewObject(isReplace as boolean) as object
     m.LoginView = invalid
     if isReplace
-       m.gPageContainer.removeChild(m.LoginView)
-       m.LoginView = invalid
+        m.gPageContainer.removeChild(m.LoginView)
+        m.LoginView = invalid
     end if
     if m.LoginView = invalid
         m.LoginView = createObject("roSGNode", "LoginView")
@@ -707,11 +780,11 @@ sub ShowRegistrationView(isReplace = false as boolean)
     m.RegistrationView.setFocus(true)
 end sub
 
-function GetRegistrationViewObject(isReplace as boolean) as Object
+function GetRegistrationViewObject(isReplace as boolean) as object
     m.RegistrationView = invalid
     if isReplace
-       m.gPageContainer.removeChild(m.RegistrationView)
-       m.RegistrationView = invalid
+        m.gPageContainer.removeChild(m.RegistrationView)
+        m.RegistrationView = invalid
     end if
     if m.RegistrationView = invalid
         m.RegistrationView = createObject("roSGNode", "RegistrationView")
@@ -732,11 +805,11 @@ sub ShowSubscriptionView(isReplace = false as boolean)
     m.SubscriptionView.setFocus(true)
 end sub
 
-function GetSubscriptionViewObject(isReplace as boolean) as Object
+function GetSubscriptionViewObject(isReplace as boolean) as object
     m.SubscriptionView = invalid
     if isReplace
-       m.gPageContainer.removeChild(m.SubscriptionView)
-       m.SubscriptionView = invalid
+        m.gPageContainer.removeChild(m.SubscriptionView)
+        m.SubscriptionView = invalid
     end if
     if m.SubscriptionView = invalid
         m.SubscriptionView = createObject("roSGNode", "SubscriptionView")
@@ -749,7 +822,7 @@ end function
 
 
 sub ShowSelectionView(isReplace = false as boolean, isForStartIAP = false as boolean)
-    if(m.top.DeeplinkingMediaType <> invalid AND m.top.DeeplinkingContentID <> invalid)
+    if(m.top.DeeplinkingMediaType <> invalid and m.top.DeeplinkingContentID <> invalid)
         CloseDeeplinkDialog()
     end if
 
@@ -764,10 +837,10 @@ sub ShowSelectionView(isReplace = false as boolean, isForStartIAP = false as boo
     m.SelectionView.setFocus(true)
 end sub
 
-function GetSelectionViewObject(isReplace as boolean) as Object
+function GetSelectionViewObject(isReplace as boolean) as object
     if isReplace
-       m.gPageContainer.removeChild(m.SelectionView)
-       m.SelectionView = invalid
+        m.gPageContainer.removeChild(m.SelectionView)
+        m.SelectionView = invalid
     end if
     if m.SelectionView = invalid
         m.SelectionView = createObject("roSGNode", "SelectionView")
@@ -778,8 +851,8 @@ function GetSelectionViewObject(isReplace as boolean) as Object
     return m.SelectionView
 end function
 
-sub openLabelList( data as dynamic)
-    m.customLabelListObj = createObject("roSGNode","CustomLabelList")
+sub openLabelList(data as dynamic)
+    m.customLabelListObj = createObject("roSGNode", "CustomLabelList")
     m.top.appendChild(m.customLabelListObj)
     m.customLabelListObj.lastSelectedIndex = m.lastLabelListItemIndex
     m.customLabelListObj.contentList = data
@@ -787,8 +860,8 @@ sub openLabelList( data as dynamic)
     m.customLabelListObj.text_align = "center"
     m.customLabelListObj.label_align = "center"
     m.customLabelListObj.labelSize = "[441,50]"
-    m.customLabelListObj.observeField("selectedCategory","OnCategorySelected")
-    m.customLabelListObj.observeField("lastSelectedIndex","OnCategorySelectedIndex")
+    m.customLabelListObj.observeField("selectedCategory", "OnCategorySelected")
+    m.customLabelListObj.observeField("lastSelectedIndex", "OnCategorySelectedIndex")
     m.customLabelListObj.setFocus(true)
 end sub
 
@@ -824,9 +897,8 @@ end sub
 
 sub CreateTopBar()
     if (m.TopBar = invalid) then
-        print "MainScene : Creating TopBar"
         m.TopBar = m.top.CreateChild("TopBar")
-        m.TopBar.translation=[0,0]
+        m.TopBar.translation = [0, 0]
         m.TopBar.observeField("selectedMenuID", "TopBar_OnPageSelected")
         m.TopBar.menuData = m.InitConfigs.MenuItems
         m.TopBar.setFocus(true)
@@ -835,7 +907,6 @@ end sub
 
 sub TopBar_OnPageSelected(event as dynamic)
     pageNumber = event.GetData()
-    print "MainScene : Selected Page Number " pageNumber
     isReplace = true
 
     OpenMenuPage(pageNumber, isReplace)
@@ -853,7 +924,8 @@ sub OpenMenuPage(pageNumber as string, isReplace = true as boolean)
     end if
 end sub
 
-sub ShowDetailView(filmDetail as dynamic,isReplace = false as boolean)
+sub ShowDetailView(filmDetail as dynamic, isReplace = false as boolean)
+
     m.DetailView = GetDetailViewObject(true)
     m.DetailView.detailData = filmDetail
     if (isReplace = true) then
@@ -864,10 +936,10 @@ sub ShowDetailView(filmDetail as dynamic,isReplace = false as boolean)
     m.DetailView.setFocus(true)
 end sub
 
-function GetDetailViewObject(isReplace as boolean) as Object
+function GetDetailViewObject(isReplace as boolean) as object
     if isReplace
-       m.top.removeChild(m.DetailView)
-       m.DetailView = invalid
+        m.top.removeChild(m.DetailView)
+        m.DetailView = invalid
     end if
     if m.DetailView = invalid
         m.DetailView = createObject("roSGNode", "DetailView")
@@ -881,7 +953,6 @@ end function
 
 sub CreateFonts()
     if (m.fonts = invalid) then
-        print "MainScene : CreateFonts"
         m.fonts = CreateFontManager()
         GlobalSet("Fonts", m.fonts)
     end if
@@ -893,8 +964,7 @@ sub showTopBar()
     m.TopBar.visible = true
 end sub
 
-function OnkeyEvent(key, press) as Boolean
-    print "keyevent MainScene => " key "  " press
+function OnkeyEvent(key, press) as boolean
 
     result = false
     if press

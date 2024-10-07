@@ -28,6 +28,6 @@ end sub
 
 sub ItemContent_Changed()
     itemcontent = m.top.itemContent
-    m.slPosterTitle.text = itemContent.title
+     m.slPosterTitle.text = itemContent.title
     m.pMovieImage.uri = itemContent.poster_url
 end sub

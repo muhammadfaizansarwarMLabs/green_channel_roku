@@ -1,5 +1,4 @@
 sub init()
-    print "SettingsView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -15,12 +14,17 @@ end sub
 sub Initialize()
     if(m.RegistryManager.GetUserInfo() <> invalid)
         m.userDetailGrp.visible = true
-        labelListData = ["TERMS OF USE","PRIVACY POLICY","SIGN OUT"]
-        m.userNameText.text = m.RegistryManager.GetUserInfo().username
-        m.emailText.text = m.RegistryManager.GetUserInfo().email
+        ' labelListData = ["TERMS OF USE","PRIVACY POLICY","SIGN OUT"]
+        labelListData = ["SIGN OUT"]
+
+        ' temp change below
+        m.userNameText.text = m.RegistryManager.GetUserInfo()[0].username
+        m.emailText.text = m.RegistryManager.GetUserInfo()[0].email
     else
         m.userDetailGrp.visible = false
-        labelListData = ["TERMS OF USE","PRIVACY POLICY","SIGN IN"]
+        ' labelListData = ["TERMS OF USE","PRIVACY POLICY","SIGN IN"]
+        labelListData = ["SIGN IN"]
+
     end if
     labelData = {
         "result" : labelListData
@@ -88,12 +92,12 @@ end sub
 
 sub OnCategorySelected(event as dynamic)
     data = event.getData()
-    if(data = "TERMS OF USE")
-        getTemsOfUseAPI()
+    ' if(data = "TERMS OF USE")
+    '     getTemsOfUseAPI()
 
-    else if(data = "PRIVACY POLICY")
-        getPrivacyPolicyAPI()
-    else if(data = "SIGN OUT")
+    ' else if(data = "PRIVACY POLICY")
+    '     getPrivacyPolicyAPI()
+     if(data = "SIGN OUT")
         ShowHideLogoutConfirmationDialog()
     else if(data = "SIGN IN")
         m.Scene.callFunc("hideTopBar")
@@ -101,114 +105,112 @@ sub OnCategorySelected(event as dynamic)
     end if
 end sub
 
-sub getTemsOfUseAPI()
-    ShowHideLoader(true)
-    m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
-    m.getTOSData.functionName = "GetUserTemsOfService"
-    m.getTOSData.ObserveField("result", "OnGetTOSAPIResponse")
-    m.getTOSData.control = "RUN"
-end sub
+' sub getTemsOfUseAPI()
+'     ShowHideLoader(true)
+'     m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
+'     m.getTOSData.functionName = "GetUserTemsOfService"
+'     m.getTOSData.ObserveField("result", "OnGetTOSAPIResponse")
+'     m.getTOSData.control = "RUN"
+' end sub
 
-sub OnGetTOSAPIResponse(event as dynamic)
-    print "OnTOSAPIResponse : "
-    response = event.getData()
+' sub OnGetTOSAPIResponse(event as dynamic)
+'     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
-        m.tosData = response.data.data
-        ShowHideTermsOfUseDialog()
-    else
+'     if response.ok = true AND response.data <> invalid
+'         m.tosData = response.data.data
+'         ShowHideTermsOfUseDialog()
+'     else
 
-    end if
-    m.getTOSData = invalid
-    ShowHideLoader(false)
-end sub
+'     end if
+'     m.getTOSData = invalid
+'     ShowHideLoader(false)
+' end sub
 
-sub getPrivacyPolicyAPI()
-    ShowHideLoader(true)
-    m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
-    m.getTOSData.functionName = "GetUserPrivacyPolicy"
-    m.getTOSData.ObserveField("result", "OnGetPrivacyAPIResponse")
-    m.getTOSData.control = "RUN"
-end sub
+' sub getPrivacyPolicyAPI()
+'     ShowHideLoader(true)
+'     m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
+'     m.getTOSData.functionName = "GetUserPrivacyPolicy"
+'     m.getTOSData.ObserveField("result", "OnGetPrivacyAPIResponse")
+'     m.getTOSData.control = "RUN"
+' end sub
 
-sub OnGetPrivacyAPIResponse(event as dynamic)
-    print "OnPrivacyAPIResponse : "
-    response = event.getData()
+' sub OnGetPrivacyAPIResponse(event as dynamic)
+'     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
-        m.privacyData = response.data.data.header + response.data.data.body + response.data.data.footer
-        ShowHidePrivacyPolicyDialog()
-    else
+'     if response.ok = true AND response.data <> invalid
+'         m.privacyData = response.data.data.header + response.data.data.body + response.data.data.footer
+'         ShowHidePrivacyPolicyDialog()
+'     else
 
-    end if
-    m.getTOSData = invalid
-    ShowHideLoader(false)
-end sub
+'     end if
+'     m.getTOSData = invalid
+'     ShowHideLoader(false)
+' end sub
 
-sub ShowHideTermsOfUseDialog()
-  if (m.informationPopUpOpen = false) then
-      m.mainSettingPageGrp.visible = false
-      ' Create  Dialog'
-      m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
+' sub ShowHideTermsOfUseDialog()
+'   if (m.informationPopUpOpen = false) then
+'       m.mainSettingPageGrp.visible = false
+'       ' Create  Dialog'
+'       m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
 
-      m.CustomInformationDialog.id = "TermsOfUseDialog"
-      m.CustomInformationDialog.textHeader = "TERMS OF USE"
-      m.CustomInformationDialog.textDescription = m.tosData.ToStr()
+'       m.CustomInformationDialog.id = "TermsOfUseDialog"
+'       m.CustomInformationDialog.textHeader = "TERMS OF USE"
+'       m.CustomInformationDialog.textDescription = m.tosData.ToStr()
 
-      m.top.appendChild(m.CustomInformationDialog)
-      m.CustomInformationDialog.setFocus(true)
-      m.CustomInformationDialog.observeField("isBackPressed","TermsDialogBackPressed")
-      m.Scene.callFunc("hideTopBar")
-      m.informationPopUpOpen = true
-  else
-      m.mainSettingPageGrp.visible = true
-      if (m.CustomInformationDialog <> invalid) then
-          m.top.removeChild(m.CustomInformationDialog)
-      end if
-      m.Scene.callFunc("showTopBar")
-      SetFocus(m.SettingsLabellist)
-      m.informationPopUpOpen = false
-  end if
-end sub
+'       m.top.appendChild(m.CustomInformationDialog)
+'       m.CustomInformationDialog.setFocus(true)
+'       m.CustomInformationDialog.observeField("isBackPressed","TermsDialogBackPressed")
+'       m.Scene.callFunc("hideTopBar")
+'       m.informationPopUpOpen = true
+'   else
+'       m.mainSettingPageGrp.visible = true
+'       if (m.CustomInformationDialog <> invalid) then
+'           m.top.removeChild(m.CustomInformationDialog)
+'       end if
+'       m.Scene.callFunc("showTopBar")
+'       SetFocus(m.SettingsLabellist)
+'       m.informationPopUpOpen = false
+'   end if
+' end sub
 
-sub ShowHidePrivacyPolicyDialog()
-  if (m.informationPopUpOpen = false) then
-      m.mainSettingPageGrp.visible = false
-      ' Create Dialog'
-      m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
+' sub ShowHidePrivacyPolicyDialog()
+'   if (m.informationPopUpOpen = false) then
+'       m.mainSettingPageGrp.visible = false
+'       ' Create Dialog'
+'       m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
 
-      m.CustomInformationDialog.id = "PrivacyPolicyDialog"
-      m.CustomInformationDialog.textHeader = "PRIVACY POLICY"
-      m.CustomInformationDialog.textDescription = m.privacyData
+'       m.CustomInformationDialog.id = "PrivacyPolicyDialog"
+'       m.CustomInformationDialog.textHeader = "PRIVACY POLICY"
+'       m.CustomInformationDialog.textDescription = m.privacyData
 
-      m.top.appendChild(m.CustomInformationDialog)
-      m.Scene.callFunc("hideTopBar")
-      m.CustomInformationDialog.SetFocus(true)
-      m.CustomInformationDialog.observeField("isBackPressed","PrivacyDialogBackPressed")
-      m.informationPopUpOpen = true
-  else
-      m.mainSettingPageGrp.visible = true
-      if (m.CustomInformationDialog <> invalid) then
-          m.top.removeChild(m.CustomInformationDialog)
-      end if
-      m.Scene.callFunc("showTopBar")
-      SetFocus(m.SettingsLabellist)
-      m.informationPopUpOpen = false
-  end if
-end sub
+'       m.top.appendChild(m.CustomInformationDialog)
+'       m.Scene.callFunc("hideTopBar")
+'       m.CustomInformationDialog.SetFocus(true)
+'       m.CustomInformationDialog.observeField("isBackPressed","PrivacyDialogBackPressed")
+'       m.informationPopUpOpen = true
+'   else
+'       m.mainSettingPageGrp.visible = true
+'       if (m.CustomInformationDialog <> invalid) then
+'           m.top.removeChild(m.CustomInformationDialog)
+'       end if
+'       m.Scene.callFunc("showTopBar")
+'       SetFocus(m.SettingsLabellist)
+'       m.informationPopUpOpen = false
+'   end if
+' end sub
 
-sub PrivacyDialogBackPressed()
-    if(m.CustomInformationDialog.isBackPressed = true)
-        ShowHidePrivacyPolicyDialog()
-    end if
-end sub
+' sub PrivacyDialogBackPressed()
+'     if(m.CustomInformationDialog.isBackPressed = true)
+'         ShowHidePrivacyPolicyDialog()
+'     end if
+' end sub
 
 
-sub TermsDialogBackPressed()
-    if(m.CustomInformationDialog.isBackPressed = true)
-        ShowHideTermsOfUseDialog()
-    end if
-end sub
+' sub TermsDialogBackPressed()
+'     if(m.CustomInformationDialog.isBackPressed = true)
+'         ShowHideTermsOfUseDialog()
+'     end if
+' end sub
 
 sub ConfirmationDialogBackPressed()
     if(m.ConfirmationDialog.isBackPressed = true)
@@ -217,7 +219,6 @@ sub ConfirmationDialogBackPressed()
 end sub
 
 sub ShowHideLogoutConfirmationDialog()
-    print"InsideCOnfirmation"
     if (m.errorPopUpOpen = false) then
         m.mainSettingPageGrp.visible = false
         ' Create  Dialog'
@@ -269,7 +270,6 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SettingsView => " key " "press
 
         if key = "ok"
 

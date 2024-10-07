@@ -8,6 +8,7 @@
         <field id="yPos" type="integer"/>
         <field id="title" type="string" alias="header.text"/>
         <field id="message" type="string" alias="message.text"/>
+ 
         <field id="OkButtonText" type="string"/>
         <field id="YesButtonText" type="string"/>
         <field id="NoButtonText" type="string"/>
@@ -20,6 +21,8 @@
         			height = "1080"
         			opacity = "0">
         		</Rectangle>
+                
+            
 
             <Group id="contentGrp" opacity = "0">
                 <Label id="header" text = "Header" color="#FFEBEBEB" width="1920" translation="[0, 400]" vertAlign="center" horizAlign="center" />

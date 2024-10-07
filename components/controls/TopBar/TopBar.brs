@@ -1,5 +1,5 @@
 sub init()
-    print "TopBar : Init"
+    ' print "TopBar : Init"
     m.Scene = m.top.GetScene()
     m.theme = GlobalGet("theme")
 
@@ -26,7 +26,7 @@ sub SetMenuFocusItem()
 end sub
 
 function CreateMenuItems()
-    print "TopBar : CreateMenuItems : " ' m.top.menudata
+    ' print "TopBar : CreateMenuItems : " ' m.top.menudata
     buttons = CreateObject("roSGNode", "ContentNode")
 
     menuData = m.top.menuData

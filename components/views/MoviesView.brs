@@ -1,5 +1,4 @@
 sub init()
-    print "MoviesView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -26,6 +25,7 @@ sub SetControls()
     m.MoviesLabellist = m.top.findNode("MoviesLabellist")
     m.MovieslistGridControl = m.top.findNode("MovieslistGridControl")
     m.customMarkupGrid = m.MovieslistGridControl.findNode("customMarkupGrid")
+    m.noMovieFound =  m.top.FindNode("noMovieFound")
 end sub
 
 
@@ -37,7 +37,6 @@ end sub
 
 sub MoviePageGridList_OnSelectedItemChange()
     filmDetail = m.MovieslistGridControl.selectedGridItem
-    print "FilmDetail : "filmDetail
     m.Scene.callFunc("ShowDetailView",filmDetail,false)
 end sub
 
@@ -61,7 +60,6 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
     if (isShow = false)
         RestoreFocus()
     end if
-
     m.mainScenePreloaderLbl.text = message
 
     if (isCenter = true)
@@ -71,8 +69,8 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
 end sub
 
 sub OnCategorySelected(event as dynamic)
-    data = event.getData()
-    if(data = "ALL")
+    data = event.getData()    
+    if(LCase(data) = "all")
         showMoviesData()
     else
         updateMoviesData(data)
@@ -80,7 +78,7 @@ sub OnCategorySelected(event as dynamic)
 end sub
 
 sub getCategoriesAPI()
-    ShowHideLoader(true)
+    ShowHideLoader(true)    
     m.getCategoriesData = CreateObject("roSGNode", "ContentServiceAction")
     m.getCategoriesData.functionName = "GetUserFilmsGenres"
     m.getCategoriesData.ObserveField("result", "OnGetCategoriesAPIResponse")
@@ -88,7 +86,6 @@ sub getCategoriesAPI()
 end sub
 
 sub OnGetCategoriesAPIResponse(event as dynamic)
-    print "OnCategoriesAPIResponse : "
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
@@ -120,14 +117,15 @@ sub getMoviesDataAPI()
 end sub
 
 sub OnGetMoviesAPIResponse(event as dynamic)
-    print "OnMoviesAPIResponse : "
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
         m.moviesData = response.data.data
+        
         showMoviesData()
     else
-
+        ShowHideLoader(false)
+        m.noMovieFound.text = "NO MOVIE AVAILABLE !"
     end if
     ShowHideLoader(false)
     m.getMoviesData = invalid
@@ -145,9 +143,20 @@ end sub
 sub updateMoviesData(category as string)
     if(m.moviesData <> invalid)
         moviesCategoryWise = []
-        for each movie in m.moviesData
-            if(NOT(notContains(movie.genres,category)))
+               
+        resultArray = []
+        
+        ' Iterate over the films data and build resultArray with key and value'
+        for each key in m.moviesData
+            film = m.moviesData[key]
+            film.order = key
+            resultArray.Push(film)
+        end for
+
+        for each movie in resultArray
+            if(NOT(notContains(movie.genre,category)))
                 moviesCategoryWise.push(movie)
+
             end if
         end for
         moviesData = { "title" : category, "series" : moviesCategoryWise, "page": "films", "grid":"movie" }
@@ -191,8 +200,6 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent MoviesView => " key " "press
-
         if key = "ok"
         else if key = "left"
             if(m.customMarkupGrid.hasFocus() or m.customMarkupGrid.IsInFocusChain())
@@ -200,11 +207,10 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 result = true
             end if
         else if key = "right"
-            if(m.MoviesLabellist.hasFocus() or m.MoviesLabellist.IsInFocusChain())
+            if(m.MoviesLabellist.hasFocus() or m.MoviesLabellist.IsInFocusChain()) and m.customMarkupGrid.content <> invalid
                 SetFocus(m.customMarkupGrid)
                 result = true
             end if
-
         end if
     end if
     return result

@@ -9,6 +9,8 @@
 
   <interface>
     <field id="film_id" type="integer"/>
+    <field id="series_id" type="integer"/>
+
     <field id="position_seconds" type="integer"/>
     <field id="result" type="assocarray"/>
     <field id="resultData" type="array"/>

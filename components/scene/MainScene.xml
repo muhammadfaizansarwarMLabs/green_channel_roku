@@ -15,6 +15,9 @@
         <field id="IsLoadingData" type="boolean" alwaysNotify="true"/>
         <field id="IAPID" type="string" value="com.thegreenchannel.rokumonthly.test"/>
         <field id="startIAPFlow" type="boolean" value="false" onChange="OnStartIAPFlow"/>
+        <field id="startIAPFlowFalse" type="boolean" value="false" onChange="OnStartIAPFlowFalse"/>
+
+
         <field id="IAPNoBtnSelected" type="boolean" value="false" alwaysNotify="true"/>
         <field id="hasRokuAccess" type="boolean" value="false"/>
         <field id="isForStartIAP" type="boolean" value="false"/>
@@ -38,6 +41,9 @@
         <function name="ShowLoginView" />
         <function name="CreateTopBar"/>
         <function name="ShowHomeView"/>
+        <function name="ShowQrView"/>
+
+
         <function name="showTopBar"/>
         <function name="hideTopBar"/>
         <function name="DeleteControls"/>
@@ -48,8 +54,10 @@
     <children>
         <Timer id="toastMessageTimer" repeat="true" duration="4" />
         <RokuBillingTask id="billing" />
+        
         <Group id="gPageContainer"/>
         <Group id="mainScenePreloaderGroup" visible="false">
+        
             <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
             <BusySpinner id="mainScenePreloader" translation="[880, 400]" control="start" clockwise="true" spinInterval="0.8"/>
             <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>

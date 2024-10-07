@@ -53,6 +53,7 @@ function CreateRegistryManager() as object
 
         SaveCookies: sub(cookie as string)
             reg = CreateObject("roRegistrySection","TGCSettings")
+
             userCookie = cookie
             reg.Write("userCookie",cookie)
             reg.Flush()
@@ -60,6 +61,7 @@ function CreateRegistryManager() as object
         GetCookies: function() as String
             reg = CreateObject("roRegistrySection", "TGCSettings")
             readValues = reg.Read("userCookie")
+
             userCookie = readValues
             return userCookie
         end function
@@ -106,12 +108,9 @@ function CreateRegistryManager() as object
         end sub,
 
         ClearAllSettings: sub()
-            print "=====================ClearAllSettings======================="
             Registry = CreateObject("roRegistry")
             RegistrySection = CreateObject("roRegistrySection", "TGCSettings")
-            print "reg  " RegistrySection.GetKeyList()
             for each key in RegistrySection.GetKeyList()
-                print "Deleting :" key
                 RegistrySection.Delete(key)
             end for
             RegistrySection.flush()

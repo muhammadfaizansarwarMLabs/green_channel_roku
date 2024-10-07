@@ -4,6 +4,7 @@ Sub init()
 
     m.posterImage = m.top.findNode("posterImage")
     m.lTitle = m.top.findNode("lTitle")
+    m.lSynopsis = m.top.findNode("lSynopsis")
     m.filmYearLabel = m.top.findNode("filmYearLabel")
     m.filmTimeLabel = m.top.findNode("filmTimeLabel")
     m.filmBulletLabel = m.top.findNode("filmBulletLabel")
@@ -16,6 +17,8 @@ end sub
 sub SetupFonts()
     m.lTitle.color = m.theme.White
     m.lTitle.font = m.fonts.NunitoRegular26
+    m.lSynopsis.color = m.theme.White
+    m.lSynopsis.font = m.fonts.NunitoRegular26
     m.filmYearLabel.font = m.fonts.NunitoRegular26
     m.filmTimeLabel.font = m.fonts.NunitoRegular26
     m.filmBulletLabel.font = m.fonts.NunitoRegular26
@@ -23,9 +26,16 @@ end sub
 
 Sub OnContentChange()
     itemContent = m.top.itemContent
-    m.lTitle.text  = itemContent.synopsis
-    m.posterImage.uri = itemContent.poster_url
-    m.filmTimeLabel.text = itemContent.duration.ToStr() +" min"
+    print "item content episodeRowListItem   >>>>>>>>>>>>", itemContent
+
+
+
+    m.lTitle.text  = "XBeauty"
+    m.lSynopsis.text = itemContent.synopsis
+    'm.posterImage.uri = itemContent.poster_url
+    m.posterImage.uri ="https://www.shutterstock.com/shutterstock/photos/705606457/display_1500/stock-photo-simple-american-girl-with-red-hair-with-a-beautiful-face-in-a-white-t-shirt-and-a-black-and-white-705606457.jpg"
+
+    ' m.filmTimeLabel.text = itemContent.runtime.ToStr() +" min"
     m.filmYearLabel.text = itemContent.production_year
     if(itemContent.selectionStatus = 0)
         m.backSelected.visible = false
@@ -48,6 +58,8 @@ Sub OnContentChange()
     end if
 
     m.lTitle.visible = true
+    m.lSynopsis.visible = true
+
 end sub
 
 Sub onFocusPercentChange()

@@ -11,8 +11,10 @@
     <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
 
     <interface>
-         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+         <field id="DeletePage" type="boolean" alwaysNotify="true" />
          <field id="detailData" type="assocarray" alwaysNotify="true" onChange="OnDetailDataChanged"/>
+         <field id="film_id" type="integer"/>
+         <field id="series_id" type="integer"/>
     </interface>
 
     <children>
@@ -40,6 +42,12 @@
                   translation = "[560,74]"
                   visible ="true" opacity="1">
                   <Label id="filmTitleLabel" text=""  horizAlign="left" width="1784"/>
+
+                  
+
+
+
+
                   <LayoutGroup id="timeAndYearGrp"
                         layoutDirection="horiz"
                         itemSpacings="14">
@@ -47,6 +55,8 @@
                       <Label id="filmBulletLabel" text="•"/>
                       <Label id="filmTimeLabel" text=""  />
                   </LayoutGroup>
+                  <Label id="filmCreditsLabel" text="" wrap="true" maxLines="20" lineSpacing="0" horizAlign="left" width="1242"/>
+
                   <Label id="filmSynopsysLabel" text="" wrap="true" maxLines="20" lineSpacing="0" horizAlign="left" width="1242"/>
               </LayoutGroup>
           </Group>

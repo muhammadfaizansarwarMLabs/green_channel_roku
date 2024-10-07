@@ -19,9 +19,9 @@ function error(data as String) as Object
     return result
 end function
 
-function getErrorReason(response as Dynamic) as String
+function getErrorReason(response as Dynamic, path as Dynamic) as String
     unknown = "Unknown error. Please check your input, internet connection and try again"
-    print "HelpFunc : getErrorReason " response
+   
     if (response.reason.Len() = 0 )
         return unknown
     else

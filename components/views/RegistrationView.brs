@@ -1,5 +1,4 @@
 sub init()
-    print "RegistrationView : Init"
 
     SetLocals()
     SetControls()
@@ -153,12 +152,11 @@ sub CallRegisterInWithPassword(username as string, email as string, password as 
 end sub
 
 sub OnRegisterWithPasswordAPIResponse(event as dynamic)
-    print "OnRegistartionAPIResponse : "
     response = event.getData()
 
+
     if response.ok = true AND response.data <> invalid
-        print "success response API: "
-        CallSignInWithPassword(m.top.userName, m.top.password)
+        CallSignInWithPassword(m.top.email, m.top.password)
 
     else
         m.errorMsg = "User already exists."
@@ -180,18 +178,16 @@ sub CallSignInWithPassword(username as string, password as string)
 end sub
 
 sub OnSignInWithPasswordAPIResponse(event as dynamic)
-    print "OnLoginAPIResponse : "
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
-        print "success response API: "
         m.RegistryManager.SaveUserInfo(response.data.data)
         m.headers = response.headers
         SetCookieToRegistry()
         m.RegistryManager.SaveOpenMode("LOGGEDIN")
-        m.RegistryManager.SaveUserName(m.top.userName)
+        m.RegistryManager.SaveUserName(m.top.email)
         m.RegistryManager.SaveUserPassword(m.top.password)
-        if(m.RegistryManager.GetUserInfo().subscription_enabled = true) 'or m.Scene.hasRokuAccess = true)
+        if(m.RegistryManager.GetUserInfo()[0].subscription_enabled = true) 'or m.Scene.hasRokuAccess = true)
             m.Scene.callFunc("DeleteControls")
             m.Scene.callFunc("CreateTopBar")
             m.Scene.callFunc("ShowHomeView",true)
@@ -218,15 +214,14 @@ function SetCookieToRegistry()
     cookieValueString = ""
 
     For each item in m.headers
-        if item["set-cookie"] <> invalid then
-          cookieValue = GetCookieObject(item["set-cookie"])
+        if item["Set-Cookie"] <> invalid then
+          cookieValue = GetCookieObject(item["Set-Cookie"])
           if cookieValue <> invalid then
             cookieValueString = cookieValueString+cookieValue
           end if
         end if
     End For
     if cookieValueString <> invalid and cookieValueString <> "" then
-        print "---------- SetHeaderAndSave -----"
         m.RegistryManager.SaveCookies(cookieValueString)
         GlobalSet("userCookie",cookieValueString)
     end if
@@ -241,8 +236,8 @@ function GetCookieObject(cookie as dynamic) as string
         if cookieKeyValue.count() > 1 then
             key = cookieKeyValue[0].trim()
             value = cookieKeyValue[1].trim()
-            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
-                return Key+"="+value+"; "
+            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "CloudFront-Key-Pair-Id" or InStr(1,key, "wordpress_logged_in") > 0) then
+                return key + "=" + value + "; "
             end if
         end if
     End For
@@ -326,7 +321,6 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent RegistrationView => " key " "press
 
         if key = "ok"
 

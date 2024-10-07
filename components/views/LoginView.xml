@@ -33,7 +33,7 @@
                     <RectangularButton id="passwordBtn" isZoom="false" isTextBox="true" translation = "[0,0]" width="445" height="80" />
                     <RectangularButton id="doLoginBtn" isZoom="true" translation="[0,0]" width="445" height="80" />
                 </ButtonGroup>
-                <TextEditBox id="textUserNameValueLbl" hintText="USERNAME" hintTextColor="#565656" fontSize="26" textColor="#000000" width="435" height="80" text="" translation="[1078,451]" backgroundUri="pkg:/images/nil.png" />
+                <TextEditBox id="textUserNameValueLbl" hintText="EMAIL" hintTextColor="#565656" fontSize="26" textColor="#000000" width="435" height="80" text="" translation="[1078,451]" backgroundUri="pkg:/images/nil.png" />
                 <TextEditBox id="textPasswordValueLbl" hintText="PASSWORD" hintTextColor="#565656" fontSize="26" textColor="#000000" secureMode="true" width="435" height="80" text="" translation="[1078,560]" backgroundUri="pkg:/images/nil.png" />
             </Group>
             <Group id="gKeyBoardDialog" visible="false" translation="[0, 10]">

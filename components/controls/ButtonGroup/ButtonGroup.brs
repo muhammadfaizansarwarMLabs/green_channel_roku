@@ -68,7 +68,7 @@ function on_focused_child(evt as Object)
 end function
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    print "[ButtonGroup][key] " key "  " press
+    ' print "[ButtonGroup][key] " key "  " press
   ' Assumes layoutDirection horiz
     directional_keys = {
       right: true
@@ -101,7 +101,9 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
 
           m.top.selectedOK = m.current_button_index
           m.top.getChild(m.current_button_index).selected = true
-      end if
+
+
+       end if
 
     end if
 

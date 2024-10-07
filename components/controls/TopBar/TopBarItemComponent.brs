@@ -17,7 +17,6 @@ sub SetupFonts()
 end sub
 
 Sub OnContentChange()
-    'print "m.top.itemContent : " m.top.itemContent
     itemContent = m.top.itemContent
     m.lTitle.text  = itemContent.title
     m.iconSelected.uri  = itemContent.selectedicon

@@ -1,5 +1,4 @@
 sub init()
-    print "CustomInformationDialog : Init"
     m.Scene = m.top.GetScene()
     m.theme = GlobalGet("theme")
     m.fonts = GlobalGet("Fonts")
@@ -30,7 +29,6 @@ end sub
 
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    print "keyevent CustomInformationDialog => " key " "press
     result = true
     if press then
         if key = "ok"
@@ -39,7 +37,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             result = true
         else if key = "back"
             if(m.top.id = "TermsOfUseDialog")
-                print"back cutom info"
                 m.top.isBackPressed= true
                 result = true
             else if(m.top.id = "PrivacyPolicyDialog")

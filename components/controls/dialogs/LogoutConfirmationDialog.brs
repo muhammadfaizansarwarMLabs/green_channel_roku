@@ -1,5 +1,4 @@
 sub init()
-    print "ErrorDialog : Init"
     m.Scene = m.top.GetScene()
     m.theme = GlobalGet("theme")
     m.fonts = GlobalGet("Fonts")
@@ -53,7 +52,6 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
 end sub
 
 sub on_byesBtn_button_pressed()
-    print "yes pressed."
     CallLogoutAPI()
 end sub
 
@@ -66,13 +64,10 @@ sub CallLogoutAPI()
 end sub
 
 sub OnLogoutAPIResponse(event as dynamic)
-    print "OnLoginAPIResponse : "
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
-        print "Logout Success"
     else
-        print "Logout Failed"
     end if
 
     m.RegistryManager.ClearUserInfo()
@@ -109,7 +104,6 @@ end sub
 
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    print "keyevent ErrorDialog => " key " "press
     result = false
     if press then
         if key = "ok"

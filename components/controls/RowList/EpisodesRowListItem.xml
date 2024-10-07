@@ -29,7 +29,10 @@
             failedBitmapUri="pkg:/images/Rectangle_bg.png"
             translation="[0,0]"/>
         <Group id="episodeDescription">
-            <Label id="lTitle" translation="[10,284]" maxLines="5" wrap="true" width="430"/>
+                    <Label id="lTitle" translation="[20,264]" maxLines="5" wrap="true" width="430"/>
+
+            <Label id="lSynopsis" translation="[10,284]" maxLines="5" wrap="true" width="430"/>
+
             <LayoutGroup id="timeAndYearGrp"
                   layoutDirection="horiz"
                   itemSpacings="14"
