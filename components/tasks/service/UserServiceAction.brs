@@ -3,9 +3,7 @@ end sub
 
 
 function LoginUser() as void
-
     loginParams = {
-      ' email added temp ye email m.top sy set krni he
       "email":     m.top.username,    
       "username" : m.top.username,
       "password" : m.top.password
@@ -25,9 +23,7 @@ function RegisterUser() as void
       "username": m.top.username
       "email" : m.top.email,
       "password" : m.top.password,
-      ' "psk":m.InitConfigs.apiKeyDev
-      "psk":"49fea825d63188d87b8f3ee0d961482a"
-
+      "psk":m.InitConfigs.apiKeyProd
     }
     response = UserService().RegisterUser(registerParams)
     m.top.result = response

@@ -302,6 +302,7 @@ sub showFilmsData()
     deepLinkingFilmDetail = invalid
     m.videoRowlistControl.content = []
 
+
     if(m.categories <> invalid)
         for each category in m.categories
             categoryFilms = []
@@ -313,7 +314,7 @@ sub showFilmsData()
                     categoryFilms.push(film)
                 end if
 
-                if(m.Scene.DeeplinkingContentID = film.id)
+                if(m.Scene.DeeplinkingContentID = film.sku)
                     deepLinkingFilmDetail = {}
                     deepLinkingFilmDetail.id = film.id
                     deepLinkingFilmDetail.title = film.name

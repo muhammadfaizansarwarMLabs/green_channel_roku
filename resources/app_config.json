@@ -1,7 +1,8 @@
 {
     "IsProductionRelease" : true,
-     "baseUrlDev": "https://backend.thefirekeepers.ca/",
-    "baseUrlProd":"https://cms.thefirekeepers.ca/",
+     "baseUrlDev":"https://dev-cms.thegreenchannel.tv/",
+    "baseUrlProd":"https://cms.thegreenchannel.tv/",
+
     "apiKeyProd": "49fea825d63188d87b8f3ee0d961482a",
     "apiKeyDev":  "49fea825d63188d87b8f3ee0d961482a",
     "IAPIDProd" : "com.thegreenchannel.roku.monthly",

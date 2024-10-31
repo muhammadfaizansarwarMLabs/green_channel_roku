@@ -26,18 +26,14 @@ sub init()
     SetApiUrls()
     CreateFonts()
     CreateBusySpinnerControls()
-    SetupBilling()
+    ' SetupBilling()
+    setupApp()
 
 
     m.InputTask = createObject("roSgNode", "inputTask")
     m.InputTask.observefield("inputData", "handleInputEvent")
     m.InputTask.control = "RUN"
 end sub
-
-
-
-
-
 
 
 sub handleInputEvent(msg)
@@ -69,11 +65,11 @@ end sub
 
 
 sub onDeepLinkingLand()
-    ' print "[MainScene][onDeepLinkingLand] : "
+    print "[MainScene][onDeepLinkingLand] : "
 
     m.top.deepLinkingLand = false
-    ' print "[MainScene][DeeplinkingContentID] : " m.top.DeeplinkingContentID
-    ' print "[MainScene][DeeplinkingMediaType] : " m.top.DeeplinkingMediaType
+    print "[MainScene][DeeplinkingContentID] : " m.top.DeeplinkingContentID
+    print "[MainScene][DeeplinkingMediaType] : " m.top.DeeplinkingMediaType
 
     contentID = lcase(m.top.DeeplinkingContentID)
     mediaType = m.top.DeeplinkingMediaType
@@ -102,6 +98,12 @@ sub onDeepLinkingLand()
     if (not isValidDeepLink)
         m.top.DeeplinkingContentID = ""
         m.top.DeeplinkingMediaType = ""
+    else
+        ' deeplink into app here
+        DeleteControls()
+        m.top.DeeplinkingContentID = contentID
+        m.top.DeeplinkingMediaType = mediaType
+        Initialize()
     end if
 end sub
 
@@ -289,7 +291,7 @@ function SetCookieToRegistry()
     cookieValueString = ""
 
     For each item in m.headers
-    
+
         if item["set-cookie"] <> invalid then
             cookieValue = GetCookieObject(item["set-cookie"])
             if cookieValue <> invalid then
@@ -341,7 +343,7 @@ function GetCookieObject(cookie as dynamic) as string
             ' end if
 
 
-            if (key = "CloudFront-Policy" or  key = "CloudFront-Signature" or  key = "CloudFront-Key-Pair-Id" or InStr(1,key, "wordpress_logged_in") > 0) then
+            if (key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or InStr(1, key, "wordpress_logged_in") > 0) then
                 return key + "=" + value + "; "
             end if
         end if
@@ -356,7 +358,7 @@ sub OnStartIAPFlow(event)
     ' m.RegistryInfo = m.RegistryManager.GetUserInfo()[0].subscription_enabled
 
     ' if (m.userReponse <> invalid and m.userResponseMemberShip <> "none")
-        ShowErrorMessageDialog("CONGRATULATIONS !", "You have subscribed successfully. Enjoy Green Channel !", true, false)
+    ShowErrorMessageDialog("CONGRATULATIONS !", "You have subscribed successfully. Enjoy Green Channel !", true, false)
     ' else
     '     ShowErrorMessageDialog("CLICK TO CONTINUE", "Please Subscribe a Plan to Enjoy Green Channel !", false, true)
     ' end if
@@ -371,130 +373,21 @@ end sub
 
 sub OnStartIAPFlowFalse(event)
 
-        ShowErrorMessageDialog("CLICK TO CONTINUE", "Please Subscribe a Plan to Enjoy Green Channel !", false, true)
-        m.top.startIAPFlowFalse =false
+    ShowErrorMessageDialog("CLICK TO CONTINUE", "Please Subscribe a Plan to Enjoy Green Channel !", false, true)
+    m.top.startIAPFlowFalse = false
 end sub
 
+sub setupApp()
+    ' if(m.InitConfigs.IsProductionRelease = true)
+    '     m.top.IAPID = m.InitConfigs.IAPIDProd
+    ' else
+    '     m.top.IAPID = m.InitConfigs.IAPIDDev
+    ' end if
 
-sub SetupBilling()
-    if(m.InitConfigs.IsProductionRelease = true)
-        m.top.IAPID = m.InitConfigs.IAPIDProd
-    else
-        m.top.IAPID = m.InitConfigs.IAPIDDev
-    end if
-    ?"IAP ID: "m.top.IAPID
-    ShowHideLoader(true)
-    m.billing = m.top.FindNode("billing")
-    m.billing.ObserveField("products", "On_Products_Fetched")
-    m.billing.ObserveField("purchaseResult", "On_Purchased")
-    m.billing.functionName = "GetProducts"
-    m.billing.control = "RUN"
-end sub
+    ' ?"IAP ID: "m.top.IAPID
 
-function On_Products_Fetched()
-    subscriptions = []
-    for each item in m.billing.products.validpurchased.list
-        subscriptions.Push(item.code + " > " + item.name + " " + item.cost)
-    end for
-
-    ' print "Valid purchases :: " subscriptions
-
-    availSubscriptions = []
-    for each item in m.billing.products.availForPurchase.list
-        ' print "item : " item
-        availSubscriptions.Push(item.code + " > " + item.name + " " + item.cost)
-    end for
-    ' print "Avail purchases :: " availSubscriptions
-
-    m.top.hasRokuAccess = ItemAlreadyPurchased(m.top.IAPID)
-
-    ' print  "m.top.hasRokuAccess ::::: " m.top.hasRokuAccess
-    ShowHideLoader(false)
     Initialize()
-end function
 
-function On_Purchased()
-    if (m.billing.purchaseResult <> invalid and m.billing.purchaseResult.issuccess)
-        m.top.hasRokuAccess = true
-        m.Scene.callFunc("DeleteControls")
-        'Need to add validate receipt API. here before login API
-        CallValidateTransactionAPI(m.RegistryManager.GetUserName(), m.RegistryManager.GetUserPassword(), m.billing.purchaseResult.purchaseId)
-
-    else
-        ShowErrorMessageDialog("Error", "Failed to purchase subscription.", false)
-    end if
-end function
-
-sub CallValidateTransactionAPI(username as string, password as string, purchaseId as string)
-    ShowHideLoader(true)
-    m.validateTransaction = CreateObject("roSGNode", "UserServiceAction")
-    m.validateTransaction.username = username
-    m.validateTransaction.password = password
-    m.validateTransaction.applicationTransactionId = purchaseId
-    m.validateTransaction.functionName = "ValidateTransaction"
-    m.validateTransaction.ObserveField("result", "OnValidateTransactionAPIResponse")
-    m.validateTransaction.control = "RUN"
-end sub
-
-sub OnValidateTransactionAPIResponse(event as dynamic)
-    response = event.getData()
-
-    if response.ok = true and response.data <> invalid
-        if(response.data.data.validated = true)
-            ShowErrorMessageDialog("Congratulations", "You have subscribed successfully. Enjoy!", false, true)
-        else
-            ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false, true)
-        end if
-    else
-        ShowErrorMessageDialog("Error", "Your subscription is successful but not able to validate receipt. please contact support.", false, true)
-    end if
-    ShowHideLoader(false)
-
-    m.validateTransaction = invalid
-end sub
-
-sub checkPurchaseIDAvailableToPurchase(purchaseID as string) as boolean
-    availForPurchase = false
-    if (not IsNullOrEmpty(purchaseID))
-        for each item in m.billing.products.availForPurchase.list
-            if (purchaseID = item.code)
-                m.IAPitemDescription = item.name + " for " + item.cost
-                availForPurchase = true
-                exit for
-            end if
-        end for
-
-        if (availForPurchase = false)
-            alreadyPurchased = false
-            for each item in m.billing.products.validpurchased.list
-                if (purchaseID = item.code)
-                    alreadyPurchased = true
-                    exit for
-                end if
-            end for
-            if (alreadyPurchased = true)
-            end if
-        else
-        end if
-    else
-    end if
-
-    return availForPurchase
-end sub
-
-sub ItemAlreadyPurchased(itemCode) as boolean
-    alreadyPurchased = false
-    for each item in m.billing.products.validpurchased.list
-        if (item.code = itemCode)
-            alreadyPurchased = true
-            exit for
-        end if
-    end for
-    return alreadyPurchased
-end sub
-
-sub UpdatePurchaseStatus()
-    'ItemAlreadyPurchased(card.product)
 end sub
 
 sub ShowErrorMessageDialog(titleText as string, messageText as string, isShowYesNoButtons as boolean, isTransactipAPIFail = false as boolean)
@@ -524,20 +417,6 @@ end sub
 ' Message dialog button section'
 sub messageDialogButtonGroup_ButtonSelected(event as dynamic)
     data = event.GetData()
-
-    ' if (m.isShowYesNoButtons = true)
-    ' 	m.isShowYesNoButtons = false
-
-    '     if (data = "0") then
-    '   if (m.SubscribeDialog = true)
-    '       m.billing.purchaseID = m.top.IAPID
-    '   end if
-    ' 	else
-
-    ' 	end if
-    ' else
-
-    ' end if
 
     m.SubscribeDialog = false
 
@@ -609,13 +488,13 @@ end sub
 
 sub ShowQrView(isReplace = false as boolean)
     m.QrCodeView = GetQrViewObject(isReplace)
-    
+
     if (isReplace = true) then
         m.ViewStackManager.ReplaceScreen(m.QrCodeView)
     else
         m.ViewStackManager.ShowScreen(m.QrCodeView)
     end if
-     m.QrCodeView.setFocus(true)
+    m.QrCodeView.setFocus(true)
 
 end sub
 

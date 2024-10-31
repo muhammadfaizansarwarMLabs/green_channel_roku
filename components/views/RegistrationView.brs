@@ -43,7 +43,7 @@ sub SetObservers()
     m.doLoginBtn.title = "REGISTER"
     m.doLoginBtn.observeField("selected", "on_bdoLoginBtn_button_pressed")
 
-    m.top.observeField("focusedChild","OnFocusedChild")
+    m.top.observeField("focusedChild", "OnFocusedChild")
 end sub
 
 sub CreateBusySpinnerControls()
@@ -70,27 +70,27 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
     m.mainScenePreloaderLbl.text = message
 
     if (isCenter = true)
-        m.mainScenePreloader.translation="[880, 540]"
-        m.mainScenePreloaderLbl.translation="[0, 600]"
+        m.mainScenePreloader.translation = "[880, 540]"
+        m.mainScenePreloaderLbl.translation = "[0, 600]"
     end if
 end sub
 
 sub on_buserNameBtn_button_pressed()
     m.stateOfKeyboard = "username"
     userNameText = m.top.userName
-    ShowDialogKeyboard(userNameText,"username")
+    ShowDialogKeyboard(userNameText, "username")
 end sub
 
 sub on_bpasswordBtn_button_pressed()
     m.stateOfKeyboard = "password"
     passwordText = m.top.password
-    ShowDialogKeyboard(passwordText,"password")
+    ShowDialogKeyboard(passwordText, "password")
 end sub
 
 sub on_buserEmailBtn_button_pressed()
     m.stateOfKeyboard = "email"
     emailText = m.top.email
-    ShowDialogKeyboard(emailText,"email")
+    ShowDialogKeyboard(emailText, "email")
 end sub
 
 sub on_bdoLoginBtn_button_pressed()
@@ -98,20 +98,39 @@ sub on_bdoLoginBtn_button_pressed()
 end sub
 
 sub ShowDialogKeyboard(preEnteredText as string, title as string) as object
-
-    dialog = createObject("roSGNode", "KeyboardDialog")
-    dialog.buttons =  ["OK","Cancel"]
+    dialog = createObject("roSGNode", "StandardKeyboardDialog")
+    dialog.buttons = ["OK", "Cancel"]
     dialog.title = UCase(title)
     dialog.text = preEnteredText
-    dialog.keyboard.focusBitmapUri = "pkg:/images/keyboard_hover.9.png"
-    dialog.keyboard.focusedKeyColor = "#000000"
-    if(title="password")
-        dialog.keyboard.textEditBox.secureMode = true
+    dialog.textEditBox.voiceEnabled = true
+
+    if(title = "password")
+        dialog.textEditBox.secureLastCharacter = true
+        dialog.textEditBox.secureMode = true
     else
-        dialog.keyboard.textEditBox.secureMode = false
+        dialog.textEditBox.secureLastCharacter = false
+        dialog.textEditBox.secureMode = false
     end if
 
-    dialog.keyboard.textEditBox.cursorPosition = Len(preEnteredText)
+    ' palette here
+    customPalette = createObject("roSGNode", "RSGPalette")
+
+    ' Login keyboard colours palette:
+    customPalette.colors = {
+        DialogBackgroundColor: "0x303030FF",
+        DialogItemColor: "0x000000FF",
+        DialogTextColor: "0xFFFFFFFF",
+        DialogFocusColor: "0xFFFFFFFF",
+        DialogFocusItemColor: "0x000000FF",
+        DialogSecondaryTextColor: "0xFFFFFF66",
+        DialogSecondaryItemColor: "0xFFFFFFFF",
+        DialogInputFieldColor: "0x4F4F4FFF",
+        DialogKeyboardColor: "0x4F4F4FFF",
+        DialogFootprintColor: "0x333333FF"
+    }
+    dialog.palette = customPalette
+
+    dialog.textEditBox.cursorPosition = Len(preEnteredText)
     dialog.observeField("buttonSelected", "DialogKeyboardButtonSelected")
     m.Scene.dialog = dialog
 end sub
@@ -129,15 +148,15 @@ sub DialogKeyboardButtonSelected(event as object)
 end sub
 
 sub doValidateLogin()
-  	if len(m.top.userName.trim())>0 and len(m.top.password.trim())>0 and len(m.top.email.trim())>0:
-    		CallRegisterInWithPassword(m.top.userName, m.top.email, m.top.password)
-  	else if len(m.top.userName.trim())<=0
-  		  ShowHideErrorDialog("empty")
-  	else if len(m.top.password.trim())<=0
-  		  ShowHideErrorDialog("empty")
-    else if len(m.top.email.trim())<=0
+    if len(m.top.userName.trim()) > 0 and len(m.top.password.trim()) > 0 and len(m.top.email.trim()) > 0:
+        CallRegisterInWithPassword(m.top.userName, m.top.email, m.top.password)
+    else if len(m.top.userName.trim()) <= 0
         ShowHideErrorDialog("empty")
-  	end if
+    else if len(m.top.password.trim()) <= 0
+        ShowHideErrorDialog("empty")
+    else if len(m.top.email.trim()) <= 0
+        ShowHideErrorDialog("empty")
+    end if
 end sub
 
 sub CallRegisterInWithPassword(username as string, email as string, password as string)
@@ -155,7 +174,7 @@ sub OnRegisterWithPasswordAPIResponse(event as dynamic)
     response = event.getData()
 
 
-    if response.ok = true AND response.data <> invalid
+    if response.ok = true and response.data <> invalid
         CallSignInWithPassword(m.top.email, m.top.password)
 
     else
@@ -180,7 +199,7 @@ end sub
 sub OnSignInWithPasswordAPIResponse(event as dynamic)
     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
+    if response.ok = true and response.data <> invalid
         m.RegistryManager.SaveUserInfo(response.data.data)
         m.headers = response.headers
         SetCookieToRegistry()
@@ -190,9 +209,9 @@ sub OnSignInWithPasswordAPIResponse(event as dynamic)
         if(m.RegistryManager.GetUserInfo()[0].subscription_enabled = true) 'or m.Scene.hasRokuAccess = true)
             m.Scene.callFunc("DeleteControls")
             m.Scene.callFunc("CreateTopBar")
-            m.Scene.callFunc("ShowHomeView",true)
+            m.Scene.callFunc("ShowHomeView", true)
         else
-            m.Scene.ObserveField("IAPNoBtnSelected","onIAPNoBtnPress")
+            m.Scene.ObserveField("IAPNoBtnSelected", "onIAPNoBtnPress")
             m.Scene.startIAPFlow = true
         end if
     else
@@ -205,7 +224,7 @@ end sub
 sub onIAPNoBtnPress()
     m.Scene.callFunc("DeleteControls")
     m.Scene.callFunc("CreateTopBar")
-    m.Scene.callFunc("ShowHomeView",true)
+    m.Scene.callFunc("ShowHomeView", true)
     m.Scene.unobserveField("IAPNoBtnSelected")
 
 end sub
@@ -215,15 +234,15 @@ function SetCookieToRegistry()
 
     For each item in m.headers
         if item["Set-Cookie"] <> invalid then
-          cookieValue = GetCookieObject(item["Set-Cookie"])
-          if cookieValue <> invalid then
-            cookieValueString = cookieValueString+cookieValue
-          end if
+            cookieValue = GetCookieObject(item["Set-Cookie"])
+            if cookieValue <> invalid then
+                cookieValueString = cookieValueString + cookieValue
+            end if
         end if
-    End For
+    end for
     if cookieValueString <> invalid and cookieValueString <> "" then
         m.RegistryManager.SaveCookies(cookieValueString)
-        GlobalSet("userCookie",cookieValueString)
+        GlobalSet("userCookie", cookieValueString)
     end if
 
 end function
@@ -236,16 +255,16 @@ function GetCookieObject(cookie as dynamic) as string
         if cookieKeyValue.count() > 1 then
             key = cookieKeyValue[0].trim()
             value = cookieKeyValue[1].trim()
-            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "CloudFront-Key-Pair-Id" or InStr(1,key, "wordpress_logged_in") > 0) then
+            if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "CloudFront-Key-Pair-Id" or InStr(1, key, "wordpress_logged_in") > 0) then
                 return key + "=" + value + "; "
             end if
         end if
-    End For
+    end for
 
     return ""
 end function
 
-sub ShowHideErrorDialog(openFrom=" " as string)
+sub ShowHideErrorDialog(openFrom = " " as string)
     if (m.errorPopUpOpen = false) then
         ' Create  Dialog'
         m.ErrorDialog = CreateObject("roSGNode", "ErrorDialog")
@@ -274,10 +293,10 @@ sub ShowHideErrorDialog(openFrom=" " as string)
 end sub
 
 sub SetFocusOnTextBox()
-    if(m.stateOfKeyboard ="username")
+    if(m.stateOfKeyboard = "username")
         SetFocus(m.RegistrationButtonGroup)
         m.RegistrationButtonGroup.manual_focus_index = 0
-    else if(m.stateOfKeyboard="email")
+    else if(m.stateOfKeyboard = "email")
         SetFocus(m.RegistrationButtonGroup)
         m.RegistrationButtonGroup.manual_focus_index = 1
     else
@@ -318,7 +337,7 @@ sub OnFocusedChild()
 end sub
 
 
-function onKeyEvent(key as String, press as Boolean) as Boolean
+function onKeyEvent(key as string, press as boolean) as boolean
     result = false
     if press then
 

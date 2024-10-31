@@ -1,8 +1,8 @@
 Sub Init()
-    m.top.functionName = "run"
+    m.top.functionName = "runInputTask"
 End Sub
 
-function run()
+function runInputTask()
     port=createobject("roMessagePort")
     inObj=createobject("roInput")
     inObj.setMessagePort(port)

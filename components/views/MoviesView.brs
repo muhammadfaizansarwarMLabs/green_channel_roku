@@ -25,19 +25,19 @@ sub SetControls()
     m.MoviesLabellist = m.top.findNode("MoviesLabellist")
     m.MovieslistGridControl = m.top.findNode("MovieslistGridControl")
     m.customMarkupGrid = m.MovieslistGridControl.findNode("customMarkupGrid")
-    m.noMovieFound =  m.top.FindNode("noMovieFound")
+    m.noMovieFound = m.top.FindNode("noMovieFound")
 end sub
 
 
 sub SetObservers()
-    m.MoviesLabellist.observeField("selectedCategory","OnCategorySelected")
+    m.MoviesLabellist.observeField("selectedCategory", "OnCategorySelected")
     m.MovieslistGridControl.observeField("selectedGridItem", "MoviePageGridList_OnSelectedItemChange")
-    m.top.observeField("focusedChild","OnFocusedChild")
+    m.top.observeField("focusedChild", "OnFocusedChild")
 end sub
 
 sub MoviePageGridList_OnSelectedItemChange()
     filmDetail = m.MovieslistGridControl.selectedGridItem
-    m.Scene.callFunc("ShowDetailView",filmDetail,false)
+    m.Scene.callFunc("ShowDetailView", filmDetail, false)
 end sub
 
 sub CreateBusySpinnerControls()
@@ -63,13 +63,13 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
     m.mainScenePreloaderLbl.text = message
 
     if (isCenter = true)
-        m.mainScenePreloader.translation="[880, 540]"
-        m.mainScenePreloaderLbl.translation="[0, 600]"
+        m.mainScenePreloader.translation = "[880, 540]"
+        m.mainScenePreloaderLbl.translation = "[0, 600]"
     end if
 end sub
 
 sub OnCategorySelected(event as dynamic)
-    data = event.getData()    
+    data = event.getData()
     if(LCase(data) = "all")
         showMoviesData()
     else
@@ -78,7 +78,7 @@ sub OnCategorySelected(event as dynamic)
 end sub
 
 sub getCategoriesAPI()
-    ShowHideLoader(true)    
+    ShowHideLoader(true)
     m.getCategoriesData = CreateObject("roSGNode", "ContentServiceAction")
     m.getCategoriesData.functionName = "GetUserFilmsGenres"
     m.getCategoriesData.ObserveField("result", "OnGetCategoriesAPIResponse")
@@ -88,18 +88,18 @@ end sub
 sub OnGetCategoriesAPIResponse(event as dynamic)
     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
+    if response.ok = true and response.data <> invalid
         m.categories = response.data.data
-        labelListData=[]
+        labelListData = []
         labelListData.push("ALL")
         for each item in m.categories
-            if(NOT(item = "Series"))
+            if(not(item = "Series"))
                 labelListData.push(UCase(item.ToStr()))
             end if
         end for
         labelData = {
-            "result" : labelListData
-            "page" : "series"
+            "result": labelListData
+            "page": "series"
         }
         openLabelList(labelData)
         getMoviesDataAPI()
@@ -119,9 +119,9 @@ end sub
 sub OnGetMoviesAPIResponse(event as dynamic)
     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
+    if response.ok = true and response.data <> invalid
         m.moviesData = response.data.data
-        
+
         showMoviesData()
     else
         ShowHideLoader(false)
@@ -133,7 +133,7 @@ end sub
 
 sub showMoviesData()
     if(m.moviesData <> invalid)
-        moviesData = { "title" : "ALL", "series" : m.moviesData, "page": "films", "grid":"movie" }
+        moviesData = { "title": "ALL", "series": m.moviesData, "page": "films", "grid": "movie" }
         m.MovieslistGridControl.gridContent = moviesData
 
     end if
@@ -143,9 +143,9 @@ end sub
 sub updateMoviesData(category as string)
     if(m.moviesData <> invalid)
         moviesCategoryWise = []
-               
+
         resultArray = []
-        
+
         ' Iterate over the films data and build resultArray with key and value'
         for each key in m.moviesData
             film = m.moviesData[key]
@@ -154,18 +154,18 @@ sub updateMoviesData(category as string)
         end for
 
         for each movie in resultArray
-            if(NOT(notContains(movie.genre,category)))
+            if(not(notContains(movie.genre, category)))
                 moviesCategoryWise.push(movie)
 
             end if
         end for
-        moviesData = { "title" : category, "series" : moviesCategoryWise, "page": "films", "grid":"movie" }
+        moviesData = { "title": category, "series": moviesCategoryWise, "page": "films", "grid": "movie" }
         m.MovieslistGridControl.gridContent = moviesData
 
     end if
 end sub
 
-function notContains(arr as Object, value as String) as Boolean
+function notContains(arr as object, value as string) as boolean
     for each entry in arr
         if (UCase(entry.ToStr()) = UCase(value.ToStr()))
             return false
@@ -174,7 +174,7 @@ function notContains(arr as Object, value as String) as Boolean
     return true
 end function
 
-sub openLabelList( data as dynamic)
+sub openLabelList(data as dynamic)
     m.MoviesLabellist.contentList = data
     SetFocus(m.MoviesLabellist)
 end sub
@@ -197,7 +197,7 @@ sub OnFocusedChild()
 end sub
 
 
-function onKeyEvent(key as String, press as Boolean) as Boolean
+function onKeyEvent(key as string, press as boolean) as boolean
     result = false
     if press then
         if key = "ok"
