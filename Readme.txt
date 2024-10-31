@@ -1,22 +1,15 @@
 The Green Channel TV
 ====================
 
-Password: l63DrS88ihYIhTPlz/wwhg==
-DevID: 503eb8cfa792289d6c5687cc5a8a795c8ed264ef
+Password: zpmI5g7diGSZa2CXIJdtjw==
+DevID: 2328e7ea6e1e872285e6c534e02a330bf1ddcb6a
 
-Deeplink:
-=========
-mediaType: movie / series
-
-ContentID : 5413
-A Worm In The Apple
-
-ContentID : 7064
-Alpine Meltdown
-
-ContentID : 2198
-Antarctic Oasis - A Haunting Journey
+Deeplinks
+=========================
+Content ID : 2041
+mediaType: movie
+Firestorm: Out of the Ashes
 
 User:
-username: dev-test-subscribed
-password: subscriber-test
+username: roku@roku.com
+password: Password@123

@@ -1,5 +1,4 @@
 sub init()
-    print "CustomLabelList : Init"
     m.Scene = m.top.GetScene()
     m.theme = GlobalGet("theme")
     m.fonts = GlobalGet("Fonts")
@@ -7,11 +6,13 @@ sub init()
     m.labelList = m.top.findNode("customLabelListId")
     m.backgroundRect = m.top.findNode("backgroundRect")
 
-    m.labelList.observeField("itemSelected","onItemSelected")
-    m.top.observeField("contentList","onContentChange")
-    m.top.observeField("focusedChild","OnFocusedChild")
+    m.labelList.observeField("itemSelected", "onItemSelected")
+    m.top.observeField("contentList", "onContentChange")
+    m.top.observeField("focusedChild", "OnFocusedChild")
     m.lastSelectedIndex = 0
     setFonts()
+
+    ' m.labelList.vertFocusAnimationStyle = "floatingFocus"
 
 end sub
 
@@ -23,23 +24,23 @@ sub onItemSelected(event as dynamic)
 end sub
 
 sub OnLabelSizeChanged()
-    m.labelList.itemSize=m.top.labelSize
+    m.labelList.itemSize = m.top.labelSize
 end sub
 
 sub OnLabelAlignChanged()
     if(m.top.label_align = "left")
-        m.labelList.translation = [ 0,0 ]
+        m.labelList.translation = [20, 0]
     else
         labelListRect = m.labelList.boundingRect()
         centerx = (1920 - labelListRect.width) / 2
         centery = (1080 - labelListRect.height) / 2
-        m.labelList.translation = [ centerx, centery ]
+        m.labelList.translation = [centerx, centery]
     end if
 end sub
 
 sub OnTextAlignChanged()
     if(m.top.text_align <> invalid)
-        m.labelList.textHorizAlign=m.top.text_align
+        m.labelList.textHorizAlign = m.top.text_align
     end if
 end sub
 
@@ -48,7 +49,7 @@ sub OnBackgroundVisibleChanged()
 end sub
 
 sub onContentChange()
-    m.mainContent = createObject("RoSGNode","ContentNode")
+    m.mainContent = createObject("RoSGNode", "ContentNode")
     addSection("")
     for each item in m.top.contentList.result
         addItem(item.ToStr())
@@ -91,8 +92,8 @@ sub OnFocusedChild()
 end sub
 
 
-function onKeyEvent(key as String, press as Boolean) as Boolean
-    print "keyevent CustomLabelList => " key " "press
+function onKeyEvent(key as string, press as boolean) as boolean
+    ' print "keyevent CustomLabelList => " key " "press
     result = false
     if press
         if key = "back"

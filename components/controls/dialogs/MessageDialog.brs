@@ -92,8 +92,7 @@ end sub
 
 'default keys handler
 function onKeyEvent(key as string, press as boolean) as boolean
-    print "[MessageDialog][key] " key "  " press
-  'print "                    Message Page : Key = " key " Press = " press
+    ' print "[MessageDialog][key] " key "  " press
     if (press) then
       ' Button handling'
         if key = "back" then

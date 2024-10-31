@@ -32,65 +32,100 @@ sub onIsGridUpdated()
         m.gridContent  = invalid
         m.top.isGridUpdated = false
         m.lNoItemsAvailable.visible = true
-        print "No Item"
         return
     end if
+
     m.lNoItemsAvailable.visible = false
     m.gridContent = m.top.gridContent
-    if(m.gridContent.page = "films")
-        items = m.gridContent.series
-        if(m.gridContent.grid = "movie")
-            m.markupGrid.numColumns = 5
-        else
-            m.markupGrid.numColumns = 7
-        end if
-        m.row = CreateObject("roSGNode", "ContentNode")
-        len = items.count() - 1
-        totalItems = m.gridContent.series.count() -1
-        for i = 0 to totalItems
-            item = m.gridContent.series[i]
-            FilmItemData = m.row.CreateChild("FilmItemData")
-            FilmItemData.id = item.id
-            FilmItemData.title = item.title
-            FilmItemData.poster_url = item.poster_url
-            FilmItemData.trailer_url = item.trailer_url
-            FilmItemData.synopsis = item.synopsis
-            FilmItemData.award_url = item.award_url
-            FilmItemData.film_url = item.film_url
-            FilmItemData.director_and_cast = item.director_and_cast
-            FilmItemData.production_year = item.production_year
-            FilmItemData.duration = item.duration_mins
-            FilmItemData.genres = item.genres
-            FilmItemData.isFilm = true
-        end for
+' if(m.gridContent.page = "films")
 
-        m.markupGrid.content = m.row
-    else
-        items = m.gridContent.series
+    if(m.gridContent.grid = "movie")
         m.markupGrid.numColumns = 5
-        m.row = CreateObject("roSGNode", "ContentNode")
-        len = items.count() - 1
-        totalItems = m.gridContent.series.count() -1
-        for i = 0 to totalItems
-            item = m.gridContent.series[i]
-            titleItem = m.row.CreateChild("SeriesItemData")
-            titleItem.id = item.id
-            titleItem.folder = item.folder
-            titleItem.title = item.title
-            titleItem.synopsis = item.synopsis
-            titleItem.award_url = item.award_url
-            titleItem.duration = item.duration_mins.ToStr()
-            titleItem.trailer_url = item.trailer_url
-            titleItem.genres = item.genres
-            titleItem.production_year = item.production_year
-            titleItem.director_and_cast = item.director_and_cast
-            titleItem.seasons = item.seasons
-            titleItem.poster_url = item.poster_url
-            titleItem.isFilm = false
-        end for
-
-        m.markupGrid.content = m.row
+    else
+        m.markupGrid.numColumns = 7
     end if
+
+    seriesContent = []
+
+    if Type(m.gridContent.series) = "roAssociativeArray" then
+        seriesContent = m.gridContent.series.items()
+    else
+        seriesContent = m.gridContent.series
+    end if
+
+
+    m.row = CreateObject("roSGNode", "ContentNode")
+ 
+
+   
+     for each series in seriesContent
+
+        if series <> invalid or series.value <> invalid then
+          if m.gridContent.title="ALL"
+            seriesValue = series.value
+        else 
+            seriesValue  = series
+        end if
+ 
+            FilmItemData = m.row.CreateChild("FilmItemData")
+            FilmItemData.id = seriesValue.id
+            FilmItemData.title = seriesValue.name
+            FilmItemData.poster_url = seriesValue.thumbnail_url
+            FilmItemData.sku = seriesValue.sku
+            FilmItemData.trailer_url = seriesValue.trailer_location
+            FilmItemData.synopsis = seriesValue.synopsis
+            FilmItemData.award_url = seriesValue.award_url
+            FilmItemData.film_url = seriesValue.film_location
+            FilmItemData.director_and_cast = seriesValue.director_and_cast
+            FilmItemData.production_year = seriesValue.release_date
+            ' FilmItemData.duration = seriesValue.runtime.ToInt()
+            FilmItemData.genre = seriesValue.genre
+            FilmItemData.isFilm = true
+        end if
+
+    end for
+    m.markupGrid.content = m.row
+    
+    
+' else
+'     items =  m.gridContent.series
+'             m.markupGrid.numColumns = 5
+
+'             seriesContent = []
+
+'             if Type(m.gridContent.series) = "roAssociativeArray" then
+'                 seriesContent = m.gridContent.series.items()
+'             else
+'                 seriesContent = m.gridContent.series
+'             end if
+
+'             for each series in seriesContent
+'                 if series <> invalid and series.value <> invalid then
+'                     seriesValue = series.value
+    
+'                 titleItem = m.row.CreateChild("SeriesItemData")
+'                 titleItem.id = seriesValue.id
+'                 titleItem.sku = seriesValue.sku
+'                 titleItem.folder = seriesValue.folder
+'                 titleItem.title = seriesValue.name
+'                 titleItem.synopsis = seriesValue.synopsis
+'                 titleItem.award_url = seriesValue.award_url
+'               ' titleItem.duration = item.runtime.ToInt()
+'                 titleItem.trailer_url = seriesValue.trailer_location
+'                 titleItem.genre = seriesValue.genre
+'                 titleItem.production_year = seriesValue.release_date
+'                 titleItem.director_and_cast = seriesValue.director_and_cast
+'                 titleItem.seasons = seriesValue.season
+'                 titleItem.poster_url = seriesValue.thumbnail_url
+'                 titleItem.isFilm = false
+'         end if
+
+'             end for
+    
+'             m.markupGrid.content = m.row
+' end if
+
+   
 end sub
 
 Function MgItems_ItemSelected(event as dynamic)
@@ -98,9 +133,11 @@ Function MgItems_ItemSelected(event as dynamic)
 
     if (m.markupGrid <> invalid AND m.markupGrid.content <> invalid)
         selectedContent = m.markupGrid.content.GetChild(index)
-        if(selectedContent.isFilm = true)
+         
+         if(selectedContent.isFilm = true)
             m.top.selectedGridItem = {
               id : selectedContent.id,
+              sku:selectedContent.sku,
               title: selectedContent.title,
               poster_url: selectedContent.poster_url,
               synopsis: selectedContent.synopsis,
@@ -109,13 +146,15 @@ Function MgItems_ItemSelected(event as dynamic)
               film_url : selectedContent.film_url,
               trailer_url : selectedContent.trailer_url,
               director_and_cast : selectedContent.director_and_cast,
-              genres : selectedContent.genres,
+              genre : selectedContent.genre,
               award_url : selectedContent.award_url,
               isFilm : selectedContent.isFilm
             }
         else
             m.top.selectedGridItem = {
               id : selectedContent.id,
+              sku:selectedContent.sku,
+
               title: selectedContent.title,
               poster_url: selectedContent.poster_url,
               synopsis: selectedContent.synopsis,
@@ -124,7 +163,7 @@ Function MgItems_ItemSelected(event as dynamic)
               film_url : selectedContent.film_url,
               trailer_url : selectedContent.trailer_url,
               director_and_cast : selectedContent.director_and_cast,
-              genres : selectedContent.genres,
+              genre : selectedContent.genre,
               award_url : selectedContent.award_url,
               seasons : selectedContent.seasons,
               folder  : selectedContent.folder,
@@ -149,8 +188,11 @@ Function MgItems_ItemFocused(event as dynamic)
 
     if (m.markupGrid <> invalid AND m.markupGrid.content <> invalid)
         selectedContent = m.markupGrid.content.GetChild(index)
+ 
         m.top.focusedGridItem = {
           id : selectedContent.id,
+          sku:selectedContent.sku,
+
           title: selectedContent.title,
           poster_url: selectedContent.poster_url,
           synopsis: selectedContent.synopsis,
@@ -162,7 +204,6 @@ Function MgItems_ItemFocused(event as dynamic)
 End Function
 
 Function onKeyEvent(key as String, press as Boolean) as Boolean
-    print "CustomMarkupGrid Key ==> " key "  " press
     result = false
 
     if (press)

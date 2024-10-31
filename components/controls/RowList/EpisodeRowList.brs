@@ -55,7 +55,7 @@ sub onEpisodeItemsUpdated()
         EpisodesItemData = CreateObject("roSGNode", "FilmItemData")
         EpisodesItemData.id = item.id
         EpisodesItemData.film_url = item.film_url
-        EpisodesItemData.duration = item.duration_mins
+        EpisodesItemData.duration = item.runtime
         EpisodesItemData.title = item.title
         EpisodesItemData.synopsis = item.synopsis
         EpisodesItemData.poster_url = item.poster_url
@@ -66,8 +66,8 @@ sub onEpisodeItemsUpdated()
         categoryItem.appendChild(EpisodesItemData)
     end for
     m.top.content = all_content
-
 end sub
+
 
 sub moveFocusToDescription()
     data = m.top.rowItemFocused
@@ -92,7 +92,7 @@ end sub
 
 sub OnRowItemFocusChanged()
     data = m.top.rowItemFocused
-    if(data <> invalid and data.Count() > 0)
+     if(data <> invalid and data.Count() > 0)
         for index = 0 to m.top.content.getChildCount() - 1
             child = m.top.content.getChild(index)
             for i=0 to child.getChildCount() - 1
@@ -127,7 +127,6 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
 
     result = false
     if press then
-        print "keyevent EpisodeRowlistPage => " key " "press
         if key = "up"
             data = m.top.rowItemFocused
             childRow = m.top.content.getChild(data[0])

@@ -1,5 +1,5 @@
 sub init()
-    print "SubscriptionView : Init"
+    '  "SubscriptionView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -7,6 +7,7 @@ sub init()
     setupColor()
     CreateBusySpinnerControls()
     Initialize()
+    
 end sub
 
 sub SetLocals()
@@ -28,21 +29,21 @@ sub SetControls()
     m.descriptionTextLabel = m.top.findnode("descriptionTextLabel")
     m.conditionalTextLabel = m.top.findNode("conditionalTextLabel")
     m.SubscriptionButtonGroup = m.top.findNode("SubscriptionButtonGroup")
-    m.SubscriptionButtonGroup.setFocus(true)
+    ' m.SubscriptionButtonGroup.setFocus(true)
 
     m.startSubscription = m.top.findNode("startSubscription")
-    m.termsOfUse = m.top.findNode("termsOfUse")
-    m.privacyPolicy = m.top.findNode("privacyPolicy")
+    ' m.termsOfUse = m.top.findNode("termsOfUse")
+    ' m.privacyPolicy = m.top.findNode("privacyPolicy")
 
     m.startSubscription.title = "START YOUR SUBSCRIPTION"
-    m.termsOfUse.title = "TERMS OF USE"
-    m.privacyPolicy.title = "PRIVACY POLICY"
+    ' m.termsOfUse.title = "TERMS OF USE"
+    ' m.privacyPolicy.title = "PRIVACY POLICY"
 end sub
 
 sub SetObservers()
     m.startSubscription.observeField("selected", "on_bstartSubBtn_button_pressed")
-    m.termsOfUse.observeField("selected", "on_btermsBtn_button_pressed")
-    m.privacyPolicy.observeField("selected", "on_bprivacyBtn_button_pressed")
+    ' m.termsOfUse.observeField("selected", "on_btermsBtn_button_pressed")
+    ' m.privacyPolicy.observeField("selected", "on_bprivacyBtn_button_pressed")
 
     m.top.observeField("focusedChild","OnFocusedChild")
 end sub
@@ -83,59 +84,56 @@ sub Initialize()
 end sub
 
 sub on_bstartSubBtn_button_pressed()
-    print"start subscription pressed"
     if(m.RegistryManager.GetUserInfo() <> invalid)
-        m.Scene.startIAPFlow = true
-    else
+      m.Scene.callFunc("ShowQrView",false)
+     else
         m.Scene.callFunc("ShowRegistrationView", false)
     end if
 end sub
 
-sub on_btermsBtn_button_pressed()
-    getTemsOfUseAPI()
-end sub
+' sub on_btermsBtn_button_pressed()
+'     getTemsOfUseAPI()
+' end sub
 
-sub on_bprivacyBtn_button_pressed()
-    getPrivacyPolicyAPI()
-end sub
+' sub on_bprivacyBtn_button_pressed()
+'     getPrivacyPolicyAPI()
+' end sub
 
-sub getPrivacyPolicyAPI()
-    ShowHideLoader(true)
-    m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
-    m.getTOSData.functionName = "GetUserPrivacyPolicy"
-    m.getTOSData.ObserveField("result", "OnGetPrivacyAPIResponse")
-    m.getTOSData.control = "RUN"
-end sub
+' sub getPrivacyPolicyAPI()
+'     ShowHideLoader(true)
+'     m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
+'     m.getTOSData.functionName = "GetUserPrivacyPolicy"
+'     m.getTOSData.ObserveField("result", "OnGetPrivacyAPIResponse")
+'     m.getTOSData.control = "RUN"
+' end sub
 
-sub OnGetPrivacyAPIResponse(event as dynamic)
-    print "OnPrivacyAPIResponse : "
-    response = event.getData()
+' sub OnGetPrivacyAPIResponse(event as dynamic)
+'      response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
-        m.privacyData = response.data.data.header + response.data.data.body + response.data.data.footer
-        ShowHidePrivacyPolicyDialog()
-    else
+'     if response.ok = true AND response.data <> invalid
+'         m.privacyData = response.data.data.header + response.data.data.body + response.data.data.footer
+'         ShowHidePrivacyPolicyDialog()
+'     else
 
-    end if
-    m.getTOSData = invalid
-    ShowHideLoader(false)
-end sub
+'     end if
+'     m.getTOSData = invalid
+'     ShowHideLoader(false)
+' end sub
 
-sub getTemsOfUseAPI()
-    ShowHideLoader(true)
-    m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
-    m.getTOSData.functionName = "GetUserTemsOfService"
-    m.getTOSData.ObserveField("result", "OnGetTOSAPIResponse")
-    m.getTOSData.control = "RUN"
-end sub
+' sub getTemsOfUseAPI()
+'     ShowHideLoader(true)
+'     m.getTOSData = CreateObject("roSGNode", "ContentServiceAction")
+'     m.getTOSData.functionName = "GetUserTemsOfService"
+'     m.getTOSData.ObserveField("result", "OnGetTOSAPIResponse")
+'     m.getTOSData.control = "RUN"
+' end sub
 
 sub OnGetTOSAPIResponse(event as dynamic)
-    print "OnCategoriesAPIResponse : "
     response = event.getData()
 
     if response.ok = true AND response.data <> invalid
         m.tosData = response.data.data
-        ShowHideTermsOfUseDialog()
+        ' ShowHideTermsOfUseDialog()
     else
 
     end if
@@ -143,68 +141,68 @@ sub OnGetTOSAPIResponse(event as dynamic)
     ShowHideLoader(false)
 end sub
 
-sub ShowHideTermsOfUseDialog()
-  ? "Subscription View : ShowHideTermsOfUseDialog "
-  if (m.informationPopUpOpen = false) then
-      m.mainSubscriptionGrp.visible = false
-      ' Create  Dialog'
-      m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
-      m.CustomInformationDialog.id = "TermsOfUseDialog"
-      m.CustomInformationDialog.textHeader = "TERMS OF USE"
-      m.CustomInformationDialog.textDescription = m.tosData.ToStr()
-      m.top.appendChild(m.CustomInformationDialog)
-      m.CustomInformationDialog.SetFocus(true)
-      m.CustomInformationDialog.observeField("isBackPressed","TermsDialogBackPressed")
-      m.informationPopUpOpen = true
-  else
-      m.mainSubscriptionGrp.visible = true
-      if (m.CustomInformationDialog <> invalid) then
-          m.top.removeChild(m.CustomInformationDialog)
-      end if
-      m.SubscriptionButtonGroup.setFocus(true)
-      m.SubscriptionButtonGroup.manual_focus_index = 1
-      m.informationPopUpOpen = false
-  end if
-end sub
+' sub ShowHideTermsOfUseDialog()
+'   ? "Subscription View : ShowHideTermsOfUseDialog "
+'   if (m.informationPopUpOpen = false) then
+'       m.mainSubscriptionGrp.visible = false
+'       ' Create  Dialog'
+'       m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
+'       m.CustomInformationDialog.id = "TermsOfUseDialog"
+'       m.CustomInformationDialog.textHeader = "TERMS OF USE"
+'       m.CustomInformationDialog.textDescription = m.tosData.ToStr()
+'       m.top.appendChild(m.CustomInformationDialog)
+'       m.CustomInformationDialog.SetFocus(true)
+'       m.CustomInformationDialog.observeField("isBackPressed","TermsDialogBackPressed")
+'       m.informationPopUpOpen = true
+'   else
+'     '   m.mainSubscriptionGrp.visible = true
+'       if (m.CustomInformationDialog <> invalid) then
+'           m.top.removeChild(m.CustomInformationDialog)
+'       end if
+'       m.SubscriptionButtonGroup.setFocus(true)
+'       m.SubscriptionButtonGroup.manual_focus_index = 1
+'       m.informationPopUpOpen = false
+'   end if
+' end sub
 
-sub ShowHidePrivacyPolicyDialog()
-  if (m.informationPopUpOpen = false) then
-      m.mainSubscriptionGrp.visible = false
-      ' Create Dialog'
-      m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
+' sub ShowHidePrivacyPolicyDialog()
+'   if (m.informationPopUpOpen = false) then
+'       m.mainSubscriptionGrp.visible = false
+'       ' Create Dialog'
+'       m.CustomInformationDialog = CreateObject("roSGNode", "CustomInformationDialog")
 
-      m.CustomInformationDialog.id = "PrivacyPolicyDialog"
-      m.CustomInformationDialog.textHeader = "PRIVACY POLICY"
-      m.CustomInformationDialog.textDescription = m.privacyData
+'       m.CustomInformationDialog.id = "PrivacyPolicyDialog"
+'       m.CustomInformationDialog.textHeader = "PRIVACY POLICY"
+'       m.CustomInformationDialog.textDescription = m.privacyData
 
-      m.top.appendChild(m.CustomInformationDialog)
-      m.CustomInformationDialog.SetFocus(true)
-      m.CustomInformationDialog.observeField("isBackPressed","PrivacyDialogBackPressed")
-      m.informationPopUpOpen = true
+'       m.top.appendChild(m.CustomInformationDialog)
+'       m.CustomInformationDialog.SetFocus(true)
+'       m.CustomInformationDialog.observeField("isBackPressed","PrivacyDialogBackPressed")
+'       m.informationPopUpOpen = true
 
-  else
-      m.mainSubscriptionGrp.visible = true
-      if (m.CustomInformationDialog <> invalid) then
-          m.top.removeChild(m.CustomInformationDialog)
-      end if
-      m.SubscriptionButtonGroup.setFocus(true)
-      m.SubscriptionButtonGroup.manual_focus_index = 2
-      m.informationPopUpOpen = false
-  end if
-end sub
+'   else
+'     '   m.mainSubscriptionGrp.visible = true
+'       if (m.CustomInformationDialog <> invalid) then
+'           m.top.removeChild(m.CustomInformationDialog)
+'       end if
+'       m.SubscriptionButtonGroup.setFocus(true)
+'       m.SubscriptionButtonGroup.manual_focus_index = 2
+'       m.informationPopUpOpen = false
+'   end if
+' end sub
 
-sub PrivacyDialogBackPressed()
-    if(m.CustomInformationDialog.isBackPressed = true)
-        ShowHidePrivacyPolicyDialog()
-    end if
-end sub
+' sub PrivacyDialogBackPressed()
+'     if(m.CustomInformationDialog.isBackPressed = true)
+'         ShowHidePrivacyPolicyDialog()
+'     end if
+' end sub
 
 
-sub TermsDialogBackPressed()
-    if(m.CustomInformationDialog.isBackPressed = true)
-        ShowHideTermsOfUseDialog()
-    end if
-end sub
+' sub TermsDialogBackPressed()
+'     if(m.CustomInformationDialog.isBackPressed = true)
+'         ShowHideTermsOfUseDialog()
+'     end if
+' end sub
 
 sub SetupFonts()
     m.conditionalTextLabel.font = m.fonts.NunitoRegular26
@@ -234,10 +232,9 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SubscriptionView => " key " "press
 
         if key = "ok"
-
+            result = true
         else if key = "right"
             result = true
         else if key = "down"

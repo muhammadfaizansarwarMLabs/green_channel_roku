@@ -8,7 +8,6 @@ end sub
 
 sub ItemContent_Changed()
     itemcontent = m.top.itemContent
-    'print "ItemContet changed : " m.top.itemContent
     if(itemcontent.isCarousel = true)
         m.pVideoImage.width = 981
         m.pVideoImage.height = 551

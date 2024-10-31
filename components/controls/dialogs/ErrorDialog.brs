@@ -1,5 +1,4 @@
 sub init()
-    print "ErrorDialog : Init"
     m.Scene = m.top.GetScene()
     m.theme = GlobalGet("theme")
     m.fonts = GlobalGet("Fonts")
@@ -18,7 +17,6 @@ sub init()
 end sub
 
 sub on_btryAgainBtn_button_pressed()
-    print "try again pressed."
     parentObj = m.top.getParent()
     parentObj.callFunc("ShowHideErrorDialog")
 
@@ -42,7 +40,6 @@ end sub
 
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    print "keyevent ErrorDialog => " key " "press
     result = false
     if press then
         if key = "ok"

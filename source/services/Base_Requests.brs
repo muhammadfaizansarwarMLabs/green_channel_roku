@@ -16,7 +16,7 @@ function getRequest(path as String, data as Dynamic, headers as Dynamic, require
     end for
 
     finalURL = compiledData.EncodeUri()
-     ' print "[Base_Requests][getRequest][url] : " finalURL
+     
     req.SetUrl(finalURL)
 
     shouldRequest = true
@@ -31,7 +31,6 @@ function getRequest(path as String, data as Dynamic, headers as Dynamic, require
             event = wait(20000, port)
             if type(event) = "roUrlEvent"
                 code = event.GetResponseCode()
-
                 if (isSuccess(code))
                     shouldRequest = false
                     if requireResponseHeaders = true then
@@ -41,19 +40,15 @@ function getRequest(path as String, data as Dynamic, headers as Dynamic, require
                     else
                       successResponse = success(event.GetString())
                     end if
-                     'print "[Base_Requests][response] " successResponse
                     return successResponse
                 else
-                    print "[Base_Requests][code] " code
                     failureResponse = fail(code, event.GetFailureReason())
-                    print "[Base_Requests][failureResponse] " failureResponse
 
                     if code = -35 and retryCount < ApiRetryCount then
                         retryCount ++
                         sleep(1000)
                     else
                         if code = -35 then
-                            print "[Base_Requests][retryCount] " retryCount
                         end if
                         shouldRequest = false
                         return failureResponse
@@ -76,6 +71,7 @@ function postRequest(path as String, data as Dynamic, headers as Dynamic, requir
     req.SetUrl(path)
     for each key in headers
         req.AddHeader(key, headers[key])
+        
     end for
 
     compiledData = FormatJson(data)
@@ -95,11 +91,9 @@ function postRequest(path as String, data as Dynamic, headers as Dynamic, requir
                 else
                   successResponse = success(event.GetString())
                 end if
-                 'print "BaseRequester : Success response : "  successResponse
                 return successResponse
             else
                 failureResponse = fail(code, event.GetString())
-                print "*** BaseRequester : Post API Failed. *** response : " failureResponse
                 if (code = 401 AND scene.isCheckSession = true) then
                     GlobalSet("AppToken", "")
                 end if
@@ -145,11 +139,9 @@ function deleteRequest(path as String, data as Dynamic, headers as Dynamic, body
             if (isSuccess(code))
 
                 successResponse = success(event.GetString())
-                ' print "BaseRequester : Success response : " ' successResponse
                 return successResponse
             else
                 failureResponse = fail(code, event.GetString())
-                print "*** BaseRequester : Delete API Failed. *** response : " failureResponse
                 if (code = 401 AND scene.isCheckSession = true) then
                     GlobalSet("AppToken", "")
                 end if
@@ -199,6 +191,7 @@ end function
 
 function GetTGCHeaders() as Object
     storeToken = GlobalGet("apiKey")
+    
     headers = {
       "accept": "application/json",
       "TGC-API-Authorization": storeToken,

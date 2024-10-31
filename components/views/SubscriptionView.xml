@@ -13,14 +13,15 @@
     <interface>
        <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->
          <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
-         <function name="ShowHideTermsOfUseDialog" />
-         <function name="ShowHidePrivacyPolicyDialog" />
+         <!-- <function name="ShowHideTermsOfUseDialog" />
+         <function name="ShowHidePrivacyPolicyDialog" /> -->
     </interface>
 
     <children>
           <Group id="mainSubscriptionGrp">
               <Label id="subscriptionViewLabel" text="SUBSCRIBE" height="68" width="1920" translation="[0, 0]" horizAlign="center" vertAlign="center" />
               <Label id="descriptionTextLabel" text="" width="1500" wrap="true" translation="[210,105]" horizAlign="center" vertAlign="center"/>
+                
               <ButtonGroup
                   id="SubscriptionButtonGroup"
                   layoutDirection="vert"
@@ -29,8 +30,8 @@
                   default_focus_index="0" translation = "[959.5,398]">
 
                   <RectangularButton id="startSubscription" isZoom="true" translation = "[0,0]" width="445" height="80" />
-                  <RectangularButton id="termsOfUse" isZoom="true" translation = "[0,0]" width="445" height="80" />
-                  <RectangularButton id="privacyPolicy" isZoom="true" translation = "[0,0]" width="445" height="80" />
+                  <!-- <RectangularButton id="termsOfUse" isZoom="true" translation = "[0,0]" width="445" height="80" /> -->
+                  <!-- <RectangularButton id="privacyPolicy" isZoom="true" translation = "[0,0]" width="445" height="80" /> -->
               </ButtonGroup>
               <Label id="conditionalTextLabel" text="" height="36" width="1920" wrap="true" translation="[0,749]" horizAlign="center" vertAlign="center"/>
           </Group>

@@ -5,5 +5,7 @@
         <field id="episodes" type="assocarray" />
         <field id="isFilm" type="boolean"/>
         <field id="isSelected" type="boolean"/>
+        <field id="sku" type="integer" />
+
     </interface>
 </component>

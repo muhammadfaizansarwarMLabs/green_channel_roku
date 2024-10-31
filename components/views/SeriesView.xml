@@ -8,16 +8,19 @@
 
     <interface>
        <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->
-         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+         <field id="DeletePage" type="boolean" alwaysNotify="true" />
     </interface>
 
     <children>
-          <CustomLabelList id="SeriesLabellist" translation="[40,171]" labelSize="[341,50]" isBackgroundVisible="false" text_align="left" label_align="left" />
-          <CustomMarkupGrid id="SerieslistGridControl" visible="true" translation="[470, 80]"/>
+    <Group id="clippingContainer" clippingRect="[ 0, 0, 1880, 950 ]">
+               <CustomLabelList id="SeriesLabellist" translation="[40,171]" labelSize="[341,50]" isBackgroundVisible="false" text_align="left" label_align="left" vertFocusAnimationStyle="fixedFocusWrap" />
+    </Group>
+           <CustomMarkupGrid id="SerieslistGridControl" visible="true" translation="[470, 80]"/>
           <Group id="mainScenePreloaderGroup" visible="false">
               <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
               <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
               <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
           </Group>
+          <Label id="noSeriesFound" translation="[0, 600]" horizAlign="center" width="1920" />
     </children>
 </component>

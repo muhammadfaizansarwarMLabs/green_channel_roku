@@ -1,5 +1,4 @@
 sub init()
-    print "SelectionView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -21,13 +20,13 @@ sub SetControls()
     m.SelectionButtonGroup = m.top.findNode("SelectionButtonGroup")
     m.SelectionButtonGroup.setFocus(true)
 
-    m.BrowseBtnGrp = m.top.findNode("BrowseBtnGrp")
+    ' m.BrowseBtnGrp = m.top.findNode("BrowseBtnGrp")
 
-    m.bBrowseBtn = m.top.findNode("browseBtn")
-    m.bBrowseBtn.title = "BROWSE CONTENT"
+    ' m.bBrowseBtn = m.top.findNode("browseBtn")
+    ' m.bBrowseBtn.title = "BROWSE CONTENT"
 
-    m.bFreeForBtn = m.top.findNode("freeForBtn")
-    m.bFreeForBtn.title = "SUBSCRIBE NOW"
+    ' m.bFreeForBtn = m.top.findNode("freeForBtn")
+    ' m.bFreeForBtn.title = "SUBSCRIBE NOW"
 
     m.bLoginBtn = m.top.findNode("loginBtn")
     m.bLoginBtn.title = "SIGN IN"
@@ -35,8 +34,8 @@ sub SetControls()
 end sub
 
 sub SetObservers()
-    m.bBrowseBtn.observeField("selected", "on_bBrowseBtn_button_pressed")
-    m.bFreeForBtn.observeField("selected", "on_bFreeForBtn_button_pressed")
+    ' m.bBrowseBtn.observeField("selected", "on_bBrowseBtn_button_pressed")
+    ' m.bFreeForBtn.observeField("selected", "on_bFreeForBtn_button_pressed")
     m.bLoginBtn.observeField("selected", "on_bLoginBtn_button_pressed")
 
     m.top.observeField("focusedChild","OnFocusedChild")
@@ -72,7 +71,6 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
 end sub
 
 sub on_bBrowseBtn_button_pressed()
-    print"browse"
     CallGuestAPI()
 end sub
 
@@ -85,10 +83,8 @@ sub CallGuestAPI()
 end sub
 
 sub OnGuestAPIResponse(event as dynamic)
-    print "OnGuestAPIResponse : "
     response = event.getData()
     if response.ok = true AND response.data <> invalid
-        print "success response API: "
         m.headers = response.headers
         SetCookieToRegistry()
         m.RegistryManager.SaveOpenMode("BROWSE")
@@ -114,7 +110,6 @@ function SetCookieToRegistry()
         end if
     End For
     if cookieValueString <> invalid and cookieValueString <> "" then
-        print "---------- SetHeaderAndSave -----"
         m.RegistryManager.SaveGuestCookies(cookieValueString)
         GlobalSet("guestCookie",cookieValueString)
     end if
@@ -129,8 +124,8 @@ function GetCookieObject(cookie as dynamic) as string
     if cookieKeyValue.count() > 1 then
       key = cookieKeyValue[0].trim()
       value = cookieKeyValue[1].trim()
-      if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "wordpress_logged_in_2295037acc3982a92b8e33b11be5ebaf") then
-          return Key+"="+value+"; "
+      if(key = "CloudFront-Policy" or key = "CloudFront-Signature" or key = "CloudFront-Key-Pair-Id" or key = "CloudFront-Key-Pair-Id" or InStr(1,key, "wordpress_logged_in") > 0) then
+                return key + "=" + value + "; "
       end if
     end if
   End For
@@ -140,7 +135,6 @@ end function
 
 sub on_bLoginBtn_button_pressed()
   'm.top.selectedButton = 1
-  print"Login Pressed"
   m.Scene.callFunc("ShowLoginView", false)
 end sub
 
@@ -169,21 +163,20 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     result = false
     if press then
-        print "keyevent SelectionView => " key " "press
 
         if key = "up"
             if(m.SelectionButtonGroup.hasFocus() or m.SelectionButtonGroup.IsInFocusChain())
-                m.BrowseBtnGrp.setFocus(true)
+                ' m.BrowseBtnGrp.setFocus(true)
                 result = true
             end if
             result = true
         else if key = "right"
 
         else if key = "down"
-            if(m.BrowseBtnGrp.hasFocus() or m.BrowseBtnGrp.IsInFocusChain())
-                m.SelectionButtonGroup.setFocus(true)
-                result = true
-            end if
+            ' if(m.BrowseBtnGrp.hasFocus() or m.BrowseBtnGrp.IsInFocusChain())
+            '     m.SelectionButtonGroup.setFocus(true)
+            '     result = true
+            ' end if
             result = true
         end if
     end if

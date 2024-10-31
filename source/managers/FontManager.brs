@@ -1,5 +1,4 @@
 function CreateFontManager() as Object
-    print "FontManager : CreateFontManager"
     this = {}
 
     this.NunitoRegular = "pkg:/fonts/Nunito-Regular.ttf"

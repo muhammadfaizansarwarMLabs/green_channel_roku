@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="QrCodeView" extends="Group" initialFocus="VerifyButtonGroup">
+  <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+  <script type="text/brightscript" uri="pkg:/components/views/QrCodeView.brs" />
+  <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
+  <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+  <children>
+    <Label id="subscriptionViewLabel" text="SUBSCRIBE" height="68" width="1920" translation="[0, 180]" horizAlign="center" vertAlign="center" font="font:MediumBoldSystemFont" />
+
+    <Group id="qrMainGroup" translation="[360, 360]">
+      <Label id="testLabel" height="0" width="590"
+      text = "1) Please Scan The Code To Continue Your Subscription On Our Website. !!!"
+      horizAlign = "left"
+      vertAlign = "center" visible="true" wrap="true"
+      numLines ="3"
+      maxLines = "3" lineSpacing="3" translation="[5, -14]" />
+
+      <Label id="testLabel" height="0" width="590"
+        text = "2) Go To Account Setting And Choose Your Subscription Plan. !!!"
+        horizAlign = "left"
+        vertAlign = "center" visible="true" wrap="true"
+        numLines ="3"
+        maxLines = "3" lineSpacing="3" translation="[5, 140]" />
+
+      <Label id="testLabel" height="0" width="590"
+          text = "3) After Successful Subscription Press VERIFY To Enjoy Green Channel. !!!"
+          horizAlign = "left"
+          vertAlign = "center" visible="true" wrap="true"
+          numLines ="3"
+          maxLines = "3" lineSpacing="3" translation="[5, 295]" />
+      <Poster id="qr" width="483" height="510" uri="pkg:/images/qa_white_with_logo.png" visible="true" translation="[843,0]">
+      </Poster>
+
+      <ButtonGroup id="VerifyButtonGroup" layoutDirection="vert" horizAlignment="center" itemSpacings="28" default_focus_index="0"
+             translation = "[1090,530]">
+        <RectangularButton id="verifyBtn" isZoom="false" translation="[0,0]" width="483" height="80" />
+      </ButtonGroup>
+
+      <Group id="mainScenePreloaderGroup" visible="false">
+        <Rectangle translation="[-320, -350]" width="1920" height="1080" opacity="0.8" color="#000000"/>
+        <BusySpinner id="mainScenePreloader" translation="[800, 600]" control="start" clockwise="true" spinInterval="0.8"/>
+        <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
+      </Group>
+    </Group>
+  </children>
+</component>
+
+
+
+
+
+

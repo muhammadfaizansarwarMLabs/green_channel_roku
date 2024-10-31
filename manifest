@@ -1,7 +1,7 @@
 title=The Green Channel TV
 major_version=1
 minor_version=0
-build_version=8
+build_version=0
 mm_icon_focus_fhd=pkg:/images/icon_focus_fhd.png
 mm_icon_focus_hd=pkg:/images/icon_focus_hd.png
 mm_icon_focus_sd=pkg:/images/icon_focus_sd.png
@@ -14,3 +14,4 @@ uri_resolution_autosub=$$RES$$,sd,hd,fhd
 requires_widevine_drm=1
 requires_widevine_version=1.0
 supports_input_launch=1
+rsg_version=1.2

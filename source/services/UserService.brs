@@ -14,27 +14,56 @@ function UserService__New()
     this.RegisterUser = UserService__RegisterUser
     this.GuestUser = UserService__GuestUser
     this.ValidateTransaction = UserService__ValidateTransaction
+    this.ValidateUserService = UserService__ValidateUser
+
     return this
 end function
 
 
 function UserService__ValidateTransaction(requestParams as object)
     path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/validate_transaction"
+    ' path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/validate"
+
 
     headers = GetTGCCookiesWithHeader()
 
     data = requestParams
 
     response = postRequest(path, data, headers,true)
-    ' print "[HomeApi][GetAlbumList][response] : " response
     if (response.isSuccess)
         return ok(ParseJSON(response.response),response.headers)
     else
-        return error(getErrorReason(response))
+        return error(getErrorReason(response,path))
     end if
 
     return response
 end function
+
+
+function UserService__ValidateUser()
+     path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/validate"
+
+
+    headers = GetTGCCookiesWithHeader()
+    ' headers = GetTGCHeaders()
+
+    data = invalid
+
+    response = getRequest(path, data, headers,true)
+    
+
+    if (response.isSuccess)
+
+        return ok(ParseJSON(response.response),response.headers)
+    else
+ 
+        return error(getErrorReason(response,path))
+    end if
+
+    return response
+end function
+
+
 
 function UserService__GuestUser()
     path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/guest"
@@ -44,11 +73,10 @@ function UserService__GuestUser()
     data = invalid
 
     response = getRequest(path, data, headers, true)
-    ' print "[HomeApi][GetAlbumList][response] : " response
     if (response.isSuccess)
         return ok(ParseJSON(response.response),response.headers)
     else
-        return error(getErrorReason(response))
+        return error(getErrorReason(response,path))
     end if
 
     return response
@@ -57,17 +85,17 @@ end function
 
 function UserService__LoginUser(requestParams as object)
     path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/login"
-
+ 
     headers = GetTGCHeaders()
 
-    data = requestParams
 
+    data = requestParams
+ 
     response = postRequest(path, data, headers,true)
-    ' print "[HomeApi][GetAlbumList][response] : " response
     if (response.isSuccess)
         return ok(ParseJSON(response.response),response.headers)
     else
-        return error(getErrorReason(response))
+        return error(getErrorReason(response,path))
     end if
 
     return response
@@ -81,30 +109,32 @@ function UserService__LogoutUser()
     data = invalid
 
     response = getRequest(path, data, headers,false)
-    ' print "[HomeApi][GetAlbumList][response] : " response
     if (response.isSuccess)
         return ok(ParseJSON(response.response),response.headers)
     else
-        return error(getErrorReason(response))
+        return error(getErrorReason(response,path))
     end if
 
     return response
 end function
 
 function UserService__RegisterUser(requestParams as object)
-    path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/register"
+    ' path = GlobalGet("baseUrl") + "wp-json/tgc/v1/user/register" temp_change
+    path =GlobalGet("baseUrl") + "wp-json/tgc/v1/user/register"
+   
 
     headers = GetTGCHeaders()
 
     data = requestParams
 
     response = postRequest(path, data, headers)
-    ' print "[HomeApi][GetAlbumList][response] : " response
     if (response.isSuccess)
         return ok(ParseJSON(response.response))
     else
-        return error(getErrorReason(response))
+        return error(getErrorReason(response,path))
+
     end if
 
     return response
 end function
+

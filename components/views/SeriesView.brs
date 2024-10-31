@@ -1,5 +1,5 @@
 sub init()
-    print "SeriesView : Init"
+    ' print "SeriesView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -21,25 +21,27 @@ sub SetLocals()
     m.fonts = GlobalGet("Fonts")
     m.InitConfigs = GlobalGet("InitConfigs")
     m.categories = []
+    ' changes.addFields..
+    m.rowListAnim = true
 end sub
 
 sub SetControls()
     m.SeriesLabellist = m.top.findNode("SeriesLabellist")
     m.SerieslistGridControl = m.top.findNode("SerieslistGridControl")
     m.customMarkupGrid = m.SerieslistGridControl.findNode("customMarkupGrid")
+    m.noSeriesFound = m.top.FindNode("noSeriesFound")
 end sub
 
 
 sub SetObservers()
-    m.SeriesLabellist.observeField("selectedCategory","OnCategorySelected")
+    m.SeriesLabellist.observeField("selectedCategory", "OnCategorySelected")
     m.SerieslistGridControl.observeField("selectedGridItem", "SeriesViewGridList_OnSelectedItemChange")
-    m.top.observeField("focusedChild","OnFocusedChild")
+    m.top.observeField("focusedChild", "OnFocusedChild")
 end sub
 
 sub SeriesViewGridList_OnSelectedItemChange()
     filmDetail = m.SerieslistGridControl.selectedGridItem
-    print "FilmDetail : "filmDetail
-    m.Scene.callFunc("ShowDetailView",filmDetail,false)
+    m.Scene.callFunc("ShowDetailView", filmDetail, false)
 end sub
 
 sub CreateBusySpinnerControls()
@@ -66,8 +68,8 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
     m.mainScenePreloaderLbl.text = message
 
     if (isCenter = true)
-        m.mainScenePreloader.translation="[880, 540]"
-        m.mainScenePreloaderLbl.translation="[0, 600]"
+        m.mainScenePreloader.translation = "[880, 540]"
+        m.mainScenePreloaderLbl.translation = "[0, 600]"
     end if
 end sub
 
@@ -89,21 +91,19 @@ sub getCategoriesAPI()
 end sub
 
 sub OnGetCategoriesAPIResponse(event as dynamic)
-    print "OnCategoriesAPIResponse : "
     response = event.getData()
-
-    if response.ok = true AND response.data <> invalid
+    if response.ok = true and response.data <> invalid
         m.categories = response.data.data
-        labelListData=[]
+        labelListData = []
         labelListData.push("ALL")
         for each item in m.categories
-            if(NOT(item = "Series"))
+            if(not(item = "Series"))
                 labelListData.push(UCase(item.ToStr()))
             end if
         end for
         labelData = {
-            "result" : labelListData
-            "page" : "series"
+            "result": labelListData
+            "page": "series"
         }
         openLabelList(labelData)
         getSeriesDataAPI()
@@ -121,44 +121,50 @@ sub getSeriesDataAPI()
 end sub
 
 sub OnGetSeriesAPIResponse(event as dynamic)
-    print "OnSeriesAPIResponse : "
     response = event.getData()
-
-    if response.ok = true AND response.data <> invalid
-        m.seriesData = response.data.data
-        showSeriesData()
-    else
-
-    end if
     ShowHideLoader(false)
+    m.noSeriesFound.text = "NO SERIES AVAILABLE !"
+
+    ' TODO: Add series data when available from API
+    ' if response.ok = true AND response.data <> invalid
+    '     m.seriesData = response.data.data
+    '     showSeriesData()
+    ' else
+    '     ShowHideLoader(false)
+    '      m.noSeriesFound.text = "NO SERIES AVAILABLE !"
+
+    ' end if
+    ' ShowHideLoader(false)
     m.getSeriesData = invalid
 end sub
 
 sub showSeriesData()
     if(m.seriesData <> invalid)
-        seriesData = { "title" : "ALL", "series" : m.seriesData }
+        seriesData = { "title": "ALL", "series": m.seriesData }
+        ' changes
+        ' seriesData = { "title" : "ALL", "series" : m.seriesData }
         m.SerieslistGridControl.gridContent = seriesData
 
     end if
 end sub
 
 
+' updateSeriesData sy comparison start krna he
 sub updateSeriesData(category as string)
     if(m.seriesData <> invalid)
         seriesCategoryWise = []
         for each series in m.seriesData
-            if(NOT(notContains(series.genres,category)))
+            if((notContains(series.genre, category)))
                 seriesCategoryWise.push(series)
             end if
         end for
-        seriesData = { "title" : category, "series" : seriesCategoryWise, "page": "series" }
-        print"series data: " seriesData
+        seriesData = { "title": category, "series": seriesCategoryWise, "page": "series" }
         m.SerieslistGridControl.gridContent = seriesData
 
     end if
 end sub
 
-function notContains(arr as Object, value as String) as Boolean
+function notContains(arr as object, value as string) as boolean
     for each entry in arr
         if (UCase(entry.ToStr()) = UCase(value.ToStr()))
             return false
@@ -167,7 +173,7 @@ function notContains(arr as Object, value as String) as Boolean
     return true
 end function
 
-sub openLabelList( data as dynamic)
+sub openLabelList(data as dynamic)
     m.SeriesLabellist.contentList = data
     SetFocus(m.SeriesLabellist)
 end sub
@@ -189,10 +195,9 @@ sub OnFocusedChild()
 end sub
 
 
-function onKeyEvent(key as String, press as Boolean) as Boolean
+function onKeyEvent(key as string, press as boolean) as boolean
     result = false
     if press then
-        print "keyevent SeriesView => " key " "press
 
         if key = "ok"
         else if key = "left"
@@ -201,7 +206,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 result = true
             end if
         else if key = "right"
-            if(m.SeriesLabellist.hasFocus() or m.SeriesLabellist.IsInFocusChain())
+            if(m.SeriesLabellist.hasFocus() or m.SeriesLabellist.IsInFocusChain()) and m.customMarkupGrid.content <> invalid
                 SetFocus(m.customMarkupGrid)
                 result = true
             end if

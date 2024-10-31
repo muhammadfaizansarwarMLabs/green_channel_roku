@@ -2,7 +2,7 @@
 
 ' Component initialization
 sub init()
-    print "RokuBillingTask"
+    ' print "RokuBillingTask"
     m.Scene = m.top.GetScene()
     m.port = CreateObject("roMessagePort")
     m.channelStore = CreateObject("roChannelStore")
