@@ -76,6 +76,7 @@ sub onRokuUserDataRequested(event)
     userData = event.getData()
 
     if userData <> invalid and userData.email <> invalid
+        m.top.userName = userData.email
         m.textUserNameValueLbl.text = userData.email
     end if
 
@@ -183,6 +184,7 @@ sub CallSignInWithPassword(username as string, password as string)
     m.signInWithPassword = CreateObject("roSGNode", "UserServiceAction")
     m.signInWithPassword.username = username
     m.signInWithPassword.password = password
+
     m.signInWithPassword.functionName = "LoginUser"
     m.signInWithPassword.ObserveField("result", "OnSignInWithPasswordAPIResponse")
     m.signInWithPassword.control = "RUN"

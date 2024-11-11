@@ -72,7 +72,6 @@ sub HomeViewCarousel_OnVideoClickedInRow()
 end sub
 
 sub CheckAndOpenDetailViewCarousel( id as dynamic)
-
     if(m.filmsData <> invalid)
             resultArray = []
                 ' Iterate over the films data and build resultArray with key and value'
@@ -83,7 +82,6 @@ sub CheckAndOpenDetailViewCarousel( id as dynamic)
                 end for
 
         for each film in resultArray
-
             if(film.id.ToStr() = id.ToStr())
                 filmDetail = {
                     id : film.id,
