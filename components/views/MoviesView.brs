@@ -121,12 +121,15 @@ sub OnGetMoviesAPIResponse(event as dynamic)
 
     if response.ok = true and response.data <> invalid
         m.moviesData = response.data.data
-
+        m.noMovieFound.visible = false
         showMoviesData()
     else
         ShowHideLoader(false)
-        m.noMovieFound.text = "NO MOVIE AVAILABLE !"
+        ' set no movie found text for empty response
+        m.noMovieFound.text = "NO MOVIES AVAILABLE!"
+        m.noMovieFound.visible = true
     end if
+
     ShowHideLoader(false)
     m.getMoviesData = invalid
 end sub
@@ -135,7 +138,6 @@ sub showMoviesData()
     if(m.moviesData <> invalid)
         moviesData = { "title": "ALL", "series": m.moviesData, "page": "films", "grid": "movie" }
         m.MovieslistGridControl.gridContent = moviesData
-
     end if
 end sub
 
@@ -156,12 +158,26 @@ sub updateMoviesData(category as string)
         for each movie in resultArray
             if(not(notContains(movie.genre, category)))
                 moviesCategoryWise.push(movie)
-
             end if
         end for
+
         moviesData = { "title": category, "series": moviesCategoryWise, "page": "films", "grid": "movie" }
         m.MovieslistGridControl.gridContent = moviesData
+        m.noMovieFound.visible = false
 
+        if moviesCategoryWise.count() = 0 then 
+            ' set no movie found text for empty response
+            m.noMovieFound.text = "NO MOVIES AVAILABLE!"
+            m.noMovieFound.visible = true
+
+           if m.MovieslistGridControl <> invalid and m.MovieslistGridControl.getChild(1) <> invalid then
+                listLabelType = m.MovieslistGridControl.getChild(1)
+
+                if listLabelType.id = "lNoItemsAvailable" then
+                    listLabelType.visible = false
+                end if
+           end if
+        end if
     end if
 end sub
 
