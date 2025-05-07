@@ -1,44 +1,53 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <component name="SubscriptionView" extends="Group" initialFocus="SubscriptionButtonGroup">
-    <script type="text/brightscript" uri="pkg:/components/views/SubscriptionView.brs"/>
+    <script type="text/brightscript" uri="pkg:/components/views/SubscriptionView.brs" />
 
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs" />
 
-    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs" />
 
     <interface>
-       <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->
-         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
-         <!-- <function name="ShowHideTermsOfUseDialog" />
+        <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true"
+        onChange="onErrorMsgValueUpdated" /> -->
+        <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+        <!-- <function name="ShowHideTermsOfUseDialog" />
          <function name="ShowHidePrivacyPolicyDialog" /> -->
     </interface>
 
     <children>
-          <Group id="mainSubscriptionGrp">
-              <Label id="subscriptionViewLabel" text="SUBSCRIBE" height="68" width="1920" translation="[0, 0]" horizAlign="center" vertAlign="center" />
-              <Label id="descriptionTextLabel" text="" width="1500" wrap="true" translation="[210,105]" horizAlign="center" vertAlign="center"/>
-                
-              <ButtonGroup
-                  id="SubscriptionButtonGroup"
-                  layoutDirection="vert"
-                  horizAlignment="center"
-                  itemSpacings="28"
-                  default_focus_index="0" translation = "[959.5,398]">
+        <Group id="mainSubscriptionGrp">
+            <Label id="subscriptionViewLabel" text="SUBSCRIBE" height="68" width="1920"
+                translation="[0, 0]" horizAlign="center" vertAlign="center" />
+            <Label id="descriptionTextLabel" text="" width="1500" wrap="true"
+                translation="[210,105]" horizAlign="center" vertAlign="center" />
 
-                  <RectangularButton id="startSubscription" isZoom="true" translation = "[0,0]" width="445" height="80" />
-                  <!-- <RectangularButton id="termsOfUse" isZoom="true" translation = "[0,0]" width="445" height="80" /> -->
-                  <!-- <RectangularButton id="privacyPolicy" isZoom="true" translation = "[0,0]" width="445" height="80" /> -->
-              </ButtonGroup>
-              <Label id="conditionalTextLabel" text="" height="36" width="1920" wrap="true" translation="[0,749]" horizAlign="center" vertAlign="center"/>
-          </Group>
-          <Group id="mainScenePreloaderGroup" visible="false">
-              <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
-              <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
-              <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
-          </Group>
+            <ButtonGroup
+                id="SubscriptionButtonGroup"
+                layoutDirection="vert"
+                horizAlignment="center"
+                itemSpacings="28"
+                default_focus_index="0" translation="[959.5,398]">
+
+                <RectangularButton id="startSubscription" isZoom="true" translation="[0,0]"
+                    width="445" height="80" />
+                <!-- <RectangularButton id="termsOfUse" isZoom="true" translation = "[0,0]"
+                width="445" height="80" /> -->
+                <!-- <RectangularButton id="privacyPolicy" isZoom="true" translation = "[0,0]"
+                width="445" height="80" /> -->
+            </ButtonGroup>
+            <Label id="conditionalTextLabel" text="" height="36" width="1920" wrap="true"
+                translation="[0,749]" horizAlign="center" vertAlign="center" />
+        </Group>
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000" />
+            <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start"
+                clockwise="true" spinInterval="0.8" />
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center"
+                width="1920" />
+        </Group>
     </children>
 </component>

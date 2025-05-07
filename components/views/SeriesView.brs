@@ -1,5 +1,4 @@
 sub init()
-    ' print "SeriesView : Init"
     SetLocals()
     SetControls()
     SetObservers()
@@ -13,6 +12,7 @@ end sub
 
 sub Initialize()
     getCategoriesAPI()
+
 end sub
 
 sub SetLocals()
@@ -39,9 +39,12 @@ sub SetObservers()
     m.top.observeField("focusedChild", "OnFocusedChild")
 end sub
 
+
 sub SeriesViewGridList_OnSelectedItemChange()
-    filmDetail = m.SerieslistGridControl.selectedGridItem
-    m.Scene.callFunc("ShowDetailView", filmDetail, false)
+    seriesDetails = m.SerieslistGridControl.selectedGridItem
+    getSpecificSeriesAPI(seriesDetails.sku)
+
+
 end sub
 
 sub CreateBusySpinnerControls()
@@ -73,8 +76,37 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
     end if
 end sub
 
+
+sub getSpecificSeriesAPI(id as integer)
+    m.getSeriesData = CreateObject("roSGNode", "ContentServiceAction")
+    m.getSeriesData.functionName = "GetUserSpecificSeries"
+    m.getSeriesData.series_id = id
+    m.getSeriesData.ObserveField("result", "OnGetSeriesSpecificAPIResponse")
+    m.getSeriesData.control = "RUN"
+end sub
+
+sub OnGetSeriesSpecificAPIResponse(event as dynamic)
+
+    response = event.getData()
+    if response.ok = true and response.data <> invalid
+        m.detailedSeriesResponse = response.data.data
+        ? "m.detailedSeriesResponse:::", m.detailedSeriesResponse
+
+        if(m.detailedSeriesResponse <> invalid)
+            m.Scene.callFunc("ShowDetailView", m.detailedSeriesResponse, false, "series")
+        else
+            m.Scene.callFunc("ShowSelectionView", false, true)
+            m.Scene.callFunc("hideTopBar")
+        end if
+    end if
+
+end sub
+
+
+
 sub OnCategorySelected(event as dynamic)
     data = event.getData()
+
     if(data = "ALL")
         showSeriesData()
     else
@@ -107,7 +139,6 @@ sub OnGetCategoriesAPIResponse(event as dynamic)
         }
         openLabelList(labelData)
         getSeriesDataAPI()
-    else
 
     end if
     m.getCategoriesData = invalid
@@ -120,49 +151,66 @@ sub getSeriesDataAPI()
     m.getSeriesData.control = "RUN"
 end sub
 
+
+
 sub OnGetSeriesAPIResponse(event as dynamic)
     response = event.getData()
+    if response.ok = true and response.data <> invalid
+        m.seriesData = response.data.data
+        m.noSeriesFound.visible = false
+        showSeriesData()
+
+    else
+        ShowHideLoader(false)
+        m.noSeriesFound.text = "NO SERIES AVAILABLE !"
+        m.noSeriesFound.visible = true
+
+    end if
+
     ShowHideLoader(false)
-    m.noSeriesFound.text = "NO SERIES AVAILABLE !"
-
-    ' TODO: Add series data when available from API
-    ' if response.ok = true AND response.data <> invalid
-    '     m.seriesData = response.data.data
-    '     showSeriesData()
-    ' else
-    '     ShowHideLoader(false)
-    '      m.noSeriesFound.text = "NO SERIES AVAILABLE !"
-
-    ' end if
-    ' ShowHideLoader(false)
     m.getSeriesData = invalid
 end sub
 
 sub showSeriesData()
     if(m.seriesData <> invalid)
-        seriesData = { "title": "ALL", "series": m.seriesData }
-        ' changes
-        ' seriesData = { "title" : "ALL", "series" : m.seriesData }
+        seriesData = { "title": "ALL", "series": m.seriesData, }
         m.SerieslistGridControl.gridContent = seriesData
+        m.noSeriesFound.visible = false
 
     end if
+
 end sub
 
 
-' updateSeriesData sy comparison start krna he
 sub updateSeriesData(category as string)
     if(m.seriesData <> invalid)
         seriesCategoryWise = []
-        for each series in m.seriesData
-            if((notContains(series.genre, category)))
+        resultArray = []
+        ' Iterate over the films data and build resultArray with key and value'
+        for key = 0 to m.seriesData.Count() - 1
+            serie = m.seriesData[key]
+            serie.order = key
+            resultArray.Push(serie)
+        end for
+
+        for each series in resultArray
+            if(not(notContains(series.genre, category)))
                 seriesCategoryWise.push(series)
             end if
         end for
         seriesData = { "title": category, "series": seriesCategoryWise, "page": "series" }
         m.SerieslistGridControl.gridContent = seriesData
+        m.noSeriesFound.visible = false
 
+        if seriesCategoryWise.count() = 0 then
+            ' set no movie found text for empty response
+            m.noSeriesFound.text = "NO SERIES AVAILABLE!"
+            m.noSeriesFound.visible = true
+        end if
     end if
 end sub
+
+
 
 function notContains(arr as object, value as string) as boolean
     for each entry in arr

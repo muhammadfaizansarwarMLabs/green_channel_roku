@@ -1,33 +1,37 @@
-<?xml version = "1.0" encoding = "utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 
-<!--********** Copyright 2016 Roku Corp.  All Rights Reserved. **********-->
+<!--********** Copyright 2016 Roku Corp.  All
+Rights Reserved. **********-->
 
-<component name = "CustomMarkupGrid" extends = "Group" initialFocus="customMarkupGrid">
-    <script type="text/brightscript" uri="CustomMarkupGrid.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+<component name="CustomMarkupGrid" extends="Group" initialFocus="customMarkupGrid">
+    <script type="text/brightscript" uri="CustomMarkupGrid.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
     <interface>
         <field id="categoryId" type="integer" alwaysNotify="true" />
 
         <field id="gridContent" type="assocarray" alwaysNotify="true" onChange="onIsGridUpdated" />
         <field id="customMarkupGrid" type="node" />
-        <field id="numberOfColumns" type="string" value="5" alias="customMarkupGrid.numColumns" alwaysNotify="true" />
+        <field id="numberOfColumns" type="string" value="5" alias="customMarkupGrid.numColumns"
+            alwaysNotify="true" />
         <field id="isGridUpdated" value="false" alwaysNotify="true" type="boolean" />
-        <field id="focusedGridItem" type="assocarray" alwaysNotify="true"/>
-        <field id="selectedGridItem" type="assocarray" alwaysNotify="true"/>
+        <field id="focusedGridItem" type="assocarray" alwaysNotify="true" />
+        <field id="selectedGridItem" type="assocarray" alwaysNotify="true" />
     </interface>
 
-    <children >
+    <children>
         <MarkupGrid
-          id = "customMarkupGrid"
-          itemComponentName = "CustomMarkupGridItem"
-          itemSize = "[ 220, 318 ]"
-          itemSpacing = "[ 45, 45 ]"
-          numColumns = "5"
-          numRows = "3" imageWellBitmapUri=""
-          drawFocusFeedback = "true" focusBitmapUri="pkg:/images/focus_grid_light.9.png" focusFootprintBlendColor="#FFFFFF"
-          vertFocusAnimationStyle = "fixedFocus"
-          translation = "[0,80]"/>
-        <Label id="lNoItemsAvailable" text="No videos are available!" translation="[150,430]" width="1920" height="48" vertAlign="center" horizAlign="center" visible="false"/>
+            id="customMarkupGrid"
+            itemComponentName="CustomMarkupGridItem"
+            itemSize="[ 220, 318 ]"
+            itemSpacing="[ 45, 45 ]"
+            numColumns="5"
+            numRows="3" imageWellBitmapUri=""
+            drawFocusFeedback="true" focusBitmapUri="pkg:/images/focus_grid_light.9.png"
+            focusFootprintBlendColor="#FFFFFF"
+            vertFocusAnimationStyle="fixedFocus"
+            translation="[0,80]" />
+        <!-- <Label id="lNoItemsAvailable" text="No videos are available!" translation="[150,430]"
+        width="1920" height="48" vertAlign="center" horizAlign="center" visible="false"/> -->
     </children>
 </component>

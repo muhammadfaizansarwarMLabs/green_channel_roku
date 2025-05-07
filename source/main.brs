@@ -1,9 +1,9 @@
 ' Remove below if we want only Pure Screen Saver and Not as application as well'
-function Main(args as Dynamic)
+function Main(args as dynamic)
     showSGScreen(args)
 end function
 
-function showSGScreen(args = invalid as Dynamic) as Void
+function showSGScreen(args = invalid as dynamic) as void
     screen = CreateObject("roSGScreen")
     port = CreateObject("roMessagePort")
     screen.setMessagePort(port)
@@ -11,8 +11,7 @@ function showSGScreen(args = invalid as Dynamic) as Void
 
     InitGlobals(screen)
 
-
-    if args.contentId <> invalid AND args.mediaType <> invalid
+    if args.contentId <> invalid and args.mediaType <> invalid
         scene.DeeplinkingContentID = LCase(args.contentId)
         scene.DeeplinkingMediaType = LCase(args.mediaType)
         scene.deepLinkingLand = true
@@ -26,7 +25,7 @@ function showSGScreen(args = invalid as Dynamic) as Void
     while(true)
         msg = wait(0, port)
         msgType = type(msg)
-       
+
         if msgType = "roSGScreenEvent"
             if msg.isScreenClosed() then
                 return
@@ -34,7 +33,7 @@ function showSGScreen(args = invalid as Dynamic) as Void
         else if msgType = "roSGNodeEvent" then
             field = msg.getField()
             data = msg.getData()
-           
+
             if field = "exitChannel" and data = true then
                 END
             end if

@@ -1,47 +1,57 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<component name="SettingsView" extends="Group" >
-    <script type="text/brightscript" uri="pkg:/components/views/SettingsView.brs"/>
+<?xml version="1.0" encoding="utf-8"?>
+<component name="SettingsView" extends="Group">
+    <script type="text/brightscript" uri="pkg:/components/views/SettingsView.brs" />
 
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs" />
 
-    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs" />
 
     <interface>
-       <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true" onChange="onErrorMsgValueUpdated" /> -->
-         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
+        <!-- <field id="errorMsgValue" type="string" alias="errorMessage.text" alwaysNotify="true"
+        onChange="onErrorMsgValueUpdated" /> -->
+        <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
 
-         <!-- <function name="ShowHideTermsOfUseDialog"/>
+        <!-- <function name="ShowHideTermsOfUseDialog"/>
          <function name="ShowHidePrivacyPolicyDialog"/> -->
-         <function name="ShowHideLogoutConfirmationDialog"/>
+        <function name="ShowHideLogoutConfirmationDialog" />
     </interface>
 
     <children>
-          <Group id="mainSettingPageGrp">
-              <CustomLabelList id="SettingsLabellist" translation="[48,375]" labelSize="[445,50]" isBackgroundVisible="false" text_align="center" label_align="left" />
-              <LayoutGroup id="userDetailGrp" layoutDirection="vert"
-                  horizAlignment="left"
-                  itemSpacings="60"
-                  vertAlignment="center"
-                  translation = "[676,460]"
-                  visible ="true">
-                  <LayoutGroup layoutDirection="horiz" horizAlignment="left" itemSpacings="10" vertAlignment="center">
-                      <Label id="userNameLbl" text="User: " horizAlign="left" height="40" vertAlign="center"/>
-                      <Label id="userNameText" horizAlign="left" width="900" height="40" vertAlign="center"/>
-                  </LayoutGroup>
-                  <LayoutGroup layoutDirection="horiz" horizAlignment="left" itemSpacings="10" vertAlignment="center">
-                      <Label id="emailTextLbl" text="Email: " horizAlign="left" height="40" vertAlign="center"/>
-                      <Label id="emailText" horizAlign="left" width="900" height="40" vertAlign="center"/>
-                  </LayoutGroup>
-              </LayoutGroup>
-          </Group>
-          <Group id="mainScenePreloaderGroup" visible="false">
-              <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000"/>
-              <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start" clockwise="true" spinInterval="0.8"/>
-              <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center" width="1920"/>
-          </Group>
+        <Group id="mainSettingPageGrp">
+            <CustomLabelList id="SettingsLabellist" translation="[48,375]" labelSize="[445,50]"
+                isBackgroundVisible="false" text_align="center" label_align="left" />
+            <LayoutGroup id="userDetailGrp" layoutDirection="vert"
+                horizAlignment="left"
+                itemSpacings="60"
+                vertAlignment="center"
+                translation="[676,460]"
+                visible="true">
+                <LayoutGroup layoutDirection="horiz" horizAlignment="left" itemSpacings="10"
+                    vertAlignment="center">
+                    <Label id="userNameLbl" text="User: " horizAlign="left" height="40"
+                        vertAlign="center" />
+                    <Label id="userNameText" horizAlign="left" width="900" height="40"
+                        vertAlign="center" />
+                </LayoutGroup>
+                <LayoutGroup layoutDirection="horiz" horizAlignment="left" itemSpacings="10"
+                    vertAlignment="center">
+                    <Label id="emailTextLbl" text="Email: " horizAlign="left" height="40"
+                        vertAlign="center" />
+                    <Label id="emailText" horizAlign="left" width="900" height="40"
+                        vertAlign="center" />
+                </LayoutGroup>
+            </LayoutGroup>
+        </Group>
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000" />
+            <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start"
+                clockwise="true" spinInterval="0.8" />
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center"
+                width="1920" />
+        </Group>
     </children>
 </component>

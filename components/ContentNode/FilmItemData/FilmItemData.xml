@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <component name="FilmItemData" extends="ContentNode">
     <interface>
         <field id="id" type="integer" />
@@ -12,14 +12,19 @@
         <field id="award_url" type="string" />
         <field id="film_url" type="string" />
         <field id="trailer_url" type="string" />
- 
+        <field id="isFree" type="boolean" />
+        <field id="release_date" type="string" />
+        <field id="episode_number" type="string" />
+        <field id="language" type="string" />
+        <field id="season" type="string" />
+
         <field id="director_and_cast" type="string" />
         <field id="production_year" type="string" />
         <field id="duration" type="integer" />
         <field id="genre" type="array" />
-        <field id="isCarousel" type="boolean" value="false"/>
-        <field id="isFilm" type="boolean"/>
-        <field id="isEpisode" type="boolean" value="false"/>
-        <field id="selectionStatus" type="integer" value="2"/>
+        <field id="isCarousel" type="boolean" value="false" />
+        <field id="isFilm" type="boolean" />
+        <field id="isEpisode" type="boolean" value="false" />
+        <field id="selectionStatus" type="integer" value="2" />
     </interface>
 </component>

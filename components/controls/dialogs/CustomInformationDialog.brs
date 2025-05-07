@@ -5,7 +5,7 @@ sub init()
     m.InitConfigs = GlobalGet("InitConfigs")
     m.informationMainLabel = m.top.findNode("informationMainLabel")
     m.descriptionLabel = m.top.findNode("descriptionLabel")
-    m.top.observeField("focusedChild","OnFocusedChild")
+    m.top.observeField("focusedChild", "OnFocusedChild")
     SetupFonts()
     setupColor()
 end sub
@@ -14,6 +14,7 @@ end sub
 sub SetupFonts()
     m.informationMainLabel.font = m.fonts.NunitoExtrabold50
     m.descriptionLabel.font = m.fonts.NunitoRegular26
+
 end sub
 
 sub setupColor()
@@ -28,7 +29,7 @@ sub OnFocusedChild()
 end sub
 
 
-function onKeyEvent(key as String, press as Boolean) as Boolean
+function onKeyEvent(key as string, press as boolean) as boolean
     result = true
     if press then
         if key = "ok"
@@ -37,7 +38,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             result = true
         else if key = "back"
             if(m.top.id = "TermsOfUseDialog")
-                m.top.isBackPressed= true
+                m.top.isBackPressed = true
                 result = true
             else if(m.top.id = "PrivacyPolicyDialog")
                 m.top.isBackPressed = true

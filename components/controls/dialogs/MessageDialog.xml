@@ -1,50 +1,54 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <component name="MessageDialog" extends="Group" initialFocus="buttonGroup">
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"  />
-    <script type="text/brightscript" uri="pkg:/components/controls/dialogs/MessageDialog.brs"  />
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/components/controls/dialogs/MessageDialog.brs" />
     <interface>
-        <field id="selectedButton" type="string" alwaysNotify="true"/>
-        <field id="buttons" type="array"  alwaysNotify="true" onChange="buttons_Changed"/>
-        <field id="yPos" type="integer"/>
-        <field id="title" type="string" alias="header.text"/>
-        <field id="message" type="string" alias="message.text"/>
- 
-        <field id="OkButtonText" type="string"/>
-        <field id="YesButtonText" type="string"/>
-        <field id="NoButtonText" type="string"/>
+        <field id="selectedButton" type="string" alwaysNotify="true" />
+        <field id="buttons" type="array" alwaysNotify="true" onChange="buttons_Changed" />
+        <field id="yPos" type="integer" />
+        <field id="title" type="string" alias="header.text" />
+        <field id="message" type="string" alias="message.text" />
+
+        <field id="OkButtonText" type="string" />
+        <field id="YesButtonText" type="string" />
+        <field id="NoButtonText" type="string" />
     </interface>
     <children>
-      	<Group id="messageGrp" opacity = "1">
-        		<Rectangle id="rectBackground"
-        			translation = "[0,0]"
-        			width = "1920"
-        			height = "1080"
-        			opacity = "0">
-        		</Rectangle>
-                
-            
+        <Group id="messageGrp" opacity="1">
+            <Rectangle id="rectBackground"
+                translation="[0,0]"
+                width="1920"
+                height="1080"
+                opacity="0">
+            </Rectangle>
 
-            <Group id="contentGrp" opacity = "0">
-                <Label id="header" text = "Header" color="#FFEBEBEB" width="1920" translation="[0, 400]" vertAlign="center" horizAlign="center" />
-                <Label id="message" text = "Message" color="#FFEBEBEB" width="1700" translation="[110, 500]" wrap="true" maxLines="2" lineSpacing = "0" vertAlign="center" horizAlign="center" />
+
+            <Group id="contentGrp" opacity="0">
+                <Label id="header" text="Header" color="#FFEBEBEB" width="1920"
+                    translation="[0, 400]" vertAlign="center" horizAlign="center" />
+                <Label id="message" text="Message" color="#FFEBEBEB" width="1700"
+                    translation="[110, 500]" wrap="true" maxLines="2" lineSpacing="0"
+                    vertAlign="center" horizAlign="center" />
                 <ButtonGroup
-                  id="buttonGroup"
-                  layoutDirection="horiz"
-                  itemSpacings="25"
-                  default_focus_index="0">
+                    id="buttonGroup"
+                    layoutDirection="horiz"
+                    itemSpacings="25"
+                    default_focus_index="0">
 
-                  <!-- Buttons will be added runtime -->
+                    <!-- Buttons will be added runtime -->
                 </ButtonGroup>
             </Group>
-      	</Group>
+        </Group>
 
-        <SequentialAnimation id = "showAnimation">
-            <Animation duration = "0.1" easeFunction = "linear">
-                <FloatFieldInterpolator key= "[0, 0.3, 0.6, 1]" keyValue= "[ 0.3, 0.5, 0.7, 0.9]" fieldToInterp="rectBackground.opacity" />
+        <SequentialAnimation id="showAnimation">
+            <Animation duration="0.1" easeFunction="linear">
+                <FloatFieldInterpolator key="[0, 0.3, 0.6, 1]" keyValue="[ 0.3, 0.5, 0.7, 0.9]"
+                    fieldToInterp="rectBackground.opacity" />
             </Animation>
-            <Animation duration = "0.3" easeFunction = "linear">
-                <FloatFieldInterpolator key= "[0, 0.3, 0.6, 1]" keyValue= "[ 0.3, 0.5, 0.7, 1]" fieldToInterp="contentGrp.opacity" />
-      			</Animation>
+            <Animation duration="0.3" easeFunction="linear">
+                <FloatFieldInterpolator key="[0, 0.3, 0.6, 1]" keyValue="[ 0.3, 0.5, 0.7, 1]"
+                    fieldToInterp="contentGrp.opacity" />
+            </Animation>
         </SequentialAnimation>
     </children>
 </component>

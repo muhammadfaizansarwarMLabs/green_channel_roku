@@ -30,7 +30,7 @@ sub SetControls()
     m.filmYearLabel = m.top.findNode("filmYearLabel")
     m.filmTimeLabel = m.top.findNode("filmTimeLabel")
     m.filmSynopsysLabel = m.top.findNode("filmSynopsysLabel")
- 
+
     m.RowListDownAnimation = m.top.findNode("RowListDownAnimation")
     m.RowListUpAnimation = m.top.findNode("RowListUpAnimation")
     m.RowListDownCarouselAnimation = m.top.findNode("RowListDownCarouselAnimation")
@@ -50,20 +50,20 @@ end sub
 
 
 sub SetObservers()
-    m.videoRowlistControl.observeField("focusedChild","OnRowlistFocusChanged")
+    m.videoRowlistControl.observeField("focusedChild", "OnRowlistFocusChanged")
     m.VideoRowListControl.observeField("selectedRowItem", "HomeViewRowList_OnVideoClickedInRow")
     m.VideoRowListControl.observeField("focusedRowPosition", "HomeViewRowList_OnRowIndexChange")
     m.VideoRowListControl.observeField("focusedRowItem", "HomeViewRowList_OnFocusedItemChange")
 
     m.VideoMarkupGridControl.observeField("focusedGridItem", "HomeViewGridList_OnFocusedItemChange")
     m.VideoMarkupGridControl.observeField("selectedGridItem", "HomeViewGridList_OnSelectedItemChange")
-    m.customMarkupGrid.observeField("focusedChild","OnGridlistFocusChanged")
+    m.customMarkupGrid.observeField("focusedChild", "OnGridlistFocusChanged")
 
     m.VideoCarouselControl.observeField("selectedRowItem", "HomeViewCarousel_OnVideoClickedInRow")
 
-    m.dropDownGrp.observeField("focusedChild","OnDropDownFocusChange")
+    m.dropDownGrp.observeField("focusedChild", "OnDropDownFocusChange")
 
-    m.top.observeField("focusedChild","OnFocusedChild")
+    m.top.observeField("focusedChild", "OnFocusedChild")
 end sub
 
 sub HomeViewCarousel_OnVideoClickedInRow()
@@ -71,35 +71,35 @@ sub HomeViewCarousel_OnVideoClickedInRow()
     CheckAndOpenDetailViewCarousel(filmDetail.id)
 end sub
 
-sub CheckAndOpenDetailViewCarousel( id as dynamic)
+sub CheckAndOpenDetailViewCarousel(id as dynamic)
     if(m.filmsData <> invalid)
-            resultArray = []
-                ' Iterate over the films data and build resultArray with key and value'
-                for each key in m.filmsData
-                    film = m.filmsData[key]
-                    film.order = key
-                    resultArray.Push(film)
-                end for
+        resultArray = []
+        ' Iterate over the films data and build resultArray with key and value'
+        for each key in m.filmsData
+            film = m.filmsData[key]
+            film.order = key
+            resultArray.Push(film)
+        end for
 
         for each film in resultArray
             if(film.id.ToStr() = id.ToStr())
                 filmDetail = {
-                    id : film.id,
+                    id: film.id,
                     title: film.name,
                     poster_url: film.thumbnail_url,
-                    sku:film.sku,
+                    sku: film.sku,
                     synopsis: film.synopsis,
                     production_year: film.release_date,
-                    duration : film.runtime,
-                    film_url : film.film_location,
-                    trailer_url : film.trailer_location,
-                    director_and_cast : film.director_and_cast,
-                    genre : film.genre,
-                    award_url : film.award_url,
-                    isFilm : true
- 
+                    duration: film.runtime,
+                    film_url: film.film_location,
+                    trailer_url: film.trailer_location,
+                    director_and_cast: film.director_and_cast,
+                    genre: film.genre,
+                    award_url: film.award_url,
+                    isFilm: true
+
                 }
-                 m.Scene.callFunc("ShowDetailView",filmDetail,false)
+                m.Scene.callFunc("ShowDetailView", filmDetail, false)
             end if
         end for
     end if
@@ -114,7 +114,7 @@ sub OnDropDownFocusChange()
 end sub
 
 sub OnRowlistFocusChanged()
-     if((m.videoRowlistControl.hasFocus() or m.videoRowlistControl.IsInFocusChain()) and m.rowListAnim)
+    if((m.videoRowlistControl.hasFocus() or m.videoRowlistControl.IsInFocusChain()) and m.rowListAnim)
         ShowFilmDetails()
         m.Scene.callFunc("hideTopBar")
         m.filmDetailGrp.visible = true
@@ -134,24 +134,24 @@ end sub
 sub ShowFilmDetails()
     if(m.carouselData <> invalid and m.VideoCarouselControl.visible = true)
         if m.RowListUpCarouselAnimation.control = "start"
-              m.RowListUpCarouselAnimation.control = "stop"
+            m.RowListUpCarouselAnimation.control = "stop"
         end if
         m.RowListDownCarouselAnimation.control = "start"
     else if(m.VideoMarkupGridControl.visible = true)
         if m.GridListUpCarouselAnimation.control = "start"
-              m.GridListUpCarouselAnimation.control = "stop"
+            m.GridListUpCarouselAnimation.control = "stop"
         end if
         m.GridListDownCarouselAnimation.control = "start"
     else
         if m.RowListUpAnimation.control = "start"
-              m.RowListUpAnimation.control = "stop"
+            m.RowListUpAnimation.control = "stop"
         end if
         m.RowListDownAnimation.control = "start"
     end if
 end sub
 
 sub HideFilmDetails()
-    if(m.carouselData <> invalid and m.VideoCarouselControl.visible = true )
+    if(m.carouselData <> invalid and m.VideoCarouselControl.visible = true)
         if m.RowListDownCarouselAnimation.control = "start"
             m.RowListDownCarouselAnimation.control = "stop"
         end if
@@ -159,7 +159,7 @@ sub HideFilmDetails()
         m.filmDetailGrp.visible = false
     else if(m.VideoMarkupGridControl.visible = true)
         if m.GridListDownCarouselAnimation.control = "start"
-              m.GridListDownCarouselAnimation.control = "stop"
+            m.GridListDownCarouselAnimation.control = "stop"
         end if
         m.GridListUpCarouselAnimation.control = "start"
     else
@@ -189,23 +189,23 @@ end sub
 
 sub HomeViewRowList_OnVideoClickedInRow()
     filmDetail = m.videoRowlistControl.selectedRowItem
-    m.Scene.callFunc("ShowDetailView",filmDetail,false)
+    m.Scene.callFunc("ShowDetailView", filmDetail, false)
 end sub
 
 sub HomeViewGridList_OnFocusedItemChange()
     filmDetail = m.VideoMarkupGridControl.focusedGridItem
- 
+
     m.filmTitleLabel.text = UCase(filmDetail.title.ToStr())
     m.filmYearLabel.text = filmDetail.production_year
     m.filmTimeLabel.text = filmDetail.duration.ToStr() + " mins"
- 
+
     m.filmSynopsysLabel.text = filmDetail.synopsis
 end sub
 
 sub HomeViewGridList_OnSelectedItemChange()
     filmDetail = m.VideoMarkupGridControl.selectedGridItem
- 
-    m.Scene.callFunc("ShowDetailView",filmDetail,false)
+
+    m.Scene.callFunc("ShowDetailView", filmDetail, false)
 end sub
 
 sub getFilmsDataAPI()
@@ -219,13 +219,13 @@ sub OnGetFilmsAPIResponse(event as dynamic)
     ShowHideLoader(false)
     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
+    if response.ok = true and response.data <> invalid
         drmProxy = response.data.drm_proxy
         if (drmProxy <> invalid)
             GlobalSet("drmProxy", drmProxy)
         end if
         m.filmsData = response.data.data
-          showFilmsData()
+        showFilmsData()
 
     end if
 
@@ -243,15 +243,15 @@ end sub
 sub OnGetCategoriesAPIResponse(event as dynamic)
     response = event.getData()
 
-    if response.ok = true AND response.data <> invalid
+    if response.ok = true and response.data <> invalid
         m.categories = response.data.data
         getCarouselAPI()
- 
+
     else
 
     end if
-      m.getCategoriesData = invalid
- end sub
+    m.getCategoriesData = invalid
+end sub
 
 sub getCarouselAPI()
     m.getCarouselData = CreateObject("roSGNode", "ContentServiceAction")
@@ -262,10 +262,10 @@ end sub
 
 sub OnGetCarouselAPIResponse(event as dynamic)
     response = event.getData()
-  
 
 
-    if response.ok = true AND response.data <> invalid
+
+    if response.ok = true and response.data <> invalid
         m.carouselData = response.data.data
         showCarouselData()
     end if
@@ -273,22 +273,22 @@ sub OnGetCarouselAPIResponse(event as dynamic)
     m.getCarouselData = invalid
 end sub
 
-function notContains(arr as Object, value as String) as Boolean
-if arr <> invalid or arr <> "roInvalid" then
-    for each entry in arr
-        if entry = value
-            return false
-        end if
-    end for
-end if
+function notContains(arr as object, value as string) as boolean
+    if arr <> invalid or arr <> "roInvalid" then
+        for each entry in arr
+            if entry = value
+                return false
+            end if
+        end for
+    end if
     return true
 
 end function
 
 sub showCarouselData()
-    if(m.carouselData <> invalid )
+    if(m.carouselData <> invalid)
         filmsDataCategoryWise = []
-        carouselItems = { "title" : "carousel", "films" : m.carouselData }
+        carouselItems = { "title": "carousel", "films": m.carouselData }
         filmsDataCategoryWise.push(carouselItems)
         m.VideoCarouselControl.content = filmsDataCategoryWise
         SetFocus(m.VideoCarouselControl)
@@ -308,7 +308,7 @@ sub showFilmsData()
             for each filmItem in m.filmsData.items()
                 film = filmItem.value
 
-                if(NOT(notContains(film.genre, category)))
+                if(not(notContains(film.genre, category)))
                     categoryFilms.push(film)
                 end if
 
@@ -321,7 +321,7 @@ sub showFilmsData()
                     deepLinkingFilmDetail.synopsis = film.synopsis
                     ' deepLinkingFilmDetail.award_url = film.award_url
                     deepLinkingFilmDetail.film_url = film.film_location
-                    deepLinkingFilmDetail.sku=film.sku
+                    deepLinkingFilmDetail.sku = film.sku
                     ' deepLinkingFilmDetail.director_and_cast = film.director_and_cast
                     deepLinkingFilmDetail.production_year = film.release_date
                     deepLinkingFilmDetail.duration = film.runtime
@@ -331,8 +331,8 @@ sub showFilmsData()
             end for
 
             if(categoryFilms <> invalid and categoryFilms.Count() > 0)
-                categoryData = { "title" : category, "films" : categoryFilms }
-                 filmsDataCategoryWise.push(categoryData)
+                categoryData = { "title": category, "films": categoryFilms }
+                filmsDataCategoryWise.push(categoryData)
             end if
         end for
     end if
@@ -341,19 +341,19 @@ sub showFilmsData()
 
     if(m.carouselData = invalid)
         m.VideoCarouselControl.visible = false
-        m.videoRowlistControl.translation="[48,140]"
+        m.videoRowlistControl.translation = "[48,140]"
         SetFocus(m.videoRowlistControl)
     else
         m.VideoCarouselControl.visible = true
-        m.videoRowlistControl.translation="[48,800]"
+        m.videoRowlistControl.translation = "[48,800]"
     end if
 
     m.VideoMarkupGridControl.visible = false
     m.videoRowlistControl.visible = true
 
     if(deepLinkingFilmDetail <> invalid)
-        m.Scene.callFunc("ShowDetailView",deepLinkingFilmDetail,false)
-        if(m.Scene.DeeplinkingMediaType ="series")
+        m.Scene.callFunc("ShowDetailView", deepLinkingFilmDetail, false)
+        if(m.Scene.DeeplinkingMediaType = "series") or (m.Scene.DeeplinkingMediaType = "movie")
             m.Scene.DeeplinkingMediaType = ""
             m.Scene.DeeplinkingContentID = ""
         end if
@@ -369,22 +369,21 @@ sub showFilmsCategoryWise(selectedCategory as string)
         filmsCategoryWise = []
 
         resultArray = []
-                
-                ' Iterate over the films data and build resultArray with key and value'
-                for each key in m.filmsData
-                    film = m.filmsData[key]
-                    film.order = key
-                    resultArray.Push(film)
-                end for
+
+        for each key in m.filmsData
+            film = m.filmsData[key]
+            film.order = key
+            resultArray.Push(film)
+        end for
 
         for each film in resultArray
-            if(NOT(notContains(film.genre,selectedCategory)))
+            if(not(notContains(film.genre, selectedCategory)))
 
                 filmsCategoryWise.push(film)
             end if
         end for
-        filmsData = { "title" : selectedCategory, "series" : filmsCategoryWise, "page" : "films" }
- 
+        filmsData = { "title": selectedCategory, "series": filmsCategoryWise, "page": "films" }
+
         m.VideoMarkupGridControl.gridContent = filmsData
         m.videoRowlistControl.visible = false
         m.VideoCarouselControl.visible = false
@@ -447,8 +446,8 @@ sub ShowHideLoader(isShow as boolean, message = "" as string, isCenter = false a
     m.mainScenePreloaderLbl.text = message
 
     if (isCenter = true)
-        m.mainScenePreloader.translation="[880, 540]"
-        m.mainScenePreloaderLbl.translation="[0, 600]"
+        m.mainScenePreloader.translation = "[880, 540]"
+        m.mainScenePreloaderLbl.translation = "[0, 600]"
     end if
 end sub
 
@@ -456,16 +455,16 @@ sub showLabelList()
     labelListData = []
     labelListData.push("ALL")
     for each label in m.categories
-        if(NOT(label = "Series"))
+        if(not(label = "Series"))
             labelListData.push(label)
         end if
     end for
 
     labelData = {
-        "result" : labelListData
-        "page" : "home"
+        "result": labelListData
+        "page": "home"
     }
-    m.Scene.callFunc("openLabelList",labelData)
+    m.Scene.callFunc("openLabelList", labelData)
 end sub
 
 sub OnFocusedChild()
@@ -479,7 +478,7 @@ sub OnFocusedChild()
 end sub
 
 
-function onKeyEvent(key as String, press as Boolean) as Boolean
+function onKeyEvent(key as string, press as boolean) as boolean
     result = false
     if press then
 

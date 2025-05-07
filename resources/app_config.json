@@ -1,39 +1,43 @@
 {
-    "IsProductionRelease" : true,
-     "baseUrlDev":"https://dev-cms.thegreenchannel.tv/",
-    "baseUrlProd":"https://cms.thegreenchannel.tv/",
+  "IsProductionRelease": true,
+  "baseUrlDev": "https://dev-cms.thegreenchannel.tv/",
+  "baseUrlProd": "https://cms.thegreenchannel.tv/",
 
-    "apiKeyProd": "49fea825d63188d87b8f3ee0d961482a",
-    "apiKeyDev":  "49fea825d63188d87b8f3ee0d961482a",
-    "IAPIDProd" : "com.thegreenchannel.roku.monthly",
-    "IAPIDDev" : "com.thegreenchannel.rokumonthly.test",
+  "apiKeyProd": "49fea825d63188d87b8f3ee0d961482a",
+  "apiKeyDev": "49fea825d63188d87b8f3ee0d961482a",
+  "IAPIDProd": "com.thegreenchannel.roku.monthly",
+  "IAPIDDev": "com.thegreenchannel.rokumonthly.test",
 
-    "videoInterval" : 10,
+  "videoInterval": 10,
 
-    "MenuItems": [{
-        "menuId": "home",
-        "title": "HOME",
-        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
-        "normalIcon": "",
-        "component": "HomeView"
-      },{
-        "menuId": "series",
-        "title": "SERIES",
-        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
-        "normalIcon": "",
-        "component": "SeriesView"
-      },{
-        "menuId": "movies",
-        "title": "MOVIES",
-        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
-        "normalIcon": "",
-        "component": "MoviesView"
-      },{
-        "menuId": "settings",
-        "title": "SETTINGS",
-        "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
-        "normalIcon": "",
-        "component": "SettingsView"
-      }
-    ]
+  "MenuItems": [
+    {
+      "menuId": "home",
+      "title": "HOME",
+      "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+      "normalIcon": "",
+      "component": "HomeView"
+    },
+    {
+      "menuId": "series",
+      "title": "SERIES",
+      "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+      "normalIcon": "",
+      "component": "SeriesView"
+    },
+    {
+      "menuId": "movies",
+      "title": "MOVIES",
+      "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+      "normalIcon": "",
+      "component": "MoviesView"
+    },
+    {
+      "menuId": "settings",
+      "title": "SETTINGS",
+      "selectedIcon": "pkg:/images/9pwhite_$$RES$$.9.png",
+      "normalIcon": "",
+      "component": "SettingsView"
+    }
+  ]
 }

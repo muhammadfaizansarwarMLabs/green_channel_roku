@@ -1,4 +1,4 @@
-Function init()
+function init()
     m.theme = GlobalGet("Theme")
     m.fonts = GlobalGet("Fonts")
     m.InitConfigs = GlobalGet("InitConfigs")
@@ -12,11 +12,11 @@ Function init()
 
     m.top.observeField("focusedChild", "VideoRowList_FocusedChild")
 
-    m.rlVideoRowList.focusBitmapUri="pkg:/images/focus_grid_light.9.png"
+    m.rlVideoRowList.focusBitmapUri = "pkg:/images/focus_grid_light.9.png"
 
     setupColor()
     setupFonts()
-End Function
+end function
 
 sub setupColor()
     m.rlVideoRowList.focusBitmapBlendColor = m.theme.PrimaryAccentColor
@@ -37,11 +37,11 @@ function OnRowListDataReceived()
         m.rlVideoRowList.content = invalid
     end if
 
-    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
-      all_content = createObject("roSGNode", "ContentNode")
+    if m.rlVideoRowList.content = invalid or m.rlVideoRowList.content.count() = 0 then
+        all_content = createObject("roSGNode", "ContentNode")
     else
-      all_content = m.rlVideoRowList.content
-     end if
+        all_content = m.rlVideoRowList.content
+    end if
 
     for each categoryData in categoryItemData
         if(categoryData.title = "carousel")
@@ -50,8 +50,8 @@ function OnRowListDataReceived()
             categoryItem.title = ""
             m.rlVideoRowList.itemSize = "[1920, 551]"
             m.rlVideoRowList.rowItemSize = "[[981,551]]"
-            m.rlVideoRowList.rowHeights="[551]"
-            m.rlVideoRowList.focusXOffset="[469]"
+            m.rlVideoRowList.rowHeights = "[551]"
+            m.rlVideoRowList.focusXOffset = "[469]"
             for each item in categoryData.films
                 FilmItemData = CreateObject("roSGNode", "FilmItemData")
                 FilmItemData.id = item.id
@@ -63,14 +63,14 @@ function OnRowListDataReceived()
                 FilmItemData.credits = item.credits
                 FilmItemData.isCarousel = true
                 categoryItem.appendChild(FilmItemData)
-             end for             
+            end for
         else
-             categoryItem = all_content.CreateChild("ContentNode")
+            categoryItem = all_content.CreateChild("ContentNode")
             categoryItem.id = categoryData.title
             m.rlVideoRowList.itemSize = "[1870, 318]"
             m.rlVideoRowList.rowItemSize = "[[220, 318]]"
-            m.rlVideoRowList.rowHeights="[318]"
-            m.rlVideoRowList.focusXOffset="[0]"
+            m.rlVideoRowList.rowHeights = "[318]"
+            m.rlVideoRowList.focusXOffset = "[0]"
             categoryItem.title = UCase(categoryData.title.ToStr())
             for each item in categoryData.films
                 FilmItemData = CreateObject("roSGNode", "FilmItemData")
@@ -90,45 +90,46 @@ function OnRowListDataReceived()
                 FilmItemData.isFilm = true
                 categoryItem.appendChild(FilmItemData)
             end for
-         end if
+        end if
     end for
 
-    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
-      m.rlVideoRowList.content = all_content
+    if m.rlVideoRowList.content = invalid or m.rlVideoRowList.content.count() = 0 then
+        m.rlVideoRowList.content = all_content
 
-       if(categoryItemData <> invalid and categoryItemData.Count() > 0 and categoryItemData[0].title = "carousel")
-          if(m.rlVideoRowList.content.count() > 2)
-              m.rlVideoRowList.jumpToRowItem="[0,2]"
-          else
-              m.rlVideoRowList.jumpToRowItem="[0,0]"
-          end if
-      end if
+        if(categoryItemData <> invalid and categoryItemData.Count() > 0 and categoryItemData[0].title = "carousel")
+            if(m.rlVideoRowList.content.count() > 2)
+                m.rlVideoRowList.jumpToRowItem = "[0,2]"
+            else
+                m.rlVideoRowList.jumpToRowItem = "[0,0]"
+            end if
+        end if
     end if
 
-     
+
 end function
 
 function OnRowListSeasonDataReceived()
-    seasonItemData = m.top.seasonContent
-    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
-      all_content = createObject("roSGNode", "ContentNode")
+
+    seasonData = m.top.seasonContent
+    if m.rlVideoRowList.content = invalid or m.rlVideoRowList.content.count() = 0 then
+        all_content = createObject("roSGNode", "ContentNode")
     else
-      all_content = m.rlVideoRowList.content
+        all_content = m.rlVideoRowList.content
     end if
     categoryItem = all_content.CreateChild("ContentNode")
     categoryItem.id = "seasons"
     categoryItem.title = ""
     m.rlVideoRowList.itemSize = "[1920, 70]"
     m.rlVideoRowList.rowItemSize = "[[190, 60]]"
-    m.rlVideoRowList.rowHeights="[70]"
+    m.rlVideoRowList.rowHeights = "[70]"
     m.rlVideoRowList.itemComponentName = "SeasonRowListItem"
-    m.rlVideoRowList.focusXOffset="[10]"
+    m.rlVideoRowList.focusXOffset = "[10]"
     firstTime = true
-    for each item in seasonItemData
+    for each item in seasonData
         SeasonItemData = CreateObject("roSGNode", "SeasonItemData")
-        SeasonItemData.seasonName = "Season "+item.season
+        SeasonItemData.seasonName = "Season " + item.toStr()
         SeasonItemData.isFilm = false
-        SeasonItemData.episodes = item.episodes[0]
+        ' SeasonItemData.episodes = 1
 
         if(firstTime = true)
             SeasonItemData.isSelected = true
@@ -137,30 +138,33 @@ function OnRowListSeasonDataReceived()
             SeasonItemData.isSelected = false
         end if
         categoryItem.appendChild(SeasonItemData)
-     end for
-    if m.rlVideoRowList.content = invalid or  m.rlVideoRowList.content.count() = 0 then
+    end for
+    if m.rlVideoRowList.content = invalid or m.rlVideoRowList.content.count() = 0 then
         m.rlVideoRowList.content = all_content
     end if
- 
+
+end function
+
+
+function OnEpisodesShow()
 end function
 
 function OnRowListEpisodesDataReceived()
     episodesItemData = m.top.episodesContent
-
     all_content = createObject("roSGNode", "ContentNode")
     categoryItem = all_content.CreateChild("ContentNode")
     categoryItem.id = "episodes"
     categoryItem.title = ""
     m.rlVideoRowList.itemSize = "[1820, 620]"
     m.rlVideoRowList.rowItemSize = "[[470, 600]]"
-    m.rlVideoRowList.rowHeights="[600]"
+    m.rlVideoRowList.rowHeights = "[600]"
     m.rlVideoRowList.itemComponentName = "EpisodesRowListItem"
-    m.rlVideoRowList.focusXOffset="[0]"
+    m.rlVideoRowList.focusXOffset = "[0]"
     for each item in episodesItemData
-
         EpisodesItemData = CreateObject("roSGNode", "FilmItemData")
         EpisodesItemData.id = item.id
         EpisodesItemData.film_url = item.feature_location
+
         EpisodesItemData.duration = item.runtime
         EpisodesItemData.title = item.title
         EpisodesItemData.synopsis = item.synopsis
@@ -184,25 +188,23 @@ end sub
 sub RlItems_RowItemFocused(event as object)
 
     data = event.GetData()
- 
     childRow = m.rlVideoRowList.content.getChild(data[0])
     childNode = childRow.getChild(data[1])
-     position = [data[0], data[1], childRow.id]
+    position = [data[0], data[1], childRow.id]
     m.top.focusPosition = position
     m.top.focusedRowPosition = data[0]
 
-
     if (childNode <> invalid)
         if(childNode.isFilm = true)
- 
+
             m.top.focusedRowItem = {
-              id : childNode.id,
-              sku:childNode.sku,
-              title: childNode.title,
-              poster_url: childNode.poster_url,
-              synopsis: childNode.synopsis,
-              production_year: childNode.production_year,
-              duration : childNode.duration,
+                id: childNode.id,
+                sku: childNode.sku,
+                title: childNode.title,
+                poster_url: childNode.poster_url,
+                synopsis: childNode.synopsis,
+                production_year: childNode.production_year,
+                duration: childNode.duration,
 
             }
         end if
@@ -211,30 +213,29 @@ end sub
 
 sub RlItems_RowItemSelected(event as object)
     data = event.GetData()
-
     childRow = m.rlVideoRowList.content.getChild(data[0])
     childNode = childRow.getChild(data[1])
 
     if (childNode <> invalid)
         if(childNode.isFilm = true)
             m.top.selectedRowItem = {
-            id : childNode.id,
-              sku:childNode.sku,
+                id: childNode.id,
+                sku: childNode.sku,
 
-            title: childNode.title,
-            poster_url: childNode.poster_url,
-            synopsis: childNode.synopsis,
-            production_year: childNode.production_year,
-            duration : childNode.duration,
-            film_url : childNode.film_url,
-            credits : childNode.credits,
+                title: childNode.title,
+                poster_url: childNode.poster_url,
+                synopsis: childNode.synopsis,
+                production_year: childNode.production_year,
+                duration: childNode.duration,
+                film_url: childNode.film_url,
+                credits: childNode.credits,
 
-            trailer_url : childNode.trailer_url,
-            director_and_cast : childNode.director_and_cast,
-            genres : childNode.genres,
-            award_url : childNode.award_url,
-            isFilm : childNode.isFilm,
-            isEpisode : childNode.isEpisode
+                trailer_url: childNode.trailer_url,
+                director_and_cast: childNode.director_and_cast,
+                genres: childNode.genres,
+                award_url: childNode.award_url,
+                isFilm: childNode.isFilm,
+                isEpisode: childNode.isEpisode
             }
         else
             if(childNode.isCarousel <> true)
@@ -244,42 +245,42 @@ sub RlItems_RowItemSelected(event as object)
                         seasonName: childNode.seasonName,
                         episodes: childNode.episodes,
                         isFilm: childNode.isFilm,
-                        isEpisode : childNode.isEpisode
+                        isEpisode: childNode.isEpisode
                     }
                 else
                     m.top.selectedRowItem = {
-                        id : childNode.id,
-                         sku:childNode.sku,
+                        id: childNode.id,
+                        sku: childNode.sku,
 
                         title: childNode.title,
                         poster_url: childNode.poster_url,
                         synopsis: childNode.synopsis,
-                        duration : childNode.duration,
-                        film_url : childNode.film_url,
-                        credits : childNode.credits,
+                        duration: childNode.duration,
+                        film_url: childNode.film_url,
+                        credits: childNode.credits,
 
-                        director_and_cast : childNode.director_and_cast,
-                        isFilm : childNode.isFilm,
-                        isEpisode : childNode.isEpisode
+                        director_and_cast: childNode.director_and_cast,
+                        isFilm: childNode.isFilm,
+                        isEpisode: childNode.isEpisode
                     }
                 end if
             else
-            m.top.selectedRowItem = {
-                id : childNode.id,
-                sku:childNode.sku,
-                title : childNode.title,
-                poster_url : childNode.poster_url,
-                isEpisode : childNode.isEpisode
-            }
+                m.top.selectedRowItem = {
+                    id: childNode.id,
+                    sku: childNode.sku,
+                    title: childNode.title,
+                    poster_url: childNode.poster_url,
+                    isEpisode: childNode.isEpisode
+                }
             end if
         end if
     end if
 end sub
 
-sub SelectSeasonId(selectedOptionMenuId as String)
+sub SelectSeasonId(selectedOptionMenuId as string)
     for index = 0 to m.rlVideoRowList.content.getChildCount() - 1
         child = m.rlVideoRowList.content.getChild(index)
-        for i=0 to child.getChildCount() - 1
+        for i = 0 to child.getChildCount() - 1
             childOfChild = child.getChild(i)
             if childOfChild.seasonName = selectedOptionMenuId
                 childOfChild.isselected = true

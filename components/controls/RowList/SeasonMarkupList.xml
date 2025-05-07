@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="SeasonMarkupList" extends="MarkupList">
+
+    <interface>
+        <field id="seasonContent" type="array" alwaysNotify="true"
+            onChange="OnRowListSeasonDataReceived" />
+
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="SeasonMarkupList.brs" />
+
+</component>

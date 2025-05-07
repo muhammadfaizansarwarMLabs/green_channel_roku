@@ -1,18 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<component name="ContentServiceAction" extends="Task" xsi:noNamespaceSchemaLocation="https://devtools.web.roku.com/schema/RokuSceneGraph.xsd">
-  <script type="text/brightscript" uri="ContentServiceAction.brs"/>
+<component name="ContentServiceAction" extends="Task"
+  xsi:noNamespaceSchemaLocation="https://devtools.web.roku.com/schema/RokuSceneGraph.xsd">
+  <script type="text/brightscript" uri="ContentServiceAction.brs" />
 
-  <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/services/Base_Requests.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/services/ContentService.brs"/>
+  <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+  <script type="text/brightscript" uri="pkg:/source/services/Base_Requests.brs" />
+  <script type="text/brightscript" uri="pkg:/source/services/ContentService.brs" />
 
   <interface>
-    <field id="film_id" type="integer"/>
-    <field id="series_id" type="integer"/>
-
-    <field id="position_seconds" type="integer"/>
-    <field id="result" type="assocarray"/>
-    <field id="resultData" type="array"/>
+    <field id="film_id" type="integer" />
+    <field id="series_id" type="integer" />
+    <field id="seasonNo" type="integer" />
+    <field id="episodeNo" type="integer" />
+    <field id="duration" type="integer" />
+    <field id="content_type" type="string" />
+    <field id="sku" type="integer" />
+    <field id="sessionId" type="string" />
+    <field id="watchedSecond" type="integer" />
+    <field id="position" type="integer" />
+    <field id="position_seconds" type="integer" />
+    <field id="result" type="assocarray" />
+    <field id="resultData" type="array" />
   </interface>
 </component>

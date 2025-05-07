@@ -106,6 +106,7 @@ end sub
 sub on_buserNameBtn_button_pressed()
     m.stateOfKeyboard = "username"
     userNameText = m.top.userName
+
     ShowDialogKeyboard(userNameText, "username")
 end sub
 
@@ -184,7 +185,6 @@ sub CallSignInWithPassword(username as string, password as string)
     m.signInWithPassword = CreateObject("roSGNode", "UserServiceAction")
     m.signInWithPassword.username = username
     m.signInWithPassword.password = password
-
     m.signInWithPassword.functionName = "LoginUser"
     m.signInWithPassword.ObserveField("result", "OnSignInWithPasswordAPIResponse")
     m.signInWithPassword.control = "RUN"
@@ -280,7 +280,7 @@ sub ShowHideErrorDialog()
         m.informationHeader = m.ErrorDialog.findNode("informationMainLabel")
         m.informationText = m.ErrorDialog.findNode("descriptionLabel")
         m.informationHeader.text = "LOG IN ERROR"
-        m.informationText.text = "The email address and or password  you have provided is invalid. Please check your credetials and try again"
+        m.informationText.text = "The email address or password you have provided is invalid. Please check your credentials and try again."
 
         m.top.appendChild(m.ErrorDialog)
         m.ErrorDialog.setFocus(true)

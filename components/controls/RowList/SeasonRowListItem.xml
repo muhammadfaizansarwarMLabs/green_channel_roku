@@ -1,24 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component name="SeasonRowListItem" extends="Group">
-    <script type="text/brightscript" uri="pkg:/components/controls/RowList/SeasonRowListItem.brs"/>
+    <script type="text/brightscript" uri="pkg:/components/controls/RowList/SeasonRowListItem.brs" />
 
-    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs" />
 
     <interface>
-        <field id="width" type="float" onChange="onSizeChange"/>
-        <field id="height" type="float" onChange="onSizeChange"/>
-        <field id="itemContent" type="node" onChange="OnContentChange"/>
+        <field id="width" type="float" onChange="onSizeChange" />
+        <field id="height" type="float" onChange="onSizeChange" />
+        <field id="itemContent" type="node" onChange="OnContentChange" />
 
-        <field id="focusPercent" type="float" onChange="FocusPercent_Changed" alwaysNotify="false"/>
-        <field id="lastFocusPercent" type="float" alwaysNotify="false"/>
-        <field id="itemHasFocus" type="boolean" onChange="ItemHasFocus_Changed" alwaysNotify="false"/>
-        <field id="gridHasFocus" type="boolean" onChange="ParentHasFocus_Changed" alwaysNotify="false"/>
+        <field id="focusPercent" type="float" onChange="FocusPercent_Changed" alwaysNotify="false" />
+        <field id="lastFocusPercent" type="float" alwaysNotify="false" />
+        <field id="itemHasFocus" type="boolean" onChange="ItemHasFocus_Changed" alwaysNotify="false" />
+        <field id="gridHasFocus" type="boolean" onChange="ParentHasFocus_Changed"
+            alwaysNotify="false" />
     </interface>
 
     <children>
-        <Poster id="iconSelected" width="190" height="60" translation="[0,0]" uri="pkg:/images/9pwhite_$$RES$$.9.png" visible="false"/>
-        <Label id="lTitle" translation="[0,0]" width="190" height="60" horizAlign="center" vertAlign="center"/>
+        <Poster id="iconSelected" width="190" height="60" translation="[0,0]"
+            uri="pkg:/images/9pwhite_$$RES$$.9.png" visible="false" />
+        <Label id="lTitle" translation="[0,0]" width="190" height="60" horizAlign="center"
+            vertAlign="center" />
     </children>
 </component>

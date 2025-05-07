@@ -13,7 +13,7 @@ sub init()
 
 end sub
 
-sub OnImageLoad(event as Object)
+sub OnImageLoad(event as object)
     status = event.GetData()
     if event.GetData() = "ready" then
         m.pMovieImage.visible = true
@@ -28,6 +28,6 @@ end sub
 
 sub ItemContent_Changed()
     itemcontent = m.top.itemContent
-     m.slPosterTitle.text = itemContent.title
+    '  m.slPosterTitle.text = itemContent.title
     m.pMovieImage.uri = itemContent.poster_url
 end sub

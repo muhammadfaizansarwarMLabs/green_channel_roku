@@ -1,3 +1,4 @@
+
 sub init()
     m.InitConfigs = GlobalGet("InitConfigs")
 
@@ -9,8 +10,13 @@ sub init()
     m.videoPlayer = m.top.findNode("videoPlayer")
     m.videoPlayer.observeField("state", "OnVideoPlayerStatusChange")
 
+    m.totalWatchedSeconds = 0 ' Track total watched seconds
+    m.timerInterval = 60 ' Timer interval in seconds
+    m.timerElapsedTime = 0 ' Initialize elapsed time to 0
+    m.isTimerRunning = false ' Track if the timer is running
 
     m.lastPlayError = false
+    m.isPlaybackStarted = false
 
     m.ViewStackManager = CreateViewStackManager()
     m.RegistryManager = CreateRegistryManager()
@@ -21,7 +27,7 @@ sub init()
 end sub
 
 sub SetupFonts()
-
+    ' Your font setup code here
 end sub
 
 sub SetupColor()
@@ -31,32 +37,22 @@ sub SetupColor()
 end sub
 
 sub SetupAlignmentCenter()
-
+    ' Your alignment setup code here
 end sub
 
 sub onVisibleChange(event as object)
     if m.top.visible = true then
         m.headers = invalid
-        m.videoPlayer.observeField("position","OnVideoPositionChanged")
+        m.videoPlayer.observeField("position", "OnVideoPositionChanged")
         videoUrl = m.top.videoUrl
-        ' PRINT "WHAT IS VIDEO URL..≥.........../..,", videoUrl
         SetupVideo(videoUrl)
-        ' if(m.top.film_id_play <> 0)
-        '     getVideoPositionAPI(m.top.film_id_play)
-        ' else
-        '     PlayVideo(0)
-        ' end if
-        ' TODO:::::  abi mn yaha pay 0 set kia he k jab b video play ho 0sec sy play ho kal kop jab video player ki api chali to isko dynamic krna pr skta HexToAscii.addFields.addFields.addFields. 
-            PlayVideo(0)           
- 
-        '   PlayVideo(m.top.film_id_play)
+        PlayVideo(0)
 
     end if
 end sub
 
 function SetupVideo(streamUrl as string)
     m.lastPlayError = false
-    ' Print "[VideoPlayer] [SetupVideo] =====> "streamUrl
     videoContent = createObject("RoSGNode", "ContentNode")
     videoContent.url = streamUrl
 
@@ -67,14 +63,10 @@ function SetupVideo(streamUrl as string)
     if(m.RegistryManager.GetUserInfo() <> invalid)
         cookieValueString = m.RegistryManager.GetCookies()
         m.videoPlayer.AddHeader("Cookie", cookieValueString)
-
-        m.videoPlayer.AddHeader("Cookie", cookieValueString)
         m.videoPlayer.AddHeader("TGC-API-Authorization", "49fea825d63188d87b8f3ee0d961482a")
     else
         cookieValueString = m.RegistryManager.GetGuestCookies()
         m.videoPlayer.AddHeader("Cookie", cookieValueString)
-
-      
     end if
 
     length = Len(streamUrl)
@@ -84,7 +76,7 @@ function SetupVideo(streamUrl as string)
     drmProxy = GlobalGet("drmProxy")
 
     m.VideoStreamLicenseUrl = ""
-    if (drmProxy <> invalid AND drmProxy <> "")
+    if (drmProxy <> invalid and drmProxy <> "")
         m.VideoStreamLicenseUrl = drmProxy
     end if
 
@@ -102,100 +94,166 @@ function SetupVideo(streamUrl as string)
     m.videoPlayer.content = videoContent
 end function
 
-' sub getVideoPositionAPI(id as integer)
-'     m.getPositionData = CreateObject("roSGNode", "ContentServiceAction")
-'     m.getPositionData.film_id = id
-'     m.getPositionData.functionName = "GetUserFilmsSavePosition"
-'     m.getPositionData.ObserveField("result", "OnGetVideoPositionAPIResponse")
-'     m.getPositionData.control = "RUN"
-' end sub
-
-sub OnGetVideoPositionAPIResponse(event as dynamic)
-    response = event.getData()
-    if response.ok = true AND response.data <> invalid AND response.data.data <> invalid
-    
-        position_seconds = response.data.data.position_seconds
-        progressPercentageValue = (100 *  position_seconds) / (m.top.videoDuration * 60)
-        if(progressPercentageValue < 98)
-            PlayVideo(position_seconds)
-        else
-            PlayVideo(0)
-        end if
-    else
-        PlayVideo(0)
-    end if
-    m.getPositionData = invalid
-end sub
-
 sub PlayVideo(position as integer)
     if(position > 0 and m.top.isTrailer = false)
         m.videoPlayer.seek = position
     end if
     m.videoPlayer.control = "play"
+
     m.videoPlayer.setFocus(true)
+
 end sub
 
-' sub OnVideoPositionChanged(event as object)
-'     m.videoPos = event.getData() \ 1
-'     if(m.top.film_id_play <> 0)
-'         if(Cint(m.videoPos) MOD m.InitConfigs.videoInterval = 0)
-'             print "Position : "Cint(m.videoPlayer.position)
-'             saveVideoPositionAPI(m.top.film_id_play,Cint(m.videoPos))
-'         end if
-'     end if
-' end sub
-
 sub OnVideoPlayerStatusChange(event as dynamic)
-    videoStatus = event.GetData()
-    m.lastVideoStatus = videoStatus
-    if videoStatus = "finished" then
-      if m.top.videoUrl <> invalid  Then
-          m.top.lastPositionInSecond = m.videoPlayer.duration
-        '   if(m.top.film_id_play <> 0)
-        '       saveVideoPositionAPI(m.top.film_id_play,m.videoPlayer.duration)
-        '   end if
-          ClosePlayer()
-      end if
+    m.videoStatus = event.GetData()
+    m.lastVideoStatus = m.videoStatus
+    if m.videoStatus = "finished" and m.top.isTrailer = false then
+        if m.top.videoUrl <> invalid and m.top.isTrailer = false then
+            m.top.lastPositionInSecond = m.videoPlayer.duration
+            ClosePlayer()
+        end if
+        StopTimer()
+    else if m.videoStatus = "finished" and m.top.isTrailer = true then
 
-    else if videoStatus = "error"
-        ' print"Inside error"
-        ' print "errorCode : " m.videoPlayer.errorCode
-        ' print "errorMsg : " m.videoPlayer.errorMsg
-        ' print "errorStr : " m.videoPlayer.errorStr
-        ' print "errorInfo : " m.videoPlayer.errorInfo
         ClosePlayer()
-    else if videoStatus ="paused"
-        ' print"Video paused : "m.videoPlayer.position
-        ' if(m.top.film_id_play <> 0)
-        '     saveVideoPositionAPI(m.top.film_id_play,Cint(m.videoPlayer.position))
-        ' end if
+
+    else if m.videoStatus = "error" and m.top.isTrailer = false
+
+        if m.top.videoUrl <> invalid and m.top.isTrailer = false then
+            m.top.lastPositionInSecond = m.videoPlayer.position
+        end if
+        StopTimer()
+        print"Inside error"
+        ClosePlayer()
+    else if m.videoStatus = "error" and m.top.isTrailer = true
+        ClosePlayer()
+
+    else if m.videoStatus = "buffering" or m.videoStatus = "stopped" and m.top.isTrailer = false
+        ' Handle buffering/stopped states - pause timer but don't close player
+        PauseTimer()
+
+    else if m.videoStatus = "paused" and m.top.isTrailer = false
+        PauseTimer()
+
+    else if m.videoStatus = "playing" and m.top.isTrailer = false
+
+        if m.isPlaybackStarted = false and m.top.isTrailer = false
+            callStartViewerAPI()
+            m.isPlaybackStarted = true
+        end if
+        StartTimer()
     end if
 end sub
 
-' sub saveVideoPositionAPI(id as integer, position_seconds as integer)
-'     if m.savePositionDataTask <> invalid Then
-'         m.savePositionDataTask.control = "stop"
-'     end if
-'     m.savePositionDataTask = CreateObject("roSGNode", "ContentServiceAction")
-'     m.savePositionDataTask.film_id = id
-'     m.savePositionDataTask.position_seconds = position_seconds
-'     m.savePositionDataTask.functionName = "SetUserFilmsSavePosition"
-'     m.savePositionDataTask.ObserveField("result", "OnSaveVideoPositionAPIResponse")
-'     m.savePositionDataTask.control = "RUN"
-' end sub
 
-' sub OnSaveVideoPositionAPIResponse(event as dynamic)
-'     print "OnSaveVideoPositionAPIResponse : "
-'     response = event.getData()
-'     if response.ok = true AND response.data <> invalid
-'         print"success"
-'     else
-'         print"failed"
-'     end if
-'     m.savePositionDataTask = invalid
-' end sub
+sub callStartViewerAPI()
+    m.seriesDataEpi = CreateObject("roSGNode", "ContentServiceAction")
+    m.seriesDataEpi.functionName = "GetUserViewerShipStart"
+    m.seriesDataEpi.sku = m.top.video_sku
+    m.seriesDataEpi.seasonNo = m.top.videoSeason
+    m.seriesDataEpi.episodeNo = m.top.videoEpisode_number
+    m.seriesDataEpi.position = 0
+    m.seriesDataEpi.duration = m.videoPlayer.duration
+    m.seriesDataEpi.content_type = m.top.videoContent_type
 
-Sub ClosePlayer()
+    m.seriesDataEpi.ObserveField("result", "OnGetUserViewerShipStartAPIResponse")
+    m.seriesDataEpi.control = "RUN"
+end sub
+
+
+sub OnGetUserViewerShipStartAPIResponse(event as dynamic)
+    m.sessionId = event.GetData().data.data.session_id
+
+end sub
+
+sub StartTimer()
+    print "timer start"
+    if m.isTimerRunning = false
+        m.isTimerRunning = true
+        m.timerTask = CreateObject("roSGNode", "TimerTask")
+        m.timerTask.timerInterval = m.timerInterval
+        m.timerTask.timerElapsedTime = m.timerElapsedTime
+        m.timerTask.observeField("fire", "callUpdateViewerAPI")
+        m.timerTask.control = "RUN"
+    end if
+end sub
+
+sub PauseTimer()
+    if m.isTimerRunning
+        m.isTimerRunning = false
+        if m.timerTask <> invalid
+            m.timerElapsedTime = m.timerTask.timerElapsedTime
+            m.timerTask.control = "STOP"
+            m.timerTask = invalid
+        end if
+    end if
+end sub
+
+sub StopTimer()
+    m.isTimerRunning = false
+    m.timerElapsedTime = 0
+    if m.timerTask <> invalid
+        m.timerElapsedTime = m.timerTask.timerElapsedTime
+        m.timerTask.control = "STOP"
+        m.timerTask = invalid
+    end if
+
+end sub
+
+sub callUpdateViewerAPI()
+    if m.isTimerRunning
+        m.seriesDataEpi = CreateObject("roSGNode", "ContentServiceAction")
+        m.seriesDataEpi.functionName = "GetUserViewerShipUpdate"
+        m.seriesDataEpi.position = m.videoPlayer.position
+        m.seriesDataEpi.sessionId = m.sessionId
+        m.seriesDataEpi.watchedSecond = m.timerInterval
+        m.seriesDataEpi.ObserveField("result", "OnGetUserViewerShipUpdateAPIResponse")
+        m.seriesDataEpi.control = "RUN"
+        m.timerTask.fire = false
+
+    end if
+end sub
+
+sub OnGetUserViewerShipUpdateAPIResponse(event as dynamic)
+    m.total_watched_seconds = event.GetData().data.data.total_watched_seconds
+    m.completed = event.GetData().data.data.completed
+    ? " update timer", m.total_watched_seconds
+
+end sub
+
+
+sub callEndViewerAPI()
+
+    if m.timerTask <> invalid and m.timerTask.timerElapsedTime <> invalid
+        if m.total_watched_seconds = invalid
+            m.finalWatchedSec = m.timerTask.timerElapsedTime
+        else
+            m.finalWatchedSec = m.total_watched_seconds
+        end if
+    else if m.timerTask = invalid or m.timerTask.timerElapsedTime = invalid
+        if m.total_watched_seconds <> invalid
+            m.finalWatchedSec = m.total_watched_seconds
+        else
+            m.finalWatchedSec = Cint(m.videoPlayer.position)
+        end if
+    end if
+
+    m.seriesDataEpi = CreateObject("roSGNode", "ContentServiceAction")
+    m.seriesDataEpi.functionName = "GetUserViewerShipEnd"
+    m.seriesDataEpi.position = m.videoPlayer.position
+    m.seriesDataEpi.sessionId = m.sessionId
+    m.seriesDataEpi.watchedSecond = m.finalWatchedSec
+    m.seriesDataEpi.ObserveField("result", "OnGetUserViewerShipEndAPIResponse")
+    m.seriesDataEpi.control = "RUN"
+
+end sub
+
+sub OnGetUserViewerShipEndAPIResponse(event as dynamic)
+    print " finally the report of fininsh call::::::::::::::::::::::", event.GetData().data.data
+end sub
+
+sub ClosePlayer()
+    ' Unobserve fields and clean up player
     m.videoPlayer.unobserveField("position")
     m.top.videoUrl = invalid
     m.videoPlayer.visible = false
@@ -203,16 +261,20 @@ Sub ClosePlayer()
     m.videoPlayer.content = invalid
     m.top.isVideoPlayerStopped = true
     m.top.videoStartPosition = 0
-end Sub
+    m.isPlaybackStarted = false
+    if m.sessionId <> invalid and m.sessionId <> ""
+        callEndViewerAPI()
+    end if
+    StopTimer()
+end sub
 
 function OnDeletePage(event as dynamic)
-    if event.GetData() Then
-  	ClosePlayer()
+    if event.GetData() then
+        ClosePlayer()
     end if
 end function
 
-
-function onKeyEvent(key as String, press as Boolean) as Boolean
+function onKeyEvent(key as string, press as boolean) as boolean
     result = false
     if press
         if key = "OK" or key = "play" then
@@ -223,15 +285,11 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
             end if
         else if key = "back"
             m.top.lastPositionInSecond = Cint(m.videoPlayer.position)
-            ' if(m.top.film_id_play <> 0)
-            '     saveVideoPositionAPI(m.top.film_id_play,Cint(m.videoPlayer.position))
-            ' end if
             ClosePlayer()
             result = true
         else if key = "down" or key = "up" or key = "left" or key = "right" then
-              result = true
+            result = true
         end if
     end if
     return result
-
 end function

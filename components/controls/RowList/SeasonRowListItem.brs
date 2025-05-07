@@ -1,4 +1,5 @@
-Sub init()
+sub init()
+
     m.theme = Globalget("theme")
     m.fonts = Globalget("Fonts")
 
@@ -16,10 +17,9 @@ sub SetupFonts()
     m.lTitle.font = m.fonts.Nunitobold30
 end sub
 
-Sub OnContentChange()
+sub OnContentChange()
     itemContent = m.top.itemContent
-    print "what is here in SeasonRowListItem.... 21 >>>>><>>>>>>>>>>",itemContent
-    m.lTitle.text  = itemContent.seasonName
+    m.lTitle.text = itemContent.seasonName
 
 
     if (itemContent.isselected = true)
@@ -33,7 +33,7 @@ Sub OnContentChange()
     m.lTitle.visible = true
 end sub
 
-Sub onFocusPercentChange()
+sub onFocusPercentChange()
     focusPercent = m.top.focusPercent
     if m.top.gridHasFocus
         changeFocus(focusPercent)
@@ -68,5 +68,5 @@ sub ParentHasFocus_Changed(event as dynamic)
     end if
 end sub
 
-function onKeyEvent(key as String, press as Boolean)
+function onKeyEvent(key as string, press as boolean)
 end function

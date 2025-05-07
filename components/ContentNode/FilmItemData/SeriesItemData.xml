@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <component name="SeriesItemData" extends="ContentNode">
     <interface>
         <field id="id" type="integer" />
@@ -13,10 +13,12 @@
         <field id="sku" type="integer" />
         <field id="production_year" type="string" />
         <field id="duration" type="integer" />
-        <field id="genre" type="array" />
-        <!-- <field id="seasons" type="assocarray"/> -->
-        <field id="seasons" type="string"/>
+        <field id="genre" type="roArray" />
+        <field id="expiry_date" type="string" />
+        <field id="isFilm" type="boolean" />
 
-        <field id="isFilm" type="boolean"/>
+        <field id="total_episodes" type="integer" />
+        <field id="total_seasons" type="integer" />
+        <field id="seasons" type="roArray" />
     </interface>
 </component>

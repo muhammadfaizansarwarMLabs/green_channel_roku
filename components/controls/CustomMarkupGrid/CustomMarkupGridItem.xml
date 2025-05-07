@@ -1,18 +1,25 @@
-<?xml version = "1.0" encoding = "utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 
-<!--********** Copyright 2016 Roku Corp.  All Rights Reserved. **********-->
-<component name = "CustomMarkupGridItem" extends = "Group" >
+<!--********** Copyright 2016 Roku Corp.  All
+Rights Reserved. **********-->
+<component name="CustomMarkupGridItem" extends="Group">
     <script type="text/brightscript" uri="CustomMarkupGridItem.brs" />
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
     <interface>
-        <field id="Width" type="integer" onChange="Width_Changed" />
-        <field id="Height" type="integer" onChange="Height_Changed" />
-        <field id="itemContent" type="node" onChange="ItemContent_Changed"/>
+        <field id="Width" type="integer" />
+        <field id="Height" type="integer" />
+        <field id="itemContent" type="node" onChange="ItemContent_Changed" />
     </interface>
 
     <children>
-        <Label id="slPosterTitle" Width="200" Height="318" horizAlign="center" vertAlign="center" wrap="true" maxlines="4" lineSpacing="0" translation="[10,0]"/>
-        <Poster id="pMovieImage" Width="220" Height="318" LoadWidth="220" LoadHeight="327.23" translation="[0,0]" loadDisplayMode="scaleTozoom" loadingBitmapUri="pkg:/images/default_loading_poster.png" failedBitmapUri="pkg:/images/default_loading_poster.png" />
-   </children>
+        <Label id="slPosterTitle" Width="200" Height="318" horizAlign="center" vertAlign="center"
+            wrap="true" maxlines="4" lineSpacing="0" translation="[10,0]" />
+        <Poster id="pMovieImage" Width="220" Height="318" LoadWidth="220"
+            LoadHeight="327.23" translation="[0,0]"
+            loadDisplayMode="scaleTozoom" loadingBitmapUri="pkg:/images/poster_small_bg_img.png"
+            failedBitmapUri="pkg:/images/poster_small_bg_img.png"
+            uri="pkg:/images/poster_small_bg_img.png"
+        />
+    </children>
 </component>

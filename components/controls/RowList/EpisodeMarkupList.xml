@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="EpisodeMarkupList" extends="MarkupList">
+
+    <interface>
+        <field id="EpisodeYear" type="string" alwaysNotify="true" />
+        <field id="episodesContent" type="roArray" value="[]" alwaysNotify="true"
+            onChange="onEpisodeItemsUpdated" />
+        <field id="itemComponentName" type="string" alwaysNotify="true" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="EpisodeMarkupList.brs" />
+
+</component>

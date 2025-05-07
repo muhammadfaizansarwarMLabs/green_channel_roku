@@ -5,35 +5,56 @@
   <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
 
   <interface>
-      <field id="itemContent" type="node" onChange="ItemContent_Changed"/>
-      <field id="focusPercent" type="float" onChange="FocusPercent_Changed" alwaysNotify="false" />
-      <field id="itemHasFocus" type="boolean" onChange="ItemHasFocus_Changed" alwaysNotify="false" />
-      <field id="gridHasFocus" type="boolean" onChange="ParentHasFocus_Changed" alwaysNotify="false"/>
-      <field id="rowListHasFocus" type="boolean" onChange="ParentHasFocus_Changed" alwaysNotify="false"/>
-      <field id="rowHasFocus" type="boolean" onChange="RowHasFocus_Changed" />
-   </interface>
+    <field id="itemContent" type="node" onChange="ItemContent_Changed" />
+    <field id="focusPercent" type="float" onChange="FocusPercent_Changed" alwaysNotify="false" />
+    <field id="itemHasFocus" type="boolean" onChange="ItemHasFocus_Changed" alwaysNotify="false" />
+    <field id="gridHasFocus" type="boolean" onChange="ParentHasFocus_Changed" alwaysNotify="false" />
+    <field id="rowListHasFocus" type="boolean" onChange="ParentHasFocus_Changed"
+      alwaysNotify="false" />
+    <field id="rowHasFocus" type="boolean" onChange="RowHasFocus_Changed" />
+  </interface>
 
   <children>
-         <Group id="lgRowlistContent" translation="[0,0]" visible = "true">
-             <Label
-               id="posterAltLabel"
-               width="220"
-               height="318"
-               horizAlign="center"
-               vertAlign="center"
-               text=""
-               visible="true"
-               translation="[0,0]" />
-             <Poster id="pVideoImage" translation="[0,0]"
-               Width="220" Height="318"
-               LoadWidth="220" LoadHeight="318"
-               loadDisplayMode="scaleToZoom"
-               uri="pkg:/images/Rectangle_bg.png"
-               loadingBitmapUri="pkg:/images/Rectangle_bg.png"
-               visible="true"
-               failedBitmapUri="pkg:/images/Rectangle_bg.png">
-             </Poster>
-         </Group>
+    <Group id="lgRowlistContent" translation="[0,0]" visible="true">
+      <!-- Poster for non-carousel -->
+      <Poster
+        id="pVideoImageSmall"
+        translation="[0,0]"
+        width="220"
+        height="318"
+        loadWidth="220"
+        loadHeight="318"
+        loadDisplayMode="scaleToZoom"
+        loadingBitmapUri="pkg:/images/poster_small_bg_img.png"
+        failedBitmapUri="pkg:/images/poster_small_bg_img.png"
+        uri="pkg:/images/poster_small_bg_img.png"
+        visible="false"
+      />
 
-    </children>
- </component>
+      <!-- Poster for carousel -->
+      <Poster
+        id="pVideoImageLarge"
+        translation="[0,0]"
+        width="981"
+        height="551"
+        loadWidth="981"
+        loadHeight="551"
+        loadDisplayMode="scaleToZoom"
+        loadingBitmapUri="pkg:/images/poster_bg_img.png"
+        failedBitmapUri="pkg:/images/poster_bg_img.png"
+        uri="pkg:/images/poster_bg_img.png"
+        visible="false"
+      />
+
+      <Label
+        id="posterAltLabel"
+        width="220"
+        height="318"
+        horizAlign="center"
+        vertAlign="center"
+        text=""
+        visible="true"
+        translation="[0,0]" />
+    </Group>
+  </children>
+</component>

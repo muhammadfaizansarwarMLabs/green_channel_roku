@@ -1,27 +1,33 @@
 <component name="VideoPlayerControl" extends="Group">
     <script type="text/brightscript" uri="pkg:/components/controls/VideoPlayer/VideoPlayer.brs" />
 
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs" />
 
     <interface>
-        <field id="videoUrl" type="string" alwaysNotify="true"/>
-        <field id="isVideoPlayerStopped" type="boolean" alwaysNotify="true"/>
+        <field id="videoUrl" type="string" alwaysNotify="true" />
+        <field id="isVideoPlayerStopped" type="boolean" alwaysNotify="true" />
         <field id="videoName" type="string" alwaysNotify="true" />
-        <field id="videoStartPosition" type="integer" value="0" alwaysNotify="true"/>
+        <field id="videoStartPosition" type="integer" value="0" alwaysNotify="true" />
         <field id="DeletePage" type="boolean" alwaysNotify="true" onChange="OnDeletePage" />
-        <field id="isTrailer" type="boolean" alwaysNotify="true" value="false"/>
-        <field id="lastPositionInSecond" type="integer" value="0"/>
-        <field id="videoOpenState" type="string"/>
-        <field id="videoDuration" type="integer"/>
-        <field id="film_id_play" type="integer"/>
-        <function name="ClosePlayer"/>
+        <field id="isTrailer" type="boolean" alwaysNotify="true" value="false" />
+        <field id="lastPositionInSecond" type="integer" value="0" />
+        <field id="videoOpenState" type="string" />
+        <field id="videoDuration" type="integer" />
+        <field id="film_id_play" type="integer" />
+        <field id="videoEpisode_number" type="integer" />
+        <field id="videoSeason" type="integer" />
+        <field id="video_sku" type="integer" />
+        <field id="videoContent_type" type="string" />
+
+        <function name="ClosePlayer" />
     </interface>
     <children>
         <Video id="videoPlayer" visible="true" translation="[0, 0]" width="1920" height="1080" />
+        <Timer id="timerInterval" repeat="true" duration="60" />
     </children>
 </component>

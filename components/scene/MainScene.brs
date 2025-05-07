@@ -65,11 +65,11 @@ end sub
 
 
 sub onDeepLinkingLand()
-    print "[MainScene][onDeepLinkingLand] : "
+    ' print "[MainScene][onDeepLinkingLand] : "
 
     m.top.deepLinkingLand = false
-    print "[MainScene][DeeplinkingContentID] : " m.top.DeeplinkingContentID
-    print "[MainScene][DeeplinkingMediaType] : " m.top.DeeplinkingMediaType
+    ' print "[MainScene][DeeplinkingContentID] : " m.top.DeeplinkingContentID
+    ' print "[MainScene][DeeplinkingMediaType] : " m.top.DeeplinkingMediaType
 
     contentID = lcase(m.top.DeeplinkingContentID)
     mediaType = m.top.DeeplinkingMediaType
@@ -198,7 +198,7 @@ sub ShowHideLoader(isShow as boolean, message = " " as string, isCenter = false 
 end sub
 
 sub SetApiUrls()
-    if (m.InitConfigs.IsProductionRelease = true)
+    if (m.InitConfigs.IsProductionRelease = false)
         baseUrl = m.InitConfigs.baseUrlProd
         apiKey = m.InitConfigs.apiKeyProd
     else
@@ -700,6 +700,46 @@ function GetSubscriptionViewObject(isReplace as boolean) as object
 end function
 
 
+
+
+
+sub ShowEpisodesView(contentDetails as dynamic, isReplace = false as boolean, pageType = "series" as string)
+
+    m.EpisodesView = GetEpisodesViewObject(true)
+    m.EpisodesView.detailData = contentDetails
+    if (isReplace = true) then
+        m.ViewStackManager.ReplaceScreen(m.EpisodesView)
+    else
+        m.ViewStackManager.ShowScreen(m.EpisodesView)
+    end if
+
+    m.EpisodesView.page_type = pageType
+    m.EpisodesView.setFocus(true)
+
+end sub
+
+
+
+function GetEpisodesViewObject(isReplace as boolean) as object
+    if isReplace
+        m.top.removeChild(m.EpisodesView)
+        m.EpisodesView = invalid
+    end if
+    if m.EpisodesView = invalid
+        m.EpisodesView = createObject("roSGNode", "EpisodesView")
+        m.EpisodesView.visible = false
+        m.EpisodesView.id = "EpisodesView"
+    end if
+
+    m.top.appendChild(m.EpisodesView)
+    return m.EpisodesView
+end function
+
+
+
+
+
+
 sub ShowSelectionView(isReplace = false as boolean, isForStartIAP = false as boolean)
     if(m.top.DeeplinkingMediaType <> invalid and m.top.DeeplinkingContentID <> invalid)
         CloseDeeplinkDialog()
@@ -803,17 +843,22 @@ sub OpenMenuPage(pageNumber as string, isReplace = true as boolean)
     end if
 end sub
 
-sub ShowDetailView(filmDetail as dynamic, isReplace = false as boolean)
+
+sub ShowDetailView(contentDetails as dynamic, isReplace = false as boolean, pageType = "film" as string)
 
     m.DetailView = GetDetailViewObject(true)
-    m.DetailView.detailData = filmDetail
+    m.DetailView.detailData = contentDetails
     if (isReplace = true) then
         m.ViewStackManager.ReplaceScreen(m.DetailView)
     else
         m.ViewStackManager.ShowScreen(m.DetailView)
     end if
+
+    m.DetailView.page_type = pageType
     m.DetailView.setFocus(true)
+
 end sub
+
 
 function GetDetailViewObject(isReplace as boolean) as object
     if isReplace
@@ -829,6 +874,43 @@ function GetDetailViewObject(isReplace as boolean) as object
     m.top.appendChild(m.DetailView)
     return m.DetailView
 end function
+
+
+'.................
+
+sub ShowEpisodeDetailView(contentDetails as dynamic, isReplace = false as boolean, pageType = "film" as string)
+
+    m.EpisodeDetailView = GetEpisodeDetailViewObject(true)
+    m.EpisodeDetailView.detailData = contentDetails
+    if (isReplace = true) then
+        m.ViewStackManager.ReplaceScreen(m.EpisodeDetailView)
+    else
+        m.ViewStackManager.ShowScreen(m.EpisodeDetailView)
+    end if
+
+    m.EpisodeDetailView.page_type = pageType
+    m.EpisodeDetailView.setFocus(true)
+
+end sub
+
+
+function GetEpisodeDetailViewObject(isReplace as boolean) as object
+    if isReplace
+        m.top.removeChild(m.EpisodeDetailView)
+        m.EpisodeDetailView = invalid
+    end if
+    if m.EpisodeDetailView = invalid
+        m.EpisodeDetailView = createObject("roSGNode", "EpisodeDetailView")
+        m.EpisodeDetailView.visible = false
+        m.EpisodeDetailView.id = "EpisodeDetailView"
+    end if
+
+    m.top.appendChild(m.EpisodeDetailView)
+    return m.EpisodeDetailView
+end function
+
+
+
 
 sub CreateFonts()
     if (m.fonts = invalid) then
@@ -848,6 +930,7 @@ function OnkeyEvent(key, press) as boolean
     result = false
     if press
         if key = "up"
+            print "up in mainScene"
             top = m.ViewStackManager.GetTop()
             if((top.IsInFocusChain() or top.hasFocus()))
                 if(m.TopBar <> invalid)
@@ -869,8 +952,22 @@ function OnkeyEvent(key, press) as boolean
             end if
         else if key = "back"
             if (m.ViewStackManager.GetViewCount() > 1) then
-
                 m.ViewStackManager.HideTop()
+                ' if m.ViewStackManager.GetTop() <> invalid and m.ViewStackManager.GetTop().page_type = "episode" then
+                '     m.ViewStackManager.pop()
+                '     m.ViewStackManager.HideTop()
+
+                ' end if
+
+                'ok if m.ViewStackManager.GetTop() <> invalid and m.ViewStackManager.GetTop().page_type = "series" then
+                '     detailData = m.ViewStackManager.GetTop().detailData
+                '     m.ViewStackManager.ReplaceDetailScreen(m.ViewStackManager.GetTop())
+                '     ShowInternalDetailView(detailData, false, "series")
+                ' else
+
+                '     m.ViewStackManager.HideTop()
+                ' end if
+
                 result = true
             end if
         end if

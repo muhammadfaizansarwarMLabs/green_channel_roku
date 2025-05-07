@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="EpisodesView" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/EpisodesView.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs" />
+
+
+    <interface>
+        <field id="detailData" type="assocarray" alwaysNotify="true" onChange="OnDetailDataChanged" />
+    </interface>
+
+    <children>
+        <Group id="seasonDetailGrp" translation="[80,50]">
+            <LayoutGroup
+                id="mainLayout"
+                layoutDirection="horiz"
+                translation="[40,40]"
+                itemSpacings="30"
+                horizAlignment="left"
+                vertAlignment="center"
+                visible="false"
+            >
+                <Poster
+                    id="pLogo"
+                    uri="pkg:/images/TGC-short.png"
+                    width="70"
+                    height="70"
+                    loadDisplayMode="scaleToFit"
+                    translation="[0,0]"
+                    visible="true"
+                    opacity="1.0" />
+
+                <Label
+                    id="logoLabel"
+                    text="TGC Series"
+                    translation="[60,0]"
+                />
+            </LayoutGroup>
+            <Group>
+                <Label id="seriesName" text="" translation="[50, 78]" />
+                <LayoutGroup
+                    id="subSeriesDetial"
+                    layoutDirection="horiz"
+                    translation="[50,150]"
+                    itemSpacings="0"
+                    horizAlignment="left"
+                    vertAlignment="center"
+                >
+                    <Label id="releaseDate" text="releaseDate text" translation="[0, 0]" />
+                    <Label id="totalSeasons" text="" translation="[0, 0]" />
+                    <Label id="seriesGenres" text="" translation="[0, 0]" />
+                </LayoutGroup>
+            </Group>
+            <SeasonMarkupList id="SeasonsRowListControl" translation="[20, 200]" visible="true" />
+            <Label id="totalEpisodeInSeason" text="" translation="[350, 208]" />
+
+            <EpisodeMarkupList id="EpisodesRowListControl" translation="[0,100]" visible="true" />
+            <Label id="noEpisodesLabel" text="" translation="[670, 400]" />
+        </Group>
+
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000" />
+            <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start"
+                clockwise="true" spinInterval="0.8" />
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center"
+                width="1920" />
+        </Group>
+    </children>
+</component>

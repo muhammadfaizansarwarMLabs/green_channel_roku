@@ -2,13 +2,22 @@ function CreateViewStackManager() as object
     instance = {
         ViewStackManager: [],
 
-        Initialize: sub(channelOffset=0 as integer, dateOffset=0 as integer)
+        Initialize: sub(channelOffset = 0 as integer, dateOffset = 0 as integer)
         end sub,
 
-        ReplaceScreen: Sub(node)
+        ReplaceScreen: sub(node)
             m.HideAll()
             m.ViewStackManager = []
             m.ShowScreen(node)
+        end sub,
+
+        ReplaceDetailScreen: sub(node)
+            m.HideScreen(invalid, false)
+            seriesDetail = m.ViewStackManager.pop()
+
+            if seriesDetail <> invalid
+                seriesDetail.visible = false
+            end if
         end sub,
 
         GetTop: function()
@@ -26,7 +35,7 @@ function CreateViewStackManager() as object
             return id
         end function,
 
-        ShowScreen: Sub(node)
+        ShowScreen: sub(node)
             prev = m.ViewStackManager.peek()
             if prev <> invalid
                 prev.visible = false
@@ -35,16 +44,16 @@ function CreateViewStackManager() as object
             m.ViewStackManager.push(node)
         end sub,
 
-        ShowScreenWithOutHidePrev: Sub(node)
+        ShowScreenWithOutHidePrev: sub(node)
             node.visible = true
             m.ViewStackManager.push(node)
         end sub,
 
-        HideTop: Sub()
+        HideTop: sub()
             m.HideScreen(invalid, false)
         end sub,
 
-        FocusTop: Sub()
+        FocusTop: sub()
             node = m.ViewStackManager.peek()
             if node <> invalid
                 ' ? "FocusTop Node : " node
@@ -52,22 +61,26 @@ function CreateViewStackManager() as object
             end if
         end sub,
 
-        HideAll: Sub()
+        HideAll: sub()
             m.HideScreen(invalid, true)
         end sub,
 
-        HideScreen: Sub(node as Object, hideAllViews as Boolean)
-            if node = invalid OR (m.ViewStackManager.peek() <> invalid AND m.ViewStackManager.peek().isSameNode(node))
+        HideScreen: sub(node as object, hideAllViews as boolean)
+
+            if node = invalid or (m.ViewStackManager.peek() <> invalid and m.ViewStackManager.peek().isSameNode(node))
                 last = m.ViewStackManager.pop()
+
                 if last <> invalid
                     last.visible = false
                 end if
 
                 if (hideAllViews)
-                     while (m.ViewStackManager.Count() > 0)
+                    while (m.ViewStackManager.Count() > 0)
                         last = m.ViewStackManager.pop()
+
                         if last <> invalid
                             last.visible = false
+
                         end if
                     end while
                 end if

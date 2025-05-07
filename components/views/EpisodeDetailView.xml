@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="EpisodeDetailView" extends="Group">
+    <script type="text/brightscript" uri="pkg:/components/views/EpisodeDetailView.brs" />
+
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/FocusHandler.brs" />
+
+    <script type="text/brightscript" uri="pkg:/source/managers/FontManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/ViewStackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs" />
+
+    <interface>
+        <field id="DeletePage" type="boolean" alwaysNotify="true" />
+        <field id="detailData" type="assocarray" alwaysNotify="true" onChange="OnDetailDataChanged" />
+        <field id="film_id" type="integer" />
+        <field id="series_id" type="integer" />
+        <field id="page_type" type="string" />
+    </interface>
+
+    <children>
+        <Poster id="pLogo" width="1920" height="1080" loadwidth="1920" loadheight="1080"
+            loadDisplayMode="scaleToFit" uri="pkg:/images/tgc_roku_bg.png" translation="[0,0]"
+            visible="true" opacity="1.0" />
+        <Group id="DetailGrp">
+            <Poster id="pVideoImage" translation="[62,80]"
+                Width="450" Height="650"
+                LoadWidth="450" LoadHeight="650"
+                loadDisplayMode="scaleToZoom"
+                uri="pkg:/images/poster_small_bg_img.png"
+                loadingBitmapUri="pkg:/images/poster_small_bg_img.png"
+                visible="true"
+                failedBitmapUri="pkg:/images/poster_small_bg_img.png">
+            </Poster>
+            <ButtonGroup
+                id="DetailBtnGrp"
+                layoutDirection="vert"
+                horizAlignment="left"
+                itemSpacings="10"
+                default_focus_index="0" translation="[62,755]">
+            </ButtonGroup>
+            <LayoutGroup id="filmDetailGrp" layoutDirection="vert"
+                horizAlignment="left"
+                itemSpacings="28"
+                translation="[560,74]"
+                visible="true" opacity="1">
+                <Label id="filmTitleLabel" text="" horizAlign="left" width="1220" wrap="true"
+                    maxLines="2" ellipsizeOnBoundary="true" lineSpacing="0" />
+                <Label id="isFree" text="" horizAlign="left" width="1784" />
+                <Label id="filmReleaseDate" text="" horizAlign="left" width="1784" />
+                <Label id="episodeExpiryDate" text="" horizAlign="left" width="1384" />
+                <Label id="episodeNo" text="" wrap="true" maxLines="1" lineSpacing="0"
+                    horizAlign="left" width="1252" />
+                <Label id="filmSynopsysLabel" text="" wrap="true" maxLines="5" lineSpacing="0"
+                    horizAlign="left" width="1220" />
+                <Label id="filmCreditsLabel" text="" wrap="true" maxLines="5" lineSpacing="0"
+                    horizAlign="left" width="1220" />
+                <Label id="filmLanguage" text="" wrap="true" maxLines="1" lineSpacing="0"
+                    horizAlign="left" width="1252" />
+
+            </LayoutGroup>
+        </Group>
+
+        <VideoPlayerControl id="videoPlayerControl" visible="false" />
+
+        <Group id="mainScenePreloaderGroup" visible="false">
+            <Rectangle translation="[0, 0]" width="1920" height="1080" opacity="0.8" color="#000000" />
+            <BusySpinner id="mainScenePreloader" translation="[880, 460]" control="start"
+                clockwise="true" spinInterval="0.8" />
+            <Label id="mainScenePreloaderLbl" translation="[0, 600]" horizAlign="center"
+                width="1920" />
+        </Group>
+    </children>
+</component>

@@ -26,6 +26,7 @@ sub SetControls()
     m.MovieslistGridControl = m.top.findNode("MovieslistGridControl")
     m.customMarkupGrid = m.MovieslistGridControl.findNode("customMarkupGrid")
     m.noMovieFound = m.top.FindNode("noMovieFound")
+
 end sub
 
 
@@ -165,18 +166,12 @@ sub updateMoviesData(category as string)
         m.MovieslistGridControl.gridContent = moviesData
         m.noMovieFound.visible = false
 
-        if moviesCategoryWise.count() = 0 then 
+        if moviesCategoryWise.count() = 0 then
             ' set no movie found text for empty response
             m.noMovieFound.text = "NO MOVIES AVAILABLE!"
             m.noMovieFound.visible = true
 
-           if m.MovieslistGridControl <> invalid and m.MovieslistGridControl.getChild(1) <> invalid then
-                listLabelType = m.MovieslistGridControl.getChild(1)
 
-                if listLabelType.id = "lNoItemsAvailable" then
-                    listLabelType.visible = false
-                end if
-           end if
         end if
     end if
 end sub

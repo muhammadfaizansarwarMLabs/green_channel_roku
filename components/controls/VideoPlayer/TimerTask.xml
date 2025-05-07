@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="TimerTask" extends="Task">
+    <script type="text/brightscript" uri="pkg:/components/controls/VideoPlayer/TimerTask.brs" />
+    <interface>
+        <field id="timerInterval" type="integer" />
+        <field id="timerElapsedTime" type="integer" />
+        <field id="fire" type="boolean" />
+    </interface>
+</component>

@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<component name="UserServiceAction" extends="Task" xsi:noNamespaceSchemaLocation="https://devtools.web.roku.com/schema/RokuSceneGraph.xsd">
-  <script type="text/brightscript" uri="UserServiceAction.brs"/>
+<component name="UserServiceAction" extends="Task"
+  xsi:noNamespaceSchemaLocation="https://devtools.web.roku.com/schema/RokuSceneGraph.xsd">
+  <script type="text/brightscript" uri="UserServiceAction.brs" />
 
-  <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/services/Base_Requests.brs"/>
-  <script type="text/brightscript" uri="pkg:/source/services/UserService.brs"/>
+  <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+  <script type="text/brightscript" uri="pkg:/source/services/Base_Requests.brs" />
+  <script type="text/brightscript" uri="pkg:/source/services/UserService.brs" />
 
   <interface>
-    <field id="username" type="string"/>
-    <field id="email" type="string"/>
-    <field id="password" type="string"/>
-    <field id="applicationTransactionId" type="string"/>
-    <field id="result" type="assocarray"/>
+    <field id="username" type="string" />
+    <field id="email" type="string" />
+    <field id="password" type="string" />
+    <field id="applicationTransactionId" type="string" />
+    <field id="result" type="assocarray" />
   </interface>
 </component>

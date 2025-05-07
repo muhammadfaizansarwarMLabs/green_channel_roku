@@ -1,4 +1,4 @@
-function CreateFontManager() as Object
+function CreateFontManager() as object
     this = {}
 
     this.NunitoRegular = "pkg:/fonts/Nunito-Regular.ttf"
@@ -15,13 +15,25 @@ function CreateFontManager() as Object
     this.Nunitobold16.uri = this.Nunitobold
     this.Nunitobold16.size = 16
 
+    this.Nunitobold20 = CreateObject("roSGNode", "Font")
+    this.Nunitobold20.uri = this.Nunitobold
+    this.Nunitobold20.size = 20
+
     this.Nunitobold24 = CreateObject("roSGNode", "Font")
     this.Nunitobold24.uri = this.Nunitobold
     this.Nunitobold24.size = 24
 
+    this.Nunitobold26 = CreateObject("roSGNode", "Font")
+    this.Nunitobold26.uri = this.Nunitobold
+    this.Nunitobold26.size = 26
+
     this.Nunitobold30 = CreateObject("roSGNode", "Font")
     this.Nunitobold30.uri = this.Nunitobold
     this.Nunitobold30.size = 30
+
+    this.Nunitobold34 = CreateObject("roSGNode", "Font")
+    this.Nunitobold34.uri = this.Nunitobold
+    this.Nunitobold34.size = 34
 
     this.Nunitobold40 = CreateObject("roSGNode", "Font")
     this.Nunitobold40.uri = this.Nunitobold
@@ -39,6 +51,10 @@ function CreateFontManager() as Object
     this.NunitoSemibold30.uri = this.NunitoSemibold
     this.NunitoSemibold30.size = 30
 
+    this.NunitoSemibold36 = CreateObject("roSGNode", "Font")
+    this.NunitoSemibold36.uri = this.NunitoSemibold
+    this.NunitoSemibold36.size = 36
+
     this.NunitoLight26 = CreateObject("roSGNode", "Font")
     this.NunitoLight26.uri = this.NunitoLight
     this.NunitoLight26.size = 26
@@ -46,6 +62,10 @@ function CreateFontManager() as Object
     this.NunitoExtrabold50 = CreateObject("roSGNode", "Font")
     this.NunitoExtrabold50.uri = this.NunitoExtrabold
     this.NunitoExtrabold50.size = 50
+
+    this.NunitoRegular20 = CreateObject("roSGNode", "Font")
+    this.NunitoRegular20.uri = this.NunitoRegular
+    this.NunitoRegular20.size = 20
 
     this.NunitoRegular24 = CreateObject("roSGNode", "Font")
     this.NunitoRegular24.uri = this.NunitoRegular

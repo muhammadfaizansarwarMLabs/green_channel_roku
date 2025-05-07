@@ -1,46 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component name="EpisodesRowListItem" extends="Group">
-    <script type="text/brightscript" uri="pkg:/components/controls/RowList/EpisodesRowListItem.brs"/>
+    <script type="text/brightscript" uri="pkg:/components/controls/RowList/EpisodesRowListItem.brs" />
 
-    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs"/>
-    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs"/>
+    <script type="text/brightscript" uri="pkg:/source/helpers/HelpFuncs.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helpers/Utilities.brs" />
+    <script type="text/brightscript" uri="pkg:/source/managers/RegistryManager.brs" />
 
     <interface>
-        <field id="width" type="float" onChange="onSizeChange"/>
-        <field id="height" type="float" onChange="onSizeChange"/>
-        <field id="itemContent" type="node" onChange="OnContentChange"/>
-
-        <field id="focusPercent" type="float" onChange="FocusPercent_Changed" alwaysNotify="false"/>
-        <field id="lastFocusPercent" type="float" alwaysNotify="false"/>
-        <field id="itemHasFocus" type="boolean" onChange="ItemHasFocus_Changed" alwaysNotify="false"/>
-        <field id="gridHasFocus" type="boolean" onChange="ParentHasFocus_Changed" alwaysNotify="false"/>
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+        <field id="itemContent" type="node" onChange="OnContentChange" />
+        <field id="lastFocusPercent" type="float" alwaysNotify="false" />
     </interface>
 
     <children>
-        <Poster id="backSelectedImage" width="470" height="600" uri="pkg:/images/Rectangle_bg.png" translation="[0,0]"/>
-        <Rectangle id="backSelected" width="470" height="600" translation="[0,0]" visible = "false" color="#8DC740" />
-        <Poster id="posterImage" width="470" height="264"
-            LoadWidth="470" LoadHeight="264"
-            loadDisplayMode="scaleToZoom"
-            uri="pkg:/images/Rectangle_bg.png"
-            loadingBitmapUri="pkg:/images/Rectangle_bg.png"
+        <!-- <Poster id="backSelectedImage" width="470" height="600"
+        uri="pkg:/images/Rectangle_bg.png" translation="[0,0]"/> -->
+        <!-- <Rectangle id="backSelected" width="470" height="600" translation="[0,0]" visible =
+        "false" color="#8DC740" /> -->
+
+        <LayoutGroup
+            id="mainLayout"
+            layoutDirection="horiz"
+            translation="[0,0]"
+            itemSpacings="20"
+            horizAlignment="left"
+            vertAlignment="top">
+
+            <Poster
+                id="posterImage"
+                width="470"
+                height="264"
+                loadWidth="470"
+                loadHeight="264"
+                loadDisplayMode="scaleToZoom"
+                visible="true"
+                translation="[0,0]"
+                loadingBitmapUri="pkg:/images/poster_bg_img.png"
+                failedBitmapUri="pkg:/images/poster_bg_img.png"
+                uri="pkg:/images/poster_bg_img.png"
+            />
+            <Group id="episodeDescriptionGrp"
+                layoutDirection="vert"
+                horizAlignment="left"
+                itemSpacings="10"
+                translation="[0,0]"
+                visible="true"
+                opacity="1"
+            >
+                <Label id="episodeTitle" text="" horizAlign="left" width="490" translation="[10,40]"
+                    wrap="true"
+                    maxLines="1" ellipsizeOnBoundary="true" lineSpacing="0" />
+                <Label id="episodesynopsis" text="" horizAlign="left" width="490"
+                    translation="[10,110]" wrap="true"
+                    maxLines="4" ellipsizeOnBoundary="true" lineSpacing="0" />
+
+                <Label id="episodeDuration" text="" horizAlign="left" width="400"
+                    translation="[10,275]" />
+
+
+            </Group>
+
+            <!-- <LayoutGroup
+            id="episodeDescription"
+            layoutDirection="vert"
+            horizAlignment="left"
+            itemSpacings="6"
+            translation="[0,0]"
             visible="true"
-            failedBitmapUri="pkg:/images/Rectangle_bg.png"
-            translation="[0,0]"/>
-        <Group id="episodeDescription">
-                    <Label id="lTitle" translation="[20,264]" maxLines="5" wrap="true" width="430"/>
+            opacity="1">
+        </LayoutGroup> -->
+        </LayoutGroup>
 
-            <Label id="lSynopsis" translation="[10,284]" maxLines="5" wrap="true" width="430"/>
-
-            <LayoutGroup id="timeAndYearGrp"
-                  layoutDirection="horiz"
-                  itemSpacings="14"
-                  translation="[10,544]">
-                <Label id="filmYearLabel" text=""  />
-                <Label id="filmBulletLabel" text="•"/>
-                <Label id="filmTimeLabel" text=""  />
-            </LayoutGroup>
-        </Group>
     </children>
 </component>
